@@ -46,17 +46,21 @@ From the repo, in a terminal on the laptop (or in Claude Code with a
 leading `! `):
 
 ```
-bash app/set-secrets.sh
+bash app/set-secrets.sh TEAMID KEYID ISSUERID /path/to/AuthKey_KEYID.p8
 ```
 
-It asks for the Team ID, Key ID, Issuer ID and the `.p8` path (a file
-in Windows Downloads is at `/mnt/c/Users/<you>/Downloads/`). It stores
+Run it only after the app record in step 2 exists: the upload needs it.
+It takes the Team ID, Key ID, Issuer ID and the `.p8` path (a file
+in Windows Downloads is at `/mnt/c/Users/<you>/Downloads/`), and asks
+for any left out. It stores
 them as GitHub secrets, switches the build on and starts the first one.
 The build takes about 15 minutes.
 
 ## 5. Put it on her iPad
 
-- [ ] App Store Connect, the app, TestFlight. Once the build shows as
+- [ ] App Store Connect, Apps, Pony Games, then the **TestFlight** tab
+      at the top of the app's page (it only exists once the app record
+      does). Once the build shows as
       ready, make an **Internal Testing** group called `Family`, turn on
       automatic distribution, and add yourself.
 - [ ] On her iPad, install **TestFlight** from the App Store. Open the

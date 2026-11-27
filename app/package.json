@@ -1,0 +1,17 @@
+{
+  "name": "pony-games-app",
+  "private": true,
+  "description": "iPad app shell for Pony Games. Wraps the web games and speaks through iOS's own voices.",
+  "scripts": {
+    "web": "node copy-web.mjs",
+    "sync": "node copy-web.mjs && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "8.0.2",
+    "@capacitor/core": "8.6.2",
+    "@capacitor/ios": "8.6.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.2"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.eubanksd55.ponygames",
+  "appName": "Pony Games",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#F7D5E4"
+  }
+}

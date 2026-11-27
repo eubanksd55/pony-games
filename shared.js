@@ -350,17 +350,40 @@ function unlockAudio(){
 }
 
 /* ---------- speech ---------- */
-// Web Speech borrows the iPad's own system voices. For a big jump
-// in clarity, download an Enhanced or Premium voice under
-// Settings > Accessibility > Spoken Content > Voices.
+// Two engines behind one speak():
+// - In the iPad app (app/), lines go to iOS itself through the
+//   TextToSpeech plugin. That is the only way to reach the Enhanced
+//   and Premium voices downloaded under Settings > Accessibility >
+//   Spoken Content > Voices: Safari hides them from web pages.
+// - On the web, Web Speech, with only the voices the browser shares.
+// The plugin is called through the bridge the app injects
+// (Capacitor.nativePromise), so the games still need no build step.
+const CAP = window.Capacitor;
+const NATIVE = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform() &&
+                  CAP.nativePromise && CAP.isPluginAvailable && CAP.isPluginAvailable("TextToSpeech"));
+const tts = (method, opts) => CAP.nativePromise("TextToSpeech", method, opts || {});
+
+// Apple puts the quality in the voice ID: ...premium..., ...enhanced...
+const quality = v => /premium/i.test(v.voiceURI || "") ? 2 : /enhanced/i.test(v.voiceURI || "") ? 1 : 0;
+const QUALITY = ["", " (Enhanced)", " (Premium)"];
 const FEMALE_FIRST = ["Samantha","Ava","Allison","Susan","Zoe","Nicky",
                       "Karen","Moira","Tessa","Fiona","Serena","Kate",
                       "Google US English","Microsoft Aria","Microsoft Zira"];
 let voice = null, voiceList = [], talkEl = null;
 
 function loadVoices(){
+  // The plugin picks a voice by its place in iOS's own list, so each
+  // one keeps that place as idx before the list is filtered and sorted.
+  if(NATIVE){
+    tts("getSupportedVoices")
+      .then(r => setVoices((r.voices || []).map((v, i) => Object.assign({}, v, { idx:i }))))
+      .catch(() => {});
+    return;
+  }
   if(!window.speechSynthesis) return;
-  const all = speechSynthesis.getVoices();
+  setVoices(speechSynthesis.getVoices());
+}
+function setVoices(all){
   if(!all.length) return;
   voiceList = all.filter(v => !v.lang || v.lang.toLowerCase().startsWith("en"));
   if(!voiceList.length) voiceList = all;
@@ -371,14 +394,20 @@ function loadVoices(){
   voiceList.sort((a,b) => {
     const la = isLocal(a) ? 0 : 1, lb = isLocal(b) ? 0 : 1;
     if(la !== lb) return la - lb;
+    const qa = quality(a), qb = quality(b);
+    if(qa !== qb) return qb - qa;
     const ra = FEMALE_FIRST.findIndex(n => a.name.startsWith(n));
     const rb = FEMALE_FIRST.findIndex(n => b.name.startsWith(n));
     return (ra < 0 ? 99 : ra) - (rb < 0 ? 99 : rb);
   });
   const sel = document.querySelector("select.voices");
   if(sel){
-    sel.innerHTML = voiceList.map((v,i)=>`<option value="${i}">${v.name}</option>`).join("");
-    const saved = voiceList.findIndex(v => v.name === store.get("voice"));
+    sel.innerHTML = voiceList.map((v,i)=>`<option value="${i}">${v.name}${QUALITY[quality(v)]}</option>`).join("");
+    // Saved by voice ID: iOS can list one name at two qualities. A
+    // name saved before IDs were used still matches.
+    const want = store.get("voice");
+    let saved = voiceList.findIndex(v => v.voiceURI && v.voiceURI === want);
+    if(saved < 0) saved = voiceList.findIndex(v => v.name === want);
     const idx = saved >= 0 ? saved : 0;
     sel.value = String(idx);
     voice = voiceList[idx];
@@ -391,7 +420,7 @@ function wireVoicePicker(onChange){
   if(!sel) return;
   sel.addEventListener("change", e => {
     voice = voiceList[+e.target.value];
-    if(voice) store.set("voice", voice.name);
+    if(voice) store.set("voice", voice.voiceURI || voice.name);
     if(onChange) onChange();
   });
 }
@@ -426,6 +455,7 @@ function hush(){
   const ss = window.speechSynthesis;
   clearTimeout(pendingGo);
   if(pendingDone){ const f = pendingDone; pendingDone = null; f(); }
+  if(NATIVE){ tts("stop").catch(() => {}); return; }
   if(!ss || !(ss.speaking || ss.pending)) return;
   // Only cancel what is actually playing. A cancel with nothing to
   // stop still makes the next line wait, and on iOS that wait moves
@@ -436,14 +466,32 @@ function hush(){
 }
 const isLocal = v => !!v && v.localService !== false;
 
+let lineSeq = 0;
 function speak(text, then, opts){
   let finished = false;
+  const line = ++lineSeq;
   const done = () => {
     if(finished) return;
     finished = true;
-    if(talkEl) talkEl.classList.remove("talking");
+    // A line cut off by a newer one must not switch off the newer
+    // line's talking light.
+    if(talkEl && line === lineSeq) talkEl.classList.remove("talking");
     if(then) then();
   };
+  const rate = (opts && opts.rate) || 0.9;
+
+  // iOS speaks the line itself. queueStrategy 0 cuts off whatever is
+  // playing, and the cut-off line still reports that it is over.
+  if(NATIVE){
+    clearTimeout(pendingGo);
+    if(pendingDone){ const f = pendingDone; pendingDone = null; f(); }
+    if(talkEl) talkEl.classList.add("talking");
+    const v = voice;
+    tts("speak", { text, lang: (v && v.lang) || "en-US", rate, pitch: 1.1, volume: 1,
+                   voice: v ? v.idx : -1, queueStrategy: 0 }).then(done, done);
+    return;
+  }
+
   const ss = window.speechSynthesis;
   if(!ss){ done(); return; }
 
@@ -459,7 +507,7 @@ function speak(text, then, opts){
     pendingDone = null;
     const u = new SpeechSynthesisUtterance(text);
     if(v){ u.voice = v; u.lang = v.lang; } else u.lang = "en-US";
-    u.rate = (opts && opts.rate) || 0.9; u.pitch = 1.1; u.volume = 1;
+    u.rate = rate; u.pitch = 1.1; u.volume = 1;
     current = u;
     let started = false;
     u.onstart = () => { started = true; };
@@ -489,7 +537,9 @@ function speak(text, then, opts){
   else go(voice, false);
 }
 
-if(window.speechSynthesis){
+if(NATIVE){
+  loadVoices();
+} else if(window.speechSynthesis){
   loadVoices();
   speechSynthesis.addEventListener("voiceschanged", loadVoices);
 }

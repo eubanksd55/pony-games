@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="First Sounds">
+<meta name="theme-color" content="#F7D5E4">
+<title data-word="first">Pony First Sounds</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  #title{align-items:center;justify-content:center;gap:16px;text-align:center;overflow-y:auto}
+  #hero{width:min(170px,40vw)}
+
+  #letterPills{border-radius:20px}
+  #letterPills button{padding:3px;border-radius:14px;opacity:.35;transition:opacity .15s ease}
+  #letterPills button[aria-pressed="true"]{opacity:1;background:var(--plum)}
+  #letterPills svg{width:50px;height:50px;display:block}
+
+  .gamebar .ghost{width:50px;flex:0 0 auto}
+
+  /* Picture beside the word on a wide screen, above it on a tall one. */
+  .stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vmin,44px)}
+  @media (max-aspect-ratio:1/1){.stage{flex-direction:column}}
+
+  .pic{
+    flex:0 0 auto;width:clamp(120px,30vmin,260px);aspect-ratio:1;border:none;border-radius:26px;
+    background:var(--paper);box-shadow:0 6px 0 #00000014;display:grid;place-items:center;cursor:pointer;
+  }
+  .pic .em{font-size:clamp(72px,18vmin,160px);line-height:1}
+  .pic .ear{width:50%;height:50%;color:var(--rule-base)}
+  .pic.fresh{animation:land .32s ease}
+  .pic:active{transform:scale(.97)}
+
+  .wordbox{flex:0 0 auto;width:clamp(260px,56vmin,540px)}
+  @media (max-aspect-ratio:1/1){.wordbox{width:min(84vw,540px)}}
+  .wordbox svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 0 #00000014)}
+
+  /* Letters in the word. The outer group places a letter, the inner
+     .L group is what animates, so a CSS transform never fights the
+     placement transform. */
+  .L{transform-box:fill-box;transform-origin:50% 100%;transition:transform .2s ease}
+  .L.hit .drawn{stroke:var(--plum)}
+  .L.bad .drawn{stroke:#E0803A}
+  .L.lit{transform:scale(1.12)}
+  .L.lit .drawn{stroke:var(--rule-base)}
+  .L.fresh{animation:pop .42s ease}
+  #dotg{opacity:0;transition:transform .3s ease-in-out,opacity .2s ease}
+  #dotg.on{opacity:1}
+  #dotg circle{fill:var(--rule-base)}
+
+  #shelf{flex:0 0 auto;min-height:64px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .wchip{
+    display:flex;align-items:center;gap:6px;border:none;border-radius:16px;
+    padding:4px 10px 4px 8px;background:#FFFFFFB0;cursor:pointer;animation:land .32s ease;
+  }
+  .wchip .em{font-size:34px;line-height:1}
+  .wchip svg{height:54px;width:auto;display:block}
+
+  .choices{flex:0 0 auto;display:flex;justify-content:center;gap:clamp(8px,2vw,20px);padding:4px 0 2px}
+  .cbtn{
+    border:none;background:transparent;padding:0;width:clamp(78px,16.5vmin,140px);cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:4px;transition:opacity .2s ease;
+  }
+  .cbtn > svg{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 0 #00000014);transition:transform .12s ease}
+  .cbtn:active > svg{transform:scale(.95)}
+  .cbtn .helper{height:clamp(30px,5.5vmin,46px);display:flex;align-items:center;justify-content:center;font-size:clamp(26px,5vmin,42px);line-height:1}
+  .choices:not(.helpers) .helper{display:none}
+  .cbtn.right .card{fill:var(--yes)}
+  .cbtn.right > svg{animation:pop .42s ease}
+  .cbtn.wrong .card{fill:var(--no)}
+  .cbtn.wrong{animation:shake .4s ease}
+  .cbtn.nope{opacity:.3;pointer-events:none}
+  .cbtn.glow > svg{animation:glow .8s ease-in-out infinite alternate}
+  @keyframes glow{to{transform:translateY(-6px);filter:drop-shadow(0 0 14px var(--rule-base)) drop-shadow(0 5px 0 #00000014)}}
+</style>
+</head>
+<body>
+
+<!-- ================= TITLE ================= -->
+<section class="screen on" id="title">
+  <div id="hero" data-critter="3"></div>
+  <h1 class="title"><span data-word="name">Pony</span> <em>First Sounds</em></h1>
+
+  <div class="setting">
+    <label>Letters</label>
+    <div class="pillset" id="letterPills" role="group"></div>
+  </div>
+
+  <div class="setting">
+    <label>Letter pictures</label>
+    <div class="pillset" role="group">
+      <button id="hOn" aria-pressed="true">On</button>
+      <button id="hOff" aria-pressed="false">Off</button>
+    </div>
+  </div>
+
+  <div class="voicerow">
+    <select class="voices"></select>
+    <button class="tinybtn" id="tryVoice">Hear it</button>
+  </div>
+
+  <button class="bigbtn" id="start">Play</button>
+  <a class="tinybtn" href="index.html" style="text-decoration:none">All games</a>
+</section>
+
+<!-- ================= GAME ================= -->
+<section class="screen" id="game">
+  <div class="meadow" id="meadow"></div>
+
+  <div class="gamebar">
+    <div class="ghost"></div>
+    <div class="spacer"></div>
+    <button class="speaker" id="say">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+        <path d="M17 8.5a5 5 0 010 7M20 6a9 9 0 010 12"/>
+      </svg>
+      <span>Hear it again</span>
+    </button>
+    <div class="spacer"></div>
+    <button class="iconbtn" id="quit" aria-label="Back to start">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="stage">
+    <button class="pic" id="pic" aria-label="Hear the word"></button>
+    <div class="wordbox" id="word"></div>
+  </div>
+
+  <div id="shelf"></div>
+  <div class="choices" id="choices"></div>
+</section>
+
+<!-- ================= DONE ================= -->
+<section class="screen donewrap" id="done">
+  <h2 id="doneTitle"></h2>
+  <div class="bigmeadow" id="doneMeadow"></div>
+  <p class="note" id="doneNote"></p>
+  <div class="chiprow" id="missed"></div>
+  <button class="bigbtn" id="again">Play again</button>
+  <a class="tinybtn" href="index.html" style="text-decoration:none">All games</a>
+</section>
+
+<script src="shared.js"></script>
+<script>
+"use strict";
+
+// The b / d / p drill, inside real words. She hears "dig", sees _ig,
+// and picks the first letter. Built on Pony Vowels: same card, same
+// sweep, same safe-word rule, with the slot moved to the front.
+
+const ROUNDS = 12;
+const ORDER  = ["b","d","p"];
+const SLOT   = 0;                 // which letter is missing
+const SLOW = 0.72, STRETCH = 0.5;
+const PRAISE = ["Yes!", "You got it!", "Nice listening!", "That's it!", "Super!", "Great job!"];
+
+const $ = s => document.querySelector(s);
+const meadowEl = $("#meadow"), picEl = $("#pic"), wordEl = $("#word"),
+      shelfEl = $("#shelf"), choicesEl = $("#choices");
+
+/* ---------- words ---------- */
+// Consonant-vowel-consonant, short vowel, starting with b, d or p.
+// Picked so a swapped first letter often still makes a word
+// (big / dig / pig): hearing the word change is the lesson.
+const WORDS = (
+  "bad bag bat bed beg bet big bin bit bib bud bug bun bus box bog " +
+  "dad dab den dig dip did dim dog dot dug " +
+  "pad pan pat pen pet peg pig pin pit pot pod pop pug pup pun"
+).split(" ");
+
+// Pictures show only AFTER she answers, never during the question.
+// Hardly any d word has a clear emoji, so a picture on screen would
+// tell her "not d" before she has listened. pig and dog are left off
+// because they are the p and d keywords, and the helper under the
+// tile would turn the round into picture matching.
+const PICS = {
+  bat:"🦇", bag:"👜", bed:"🛏️", bus:"🚌", bug:"🐛", box:"📦",
+  pin:"📌", pen:"🖊️", pot:"🍲", pan:"🍳"
+};
+
+// Real, kid-safe words a wrong first letter can make (big -> dig).
+// Only these are ever shown or spoken back. Anything else gets the
+// buzz and nothing lands in the slot, so a wrong tap can never put an
+// unwanted word on screen or in the voice's mouth. Add deliberately.
+const SAFE = new Set([...WORDS, ..."din bot pip bid".split(" ")]);
+
+// Pictures for each letter's keyword, from PG.KEYWORD (ball, dog,
+// pig), so this game and the letters game anchor a sound to the
+// same word. A whole dog, not a puppy face: "puppy" starts with p.
+const KEYPIC = { ball:"⚽", dog:"🐕", pig:"🐷" };
+const keyword = g => PG.KEYWORD[g];
+
+/* ---------- storage ---------- */
+const load = (k, d) => { const v = PG.store.get(k); return v === null || v === undefined ? d : v; };
+const listOf = s => String(s || "").split(",").filter(Boolean);
+
+let lettersOn = listOf(load("firstset", ORDER.join(","))).filter(g => ORDER.includes(g));
+if(lettersOn.length < 2) lettersOn = ORDER.slice();
+let helpers = load("firstpics", "on") !== "off";
+
+/* ---------- speech ---------- */
+// PG.speak with a promise around it, and a ceiling on the wait: if a
+// voice never reports that it finished, the round still moves on.
+function say(text, rate){
+  return new Promise(res => {
+    let done = false, t = 0;
+    const fin = () => { if(done) return; done = true; clearTimeout(t); res(); };
+    t = setTimeout(fin, Math.min(8000, (900 + text.length * 90) / (rate || 0.9)));
+    PG.speak(text, fin, rate ? { rate } : undefined);
+  });
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const pick = a => a[(Math.random() * a.length) | 0];
+
+/* ---------- drawing ---------- */
+// Same card, ruling and pitch as PG.wordSVG and Pony Vowels. Built
+// here because each letter needs its own handle.
+const PITCH = 46, PAD = 14, W = PAD * 2 + 3 * PITCH;
+const cx = i => PAD + i * PITCH + 23;
+
+function strip(word, opt){
+  opt = opt || {};
+  const fill = "fill" in opt ? opt.fill : word[SLOT];
+  const letters = word.split("").map((g, i) => i === SLOT ? fill : g);
+  const body = letters.map((g, i) => {
+    if(i === SLOT && !g)
+      return `<rect class="slot next" x="${PAD + i * PITCH + 3}" y="24" width="40" height="64" rx="9"/>`;
+    const paths = (PG.DRAWN[g] || []).map(d => `<path class="drawn" d="${d}"/>`).join("");
+    const cls = i === SLOT ? (opt.cls || "") : "";
+    return `<g transform="translate(${PAD + i * PITCH - 27},0)"><g class="L ${cls}">${paths}</g></g>`;
+  }).join("");
+  const dot = opt.dot
+    ? `<g id="dotg" style="transform:translateX(${cx(0)}px)"><circle cx="0" cy="98" r="4.6"/></g>` : "";
+  return `<svg viewBox="0 16 ${W} 90" preserveAspectRatio="xMidYMid meet" aria-label="${word}">
+    <rect class="card" x="1.5" y="17.5" width="${W - 3}" height="87" rx="13"/>
+    <line class="midline"  x1="8" y1="46" x2="${W - 8}" y2="46"/>
+    <line class="baseline" x1="8" y1="72" x2="${W - 8}" y2="72"/>
+    ${body}${dot}
+  </svg>`;
+}
+
+const SPEAKER = `<svg class="ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 8.5a5 5 0 010 7M20 6a9 9 0 010 12"/></svg>`;
+
+const chip = w =>
+  `<button class="wchip" data-w="${w}">${PICS[w] ? `<span class="em">${PICS[w]}</span>` : ""}${strip(w, { cls:"hit" })}</button>`;
+
+/* ---------- title settings ---------- */
+function paintLetterPills(){
+  $("#letterPills").innerHTML = ORDER.map(g =>
+    `<button data-g="${g}" aria-pressed="${lettersOn.includes(g)}" aria-label="${g}">${PG.tileSVG(g)}</button>`).join("");
+}
+// Two is the floor. One letter is not a choice, it is a tap.
+$("#letterPills").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  const g = b.dataset.g;
+  if(lettersOn.includes(g)){
+    if(lettersOn.length <= 2){ PG.unlockAudio(); PG.buzz(); return; }
+    lettersOn = lettersOn.filter(x => x !== g);
+  } else {
+    lettersOn = ORDER.filter(x => x === g || lettersOn.includes(x));
+  }
+  PG.store.set("firstset", lettersOn.join(","));
+  paintLetterPills();
+});
+
+function setHelpers(on){
+  helpers = on;
+  $("#hOn").setAttribute("aria-pressed", String(on));
+  $("#hOff").setAttribute("aria-pressed", String(!on));
+  choicesEl.classList.toggle("helpers", on);
+  PG.store.set("firstpics", on ? "on" : "off");
+}
+$("#hOn").addEventListener("click", () => setHelpers(true));
+$("#hOff").addEventListener("click", () => setHelpers(false));
+
+/* ---------- game state ---------- */
+let queue = [], round = 0, cur = "", wrongs = 0, locked = false;
+let earned = 0, clean = 0;
+let missed = new Set(), gotClean = new Set(), requeued = new Set();
+let gameTok = 0, tapSeq = 0;
+
+const ans = w => w[SLOT];
+// A word whose first letter can be swapped for another letter she has
+// on and still make a word. These are the rounds that teach most.
+const hasPair = w => lettersOn.some(g => g !== ans(w) && SAFE.has(g + w.slice(1)));
+
+// Twelve words, spread evenly across the letters she has on. Words she
+// missed last game come back first. Never the same answer three times
+// running, or the third one is answered by momentum.
+function buildQueue(){
+  const pool = WORDS.filter(w => lettersOn.includes(ans(w)));
+  const review = PG.shuffle(listOf(load("firstreview", "")).filter(w => pool.includes(w))).slice(0, 4);
+  const used = new Set(review), out = review.slice();
+  const count = {};
+  lettersOn.forEach(g => count[g] = out.filter(w => ans(w) === g).length);
+  while(out.length < ROUNDS){
+    const low = Math.min(...lettersOn.map(g => count[g]));
+    const g = pick(lettersOn.filter(x => count[x] === low));
+    let cands = pool.filter(w => ans(w) === g && !used.has(w));
+    if(!cands.length) cands = pool.filter(w => ans(w) === g);
+    const pairs = cands.filter(hasPair);
+    const w = pairs.length && Math.random() < 0.7 ? pick(pairs) : pick(cands);
+    out.push(w); used.add(w); count[g]++;
+  }
+  const triples = a => a.reduce((n, w, i) => n + (i > 1 && ans(w) === ans(a[i-1]) && ans(w) === ans(a[i-2]) ? 1 : 0), 0);
+  let best = PG.shuffle(out.slice());
+  for(let t = 0; t < 80 && triples(best) > 0; t++){
+    const next = PG.shuffle(out.slice());
+    if(triples(next) < triples(best)) best = next;
+  }
+  return best;
+}
+
+function paintPic(reveal){
+  picEl.innerHTML = reveal && PICS[cur] ? `<span class="em">${PICS[cur]}</span>` : SPEAKER;
+  picEl.classList.remove("fresh"); void picEl.offsetWidth; picEl.classList.add("fresh");
+}
+function paintWord(fill, cls){ wordEl.innerHTML = strip(cur, { fill: fill || null, cls, dot:true }); }
+function paintChoices(){
+  choicesEl.innerHTML = lettersOn.map(g =>
+    `<button class="cbtn" data-g="${g}" aria-label="${g}">${PG.tileSVG(g)}<span class="helper">${KEYPIC[keyword(g)] || ""}</span></button>`).join("");
+}
+function addChip(w){
+  if(!shelfEl.querySelector(`[data-w="${w}"]`)) shelfEl.insertAdjacentHTML("beforeend", chip(w));
+}
+
+/* ---------- rounds ---------- */
+function newGame(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  gameTok++;
+  queue = buildQueue();
+  round = 0; earned = 0; clean = 0;
+  missed = new Set(); gotClean = new Set(); requeued = new Set();
+  PG.fillMeadow(meadowEl, ROUNDS, 0);
+  PG.showScreen("game");
+  startRound();
+}
+
+async function startRound(){
+  const tok = gameTok;
+  cur = queue[round]; wrongs = 0; locked = false;
+  const seq = ++tapSeq;
+  shelfEl.innerHTML = "";
+  paintPic(false); paintWord(); paintChoices();
+  if(round === 0){
+    await say("Listen for the first sound.");
+    if(tok !== gameTok || seq !== tapSeq) return;
+  }
+  await say(cur, SLOW);
+}
+
+async function onWrong(btn, g){
+  const tok = gameTok, seq = ++tapSeq;
+  wrongs++;
+  btn.classList.add("wrong", "nope");
+  PG.buzz();
+
+  // When the wrong letter still makes a real word, show it and say
+  // it: big -> dig. That is the b / d / p lesson in one line.
+  const alt = g + cur.slice(1);
+  if(SAFE.has(alt)){
+    paintWord(g, "bad fresh");
+    addChip(alt);
+    await say("That says " + alt + ".");
+    if(tok !== gameTok || seq !== tapSeq) return;
+    paintWord();
+  }
+
+  // Second miss, or one tile left: light the right one and tie the
+  // sound to its keyword. Past that she is guessing, not listening.
+  const left = choicesEl.querySelectorAll(".cbtn:not(.nope)").length;
+  if(wrongs >= 2 || left === 1){
+    const right = choicesEl.querySelector(`.cbtn[data-g="${ans(cur)}"]`);
+    if(right) right.classList.add("glow");
+    await say(cur + " starts like " + keyword(ans(cur)) + ".");
+  } else {
+    await say("Listen. " + cur + ".", SLOW);
+  }
+}
+
+// A dot slides under each letter left to right while the voice draws
+// the word out, then the whole word lights: the finger-under-the-word
+// move she is taught for sounding out.
+function sweep(){
+  return new Promise(res => {
+    const Ls = [...wordEl.querySelectorAll(".L")];
+    const dot = wordEl.querySelector("#dotg");
+    const step = 380;
+    if(dot) dot.classList.add("on");
+    Ls.forEach((L, i) => setTimeout(() => {
+      Ls.forEach(x => x.classList.remove("lit"));
+      L.classList.add("lit");
+      if(dot) dot.style.transform = `translateX(${cx(i)}px)`;
+    }, i * step));
+    setTimeout(() => {
+      Ls.forEach(x => x.classList.add("lit"));
+      if(dot) dot.classList.remove("on");
+    }, Ls.length * step);
+    setTimeout(res, Ls.length * step + 350);
+  });
+}
+
+async function onRight(btn){
+  const tok = gameTok;
+  tapSeq++;
+  locked = true;
+  choicesEl.querySelectorAll(".cbtn").forEach(b => b.classList.remove("glow"));
+  btn.classList.add("right");
+  paintWord(ans(cur), "hit fresh");
+  paintPic(true);
+  PG.ding();
+  if(wrongs === 0){ clean++; gotClean.add(cur); } else missed.add(cur);
+
+  await wait(300);
+  if(tok !== gameTok) return;
+  await Promise.all([sweep(), say(cur, STRETCH)]);
+  if(tok !== gameTok) return;
+
+  earned++;
+  PG.fillMeadow(meadowEl, ROUNDS, earned);
+  await say(pick(PRAISE) + " " + cur + ".");
+  if(tok !== gameTok) return;
+  await wait(250);
+  if(tok !== gameTok) return;
+
+  // A missed word comes back three rounds later, once.
+  if(wrongs > 0 && !requeued.has(cur) && round + 3 < ROUNDS){
+    requeued.add(cur);
+    queue.splice(round + 3, 0, cur);
+    queue.length = ROUNDS;
+  }
+  round++;
+  if(round < ROUNDS) startRound(); else finish();
+}
+
+function finish(){
+  const S = PG.skin();
+  const perfect = clean === ROUNDS;
+  PG.fillMeadow($("#doneMeadow"), ROUNDS, ROUNDS);
+  $("#doneTitle").textContent = perfect ? "Every one, first try!" : "The " + S.place + " is full!";
+  $("#doneNote").textContent = "First try: " + clean + " / " + ROUNDS;
+  $("#missed").innerHTML = [...missed].slice(0, 8).map(chip).join("");
+
+  // Misses carry into the next game. An old one drops off once she
+  // gets it on the first try.
+  const old = listOf(load("firstreview", ""));
+  const review = [...new Set([...missed, ...old.filter(w => !gotClean.has(w))])]
+    .filter(w => WORDS.includes(w)).slice(0, 12);
+  PG.store.set("firstreview", review.join(","));
+
+  PG.showScreen("done");
+  PG.cheer();
+  say(perfect ? "Wow! Every word on the first try!" : "The " + S.place + " is full! Great listening.");
+}
+
+/* ---------- input ---------- */
+choicesEl.addEventListener("click", e => {
+  const b = e.target.closest(".cbtn");
+  if(!b || locked || b.classList.contains("nope")) return;
+  if(b.dataset.g === ans(cur)) onRight(b); else onWrong(b, b.dataset.g);
+});
+$("#say").addEventListener("click", () => { if(cur) say(cur, SLOW); });
+picEl.addEventListener("click", () => { if(cur) say(cur, SLOW); });
+document.addEventListener("click", e => {
+  const c = e.target.closest(".wchip");
+  if(c) say(c.dataset.w, SLOW);
+});
+
+const sample = "Listen for the first sound. Big.";
+PG.setTalkIndicator($("#say"));
+PG.wireVoicePicker(() => say(sample));
+$("#tryVoice").addEventListener("click", () => { PG.unlockAudio(); say(sample); });
+
+$("#start").addEventListener("click", () => { PG.unlockAudio(); newGame(); });
+$("#again").addEventListener("click", () => { PG.unlockAudio(); newGame(); });
+$("#quit").addEventListener("click", () => { gameTok++; tapSeq++; if(window.speechSynthesis) speechSynthesis.cancel(); PG.showScreen("title"); });
+
+paintLetterPills();
+setHelpers(helpers);
+PG.fillMeadow(meadowEl, ROUNDS, 0);
+PG.noDoubleTapZoom();
+</script>
+</body>
+</html>

@@ -15,6 +15,8 @@ All files live at the repo root; there is no build step and no dependencies.
 | `letters.html`     | Letters - hear it, find it on the board              |
 | `trace.html`       | Letters - write it with a finger                     |
 | `vowels.html`      | Sounding out - hear a word, fill in its middle vowel |
+| `first.html`       | Sounding out - hear a word, pick its first b, d or p |
+| `read.html`        | Sounding out - read a word, tap its picture          |
 | `spell-write.html` | Spelling - hear a word, write it letter by letter    |
 | `spell-find.html`  | Spelling - hear a word, pick it out of a lineup      |
 | `spell-build.html` | Spelling - put the jumbled letters back in order     |
@@ -82,6 +84,39 @@ and they are not this week's list.
   Texas "egg" is said "ayg".
 - **Missed words come back** three rounds later, and up to four lead off the
   next game, stored per device under `vowelreview`.
+
+## First Sounds
+
+`first.html` is the b / d / p drill inside real words, built on Pony
+Vowels: the slot is the first letter instead of the middle. She can turn
+b, d or p off on its title screen (two is the floor), stored under
+`firstset`; misses carry over under `firstreview`.
+
+- **Same `SAFE` rule as Pony Vowels.** A wrong first letter is only
+  spoken back if it makes a word on the list: big with a d becomes
+  "That says dig". Most words are picked to have such a pair.
+- **No picture during the question.** Almost no d word has a clear
+  emoji, so a picture on screen would tell her "not d" before she has
+  listened. The picture shows only after she answers.
+
+## Read It
+
+`read.html` is blending: a three-letter word, no audio, and three
+pictures. Misses carry over under `readreview`.
+
+- **The voice never says the word before she answers.** Speech engines
+  cannot say bare sounds, so the game cannot model the blend aloud.
+  Instead a dot slides slowly under each letter (Slide again replays it)
+  and tapping a letter says its `PG.KEYWORD`. A grown-up beside her
+  saying the sounds is the intended way to start.
+- **The two wrong pictures are chosen to force a full read.** One shares
+  the word's first letter and one does not, each as close to the word as
+  the bank allows (bug: bus and mug). Two that both shared the first
+  letter would let her skip the end; two that shared nothing would let
+  the first letter answer it.
+- **Every emoji in the bank is used once**, and pictures with two good
+  names (scissors for cut) are left out, because she has to name the
+  picture to herself to match it.
 
 ## Letterforms
 

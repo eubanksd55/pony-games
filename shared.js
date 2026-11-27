@@ -542,7 +542,7 @@ const SKINS = {
     key:"pony", label:"Ponies", name:"Pony", games:"Pony Games",
     letters:"Pony Letters", trace:"Pony Trace",
     write:"Pony Word Write", find:"Pony Word Find", build:"Pony Word Build",
-    vowels:"Pony Vowels",
+    vowels:"Pony Vowels", first:"Pony First Sounds", read:"Pony Read It",
     one:"pony", many:"ponies", place:"meadow",
     themeColor:"#F7D5E4", art: ponySVG
   },
@@ -550,7 +550,7 @@ const SKINS = {
     key:"dino", label:"Dinos", name:"Dino", games:"Dino Games",
     letters:"Dino Letters", trace:"Dino Trace",
     write:"Dino Word Write", find:"Dino Word Find", build:"Dino Word Build",
-    vowels:"Dino Vowels",
+    vowels:"Dino Vowels", first:"Dino First Sounds", read:"Dino Read It",
     one:"dino", many:"dinos", place:"jungle",
     themeColor:"#D9E8B8", art: dinoSVG
   }

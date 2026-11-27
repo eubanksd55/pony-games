@@ -4,8 +4,10 @@ One-time steps only a person can do. After them, every push to `main`
 that touches the games builds the app and sends it to TestFlight on its
 own, and a monthly build keeps it from expiring.
 
-Status: steps 1 to 4 done on 2026-11-27; the first build reached
-TestFlight. Step 5 is next.
+Status: all done on 2026-11-27. The app is installed on her iPad
+through TestFlight. Her own Apple ID is an internal tester: it was
+added in Users and Access with the Developer role, accepted, then
+added to the `Family` group.
 
 Apple warned on that upload: from April 2027 uploads must be built
 with the iOS 27 SDK (Xcode 27). If builds start failing then, the
@@ -63,15 +65,15 @@ The build takes about 15 minutes.
 
 ## 5. Put it on her iPad
 
-- [ ] App Store Connect, Apps, Pony Games, then the **TestFlight** tab
+- [x] App Store Connect, Apps, Pony Games, then the **TestFlight** tab
       at the top of the app's page (it only exists once the app record
       does). Once the build shows as
       ready, make an **Internal Testing** group called `Family`, turn on
       automatic distribution, and add yourself.
-- [ ] On her iPad, install **TestFlight** from the App Store. Open the
+- [x] On her iPad, install **TestFlight** from the App Store. Open the
       invite email on the iPad and accept it, or sign in to TestFlight
       with the tester's Apple ID. Install Pony Games.
-- [ ] In the app, pick a Premium voice on any game's title screen.
+- [x] In the app, pick a Premium voice on any game's title screen.
 
 Things to check on the iPad the first time:
 

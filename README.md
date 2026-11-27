@@ -24,6 +24,7 @@ All files live at the repo root; there is no build step and no dependencies.
 | `shared.js`        | Shared runtime, defines the global `PG`              |
 | `proof.html`       | Bench tool, not linked from the games                |
 | `voices.html`      | Bench tool: lists the voices this browser shares     |
+| `docs/`            | Research behind planned work (recorded voice)        |
 | `app/`             | iPad app shell (Capacitor). See below                |
 
 ## Adding a new game
@@ -138,6 +139,18 @@ Never call `speechSynthesis.cancel()` from a game.
 - **iPad Safari hides downloaded Enhanced and Premium voices from web
   pages**, so they never reach the picker, whatever is installed in
   Settings. Open `voices.html` on the device to see what it does share.
+- **In the app** (learned on her iPad with Premium voices):
+  - The plugin halves any rate under 1, so slowing is eased to half as
+    much.
+  - Pitch is left at 1, because shifting it roughens Premium voices.
+  - A stop is sent only while something is speaking. The next line
+    waits a beat and is queued, because a stop followed at once by a
+    new line clips the new line's start.
+  - A bare word gets a full stop, so its last sound is not lost.
+- **E's name is a capital "E"**, because "ee" was read as two letters.
+  `PG.spellOut` joins letter names with full stops, so each letter
+  gets its own beat. The three spelling games share it.
+- **Still not good enough.** See "Recorded voice" below.
 
 ## iPad app
 
@@ -162,6 +175,19 @@ build, so a change to a game reaches the website and the app alike.
   never stops at Apple's export question. The icon and splash are the
   hub's pony on the sky gradient, as RGB PNGs with no alpha.
 - Capacitor packages are pinned exactly in `app/package.json`.
+- **Status (2026-11-27): live on TestFlight.** It is installed on her
+  iPad. She is an internal tester: her Apple ID was added in App Store
+  Connect with the Developer role, then added to the `Family` group.
+  Build 7 is the latest.
+- **The archive is built unsigned, and the export signs it.** A signed
+  archive needs a development profile, and Apple will not make one for
+  a team with no registered devices.
+- **GitHub secrets:** `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`
+  and `ASC_KEY_P8`. The `.p8` is kept in Bitwarden, as "App Store
+  Connect API key - pony-games".
+- **From April 2027, Apple needs Xcode 27 to upload.** When builds
+  start failing, move `runs-on` from `macos-26` to a runner that has
+  it.
 
 ## Recorded voice (planned, not built)
 
@@ -191,7 +217,26 @@ no AI voice says them reliably, so keywords keep standing in.
    cannot see them. A small endpoint (on the VPS) makes a clip for an
    unknown word when it is saved; the device keeps it.
 
-Line inventory and voice research behind this: session of 2026-11-27.
+The research, the decisions and the full line inventory are in
+`docs/recorded-voice.md`.
+
+**Next session starts at step 1.** Before it, the owner:
+- creates an ElevenLabs account and an API key (the free plan is
+  enough for the audition)
+- optionally creates a Google Cloud project with the Text-to-Speech
+  API turned on, billing enabled and an API key
+- saves both keys in Bitwarden
+
+Then, in a normal terminal (not through Claude), store them as
+secrets. Each command asks for the value without showing it:
+
+```
+GH_TOKEN=$(gh auth token --user eubanksd55) gh secret set ELEVENLABS_API_KEY --repo eubanksd55/pony-games
+GH_TOKEN=$(gh auth token --user eubanksd55) gh secret set GOOGLE_TTS_API_KEY --repo eubanksd55/pony-games
+```
+
+The audition and clip generation run on GitHub Actions with those
+secrets, so a key never has to pass through a chat session.
 
 ## Letterforms
 

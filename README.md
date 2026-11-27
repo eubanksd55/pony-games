@@ -163,6 +163,36 @@ build, so a change to a game reaches the website and the app alike.
   hub's pony on the sky gradient, as RGB PNGs with no alpha.
 - Capacitor packages are pinned exactly in `app/package.json`.
 
+## Recorded voice (planned, not built)
+
+Live device speech is not good enough, even with Premium voices: words
+clip, letter names slur. The plan, agreed 2026-11-27, is to replace it
+with pre-made audio clips in one AI voice, played the same way on the
+web and in the app. Pure letter sounds ("b" with no "uh") stay out:
+no AI voice says them reliably, so keywords keep standing in.
+
+1. **Audition.** Generate the same dozen test lines (a few letter
+   names including E, A, R; bat, bed, pig at normal and slow speed; a
+   prompt; a praise line) in a handful of voices from Google Chirp 3
+   HD and ElevenLabs. An unlinked page plays them side by side on her
+   iPad. Pick one voice by ear.
+2. **Clip pipeline.** One list of every line, built from the games'
+   own data (about 600 clips: ~280 words, slow and stretched takes of
+   ~140, 36 letter names, 26 keywords, ~60 sentences and fragments).
+   A script makes any missing clip, evens loudness and trims silence
+   (ffmpeg), and writes mp3 plus a manifest. It runs on GitHub
+   Actions with the API key as a secret and commits the clips.
+   Slow and stretched words are generated slow, never stretched.
+3. **Player.** PG.speak looks the line up; a templated line plays as
+   clips back to back through Web Audio. Whole-sentence clips where
+   the variable is small, fragment plus word otherwise. The device
+   voice is only a fallback for a missing clip.
+4. **Her own spelling words.** They live on the device, so the build
+   cannot see them. A small endpoint (on the VPS) makes a clip for an
+   unknown word when it is saved; the device keeps it.
+
+Line inventory and voice research behind this: session of 2026-11-27.
+
 ## Letterforms
 
 Every glyph is drawn from `STROKES` in `shared.js` rather than from a font,

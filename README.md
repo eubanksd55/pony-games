@@ -23,6 +23,7 @@ All files live at the repo root; there is no build step and no dependencies.
 | `shared.css`       | Shared styles and both skin palettes                 |
 | `shared.js`        | Shared runtime, defines the global `PG`              |
 | `proof.html`       | Bench tool, not linked from the games                |
+| `voices.html`      | Bench tool: lists the voices this browser shares     |
 
 ## Adding a new game
 
@@ -132,6 +133,10 @@ Never call `speechSynthesis.cancel()` from a game.
 - **A line that has not started in two seconds is retried once**, on a
   device voice if the failing one was online, and that voice is kept for
   the visit.
+
+- **iPad Safari hides downloaded Enhanced and Premium voices from web
+  pages**, so they never reach the picker, whatever is installed in
+  Settings. Open `voices.html` on the device to see what it does share.
 
 ## Letterforms
 

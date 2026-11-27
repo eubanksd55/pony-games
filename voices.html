@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Check</title>
+<style>
+  :root{color-scheme:light}
+  body{font:15px/1.45 -apple-system,system-ui,sans-serif;margin:0;padding:16px;background:#FBF6F9;color:#3A2A44}
+  h1{font-size:20px;margin:0 0 4px}
+  p{margin:0 0 12px;max-width:60ch}
+  table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #EEE3EA;vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#7A5C8A}
+  td.uri{font-size:12px;color:#7A5C8A;word-break:break-all}
+  button{font:inherit;border:none;border-radius:999px;padding:6px 14px;background:#E2557F;color:#fff}
+  .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#F3E3EC}
+</style>
+</head>
+<body>
+<!-- Bench tool, not linked from the games. Lists exactly what this
+     browser hands to a web page, to compare with Settings on the
+     device. Safari is known to hide downloaded Enhanced and Premium
+     voices from web pages; this page shows whether it does here. -->
+<h1>Voice check</h1>
+<p id="summary">Loading voices...</p>
+<p><button id="again">Refresh list</button></p>
+<table>
+  <thead><tr><th></th><th>Name</th><th>Lang</th><th>Kind</th><th>Voice ID</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<script>
+"use strict";
+const rows = document.getElementById("rows"), summary = document.getElementById("summary");
+let list = [];
+// The voice ID usually names the quality: com.apple.voice.compact...,
+// .enhanced... or .premium... A missing word means a built-in voice.
+const kind = v => /premium/i.test(v.voiceURI) ? "premium"
+               : /enhanced/i.test(v.voiceURI) ? "enhanced"
+               : /compact/i.test(v.voiceURI) ? "compact" : "";
+function paint(){
+  list = speechSynthesis.getVoices()
+    .filter(v => !v.lang || v.lang.toLowerCase().startsWith("en"))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const all = speechSynthesis.getVoices().length;
+  const counts = {};
+  list.forEach(v => { const k = kind(v) || "other"; counts[k] = (counts[k] || 0) + 1; });
+  summary.textContent = `This browser gives web pages ${all} voices, ${list.length} of them English. ` +
+    Object.entries(counts).map(([k, n]) => `${n} ${k}`).join(", ") + ".";
+  rows.innerHTML = list.map((v, i) => `<tr>
+    <td><button data-i="${i}">Play</button></td>
+    <td>${v.name}${v.default ? ' <span class="tag">default</span>' : ""}</td>
+    <td>${v.lang}</td>
+    <td>${kind(v) || "-"}${v.localService === false ? " (online)" : ""}</td>
+    <td class="uri">${v.voiceURI}</td></tr>`).join("");
+}
+rows.addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  const v = list[+b.dataset.i];
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance("Hi Olivia. Big, dig, pig.");
+  u.voice = v; u.lang = v.lang;
+  speechSynthesis.speak(u);
+});
+document.getElementById("again").addEventListener("click", paint);
+if(window.speechSynthesis){
+  paint();
+  speechSynthesis.addEventListener("voiceschanged", paint);
+} else {
+  summary.textContent = "This browser has no speech at all.";
+}
+</script>
+</body>
+</html>

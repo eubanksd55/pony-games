@@ -446,6 +446,7 @@ function setTalkIndicator(el){ talkEl = el; }
 // tap that asked for it: iOS needs that for its first line.
 const START_WAIT = 2000, AFTER_CANCEL = 120;
 let current = null, pendingGo = 0, pendingDone = null, lastCancel = -1e9;
+let nativeBusy = 0;   // app lines sent to iOS and not yet over
 
 // Stop whatever is being said. Games call this rather than
 // speechSynthesis.cancel(), so the next line knows to wait its beat:
@@ -455,7 +456,10 @@ function hush(){
   const ss = window.speechSynthesis;
   clearTimeout(pendingGo);
   if(pendingDone){ const f = pendingDone; pendingDone = null; f(); }
-  if(NATIVE){ tts("stop").catch(() => {}); return; }
+  if(NATIVE){
+    if(nativeBusy > 0){ tts("stop").catch(() => {}); lastCancel = performance.now(); }
+    return;
+  }
   if(!ss || !(ss.speaking || ss.pending)) return;
   // Only cancel what is actually playing. A cancel with nothing to
   // stop still makes the next line wait, and on iOS that wait moves
@@ -480,15 +484,34 @@ function speak(text, then, opts){
   };
   const rate = (opts && opts.rate) || 0.9;
 
-  // iOS speaks the line itself. queueStrategy 0 cuts off whatever is
-  // playing, and the cut-off line still reports that it is over.
+  // iOS speaks the line itself. What was learned on her iPad:
+  // - A stop followed at once by the next line clips that line's
+  //   start. So stop only when something is playing, wait a beat,
+  //   and then queue the line (queueStrategy 1) rather than flush.
+  // - The plugin halves any rate under 1, so a slowed word came out
+  //   at a crawl where the Premium voices warble. Slowing is eased
+  //   to half as much here: 0.72 is heard as 0.86.
+  // - Pitch shifting roughens the Premium voices; they keep their own.
+  // - A bare word with no full stop can lose its last sound. (A lone
+  //   letter is left as it is: "a." can be read differently.)
+  // A stopped line still reports that it is over.
   if(NATIVE){
     clearTimeout(pendingGo);
     if(pendingDone){ const f = pendingDone; pendingDone = null; f(); }
+    hush();
     if(talkEl) talkEl.classList.add("talking");
-    const v = voice;
-    tts("speak", { text, lang: (v && v.lang) || "en-US", rate, pitch: 1.1, volume: 1,
-                   voice: v ? v.idx : -1, queueStrategy: 0 }).then(done, done);
+    const go = () => {
+      pendingDone = null;
+      const v = voice;
+      nativeBusy++;
+      tts("speak", { text: text.length < 2 || /[.!?]$/.test(text) ? text : text + ".",
+                     lang: (v && v.lang) || "en-US", rate: 1 - (1 - rate) / 2, pitch: 1, volume: 1,
+                     voice: v ? v.idx : -1, queueStrategy: 1 })
+        .then(() => { nativeBusy--; done(); }, () => { nativeBusy--; done(); });
+    };
+    const wait = AFTER_CANCEL - (performance.now() - lastCancel);
+    if(wait > 0){ pendingDone = done; pendingGo = setTimeout(go, wait); }
+    else go();
     return;
   }
 

@@ -4,11 +4,16 @@ One-time steps only a person can do. After them, every push to `main`
 that touches the games builds the app and sends it to TestFlight on its
 own, and a monthly build keeps it from expiring.
 
-Status: not started. Tick these off as they are done.
+Status: steps 1 to 4 done on 2026-11-27; the first build reached
+TestFlight. Step 5 is next.
+
+Apple warned on that upload: from April 2027 uploads must be built
+with the iOS 27 SDK (Xcode 27). If builds start failing then, the
+`macos-26` runner in the workflow needs to move to one with Xcode 27.
 
 ## 1. Join the Apple Developer Program
 
-- [ ] Go to https://developer.apple.com/programs/enroll and enroll as an
+- [x] Go to https://developer.apple.com/programs/enroll and enroll as an
       **Individual**, with the Apple ID you want to own the app. That
       Apple ID needs two-factor authentication. It costs $99 a year.
       Approval is usually within 48 hours.
@@ -17,13 +22,13 @@ Status: not started. Tick these off as they are done.
 
 Once enrolled:
 
-- [ ] **Team ID.** https://developer.apple.com/account, then Membership
+- [x] **Team ID.** https://developer.apple.com/account, then Membership
       details. Copy the 10-character Team ID.
-- [ ] **Bundle ID.** Certificates, Identifiers & Profiles, then
+- [x] **Bundle ID.** Certificates, Identifiers & Profiles, then
       Identifiers, then **+**, then App IDs, then App. Description
       `Pony Games`, Explicit Bundle ID `io.github.eubanksd55.ponygames`.
       No capabilities. Register.
-- [ ] **App record.** https://appstoreconnect.apple.com, Apps, then
+- [x] **App record.** https://appstoreconnect.apple.com, Apps, then
       **+**, then New App. Platform iOS, name `Pony Games`, language
       English (U.S.), the bundle ID above, SKU `ponygames`, Full Access.
       The name must be unused across the whole App Store, even for an
@@ -32,12 +37,12 @@ Once enrolled:
 
 ## 3. Make the key the build signs with
 
-- [ ] App Store Connect, Users and Access, Integrations, App Store
+- [x] App Store Connect, Users and Access, Integrations, App Store
       Connect API, **Team Keys**. (The first time, it asks you to
       request access; accept.) Generate a key named `GitHub TestFlight`
       with **Admin** access. Admin is needed: the build creates its own
       signing certificate with it.
-- [ ] Download the `.p8` file. Apple only lets you download it once.
+- [x] Download the `.p8` file. Apple only lets you download it once.
       Note the **Key ID** beside it and the **Issuer ID** above the list.
 
 ## 4. Hand the key to the build

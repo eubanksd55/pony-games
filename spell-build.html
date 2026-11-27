@@ -166,7 +166,7 @@ $("#peek").addEventListener("click", () => {
 /* ---------- rounds ---------- */
 // Spelled out with commas so the voice pauses between letters
 // instead of running them together into a nonsense word.
-const spellOut = w => w.split("").map(c => PG.NAMES[c] || c).join(", ");
+const spellOut = PG.spellOut;
 
 function nextWord(){
   word = queue[done];

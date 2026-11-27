@@ -95,7 +95,7 @@ let earned = 0, cleanRounds = 0, missed = [];
 
 // Spelled out with commas so the voice pauses between letters
 // instead of running them together into a nonsense word.
-const spellOut = w => w.split("").map(c => PG.NAMES[c] || c).join(", ");
+const spellOut = PG.spellOut;
 const ask = w => "Find the word " + w + "." + (mode === "spell" ? " " + spellOut(w) + "." : "");
 
 /* ---------- rounds ---------- */

@@ -19,8 +19,11 @@ const ALL_GLYPHS  = ALL_LETTERS.concat(DIGITS);
 const DEFAULT_FOCUS = ["b","d","p","q","g","j","i","y","w"];
 
 // Glyph names, spelled as real words so no voice has to improvise.
+// e is the exception: no word says it, and the iPad's Premium voices
+// read "ee" as two letters, "E, E". A lone capital E is read as its
+// name everywhere.
 const NAMES = {
-  a:"ay",   b:"bee",  c:"see",  d:"dee",  e:"ee",   f:"eff",
+  a:"ay",   b:"bee",  c:"see",  d:"dee",  e:"E",    f:"eff",
   g:"gee",  h:"aitch",i:"eye",  j:"jay",  k:"kay",  l:"ell",
   m:"em",   n:"en",   o:"oh",   p:"pea",  q:"cue",  r:"ar",
   s:"ess",  t:"tee",  u:"you",  v:"vee",  w:"double you",
@@ -573,6 +576,10 @@ if(NATIVE){
 const named  = g => isDigit(g) ? NAMES[g]
                               : (isBig(g) ? "big " : "little ") + NAMES[base(g)];
 const starts = g => "the one that starts " + KEYWORD[base(g)];
+// A word's letters, by name, for saying aloud. Full stops, not
+// commas: each name gets its own beat and a clear ending, where a
+// comma list runs the names together.
+const spellOut = w => w.split("").map(c => NAMES[c] || c).join(". ");
 
 /* ---------- art ---------- */
 function ruling(){
@@ -1163,7 +1170,7 @@ return { DEFAULT_FOCUS, ALL_LETTERS, DIGITS, ALL_GLYPHS,
          DEFAULT_WORDS, FILLER_WORDS, cleanWord, words, setWords, lookalikes,
          base, isBig, cased, shuffle, store,
          tone, ding, blip, buzz, cheer, unlockAudio,
-         loadVoices, wireVoicePicker, setTalkIndicator, speak, hush, named, starts,
+         loadVoices, wireVoicePicker, setTalkIndicator, speak, hush, named, starts, spellOut,
          ruling, tileSVG, wordSVG, wordWidth, ponySVG, dinoSVG, critterSVG, fillMeadow,
          SKINS, skin, setSkin, applySkin, mountPicker, mountSkinSwitch, focusSummary,
          mountWordPicker, mountTracer,

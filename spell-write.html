@@ -154,7 +154,7 @@ function nextWord(){
 
 // Spelled out with commas so the voice pauses between letters
 // instead of running them together into a nonsense word.
-const spellOut = w => w.split("").map(c => PG.NAMES[c]).join(", ");
+const spellOut = PG.spellOut;
 
 // Every word in her list gets a turn before any word repeats, so a
 // three-word list is still five rounds and still even-handed.

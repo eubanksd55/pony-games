@@ -118,6 +118,21 @@ pictures. Misses carry over under `readreview`.
   names (scissors for cut) are left out, because she has to name the
   picture to herself to match it.
 
+## Speech
+
+All speech goes through `PG.speak`, and every stop through `PG.hush()`.
+Never call `speechSynthesis.cancel()` from a game.
+
+- **Chrome can drop a line spoken straight after a cancel.** `hush` only
+  cancels what is actually playing, and the next line waits a short beat
+  after it. When nothing is playing a line starts at once, inside the
+  tap, which iOS needs for its first line.
+- **Device voices are listed first.** Online voices (Chrome's "Google US
+  English", Edge's "Online (Natural)" ones) can fail without an error.
+- **A line that has not started in two seconds is retried once**, on a
+  device voice if the failing one was online, and that voice is kept for
+  the visit.
+
 ## Letterforms
 
 Every glyph is drawn from `STROKES` in `shared.js` rather than from a font,

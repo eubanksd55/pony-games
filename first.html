@@ -332,7 +332,7 @@ function addChip(w){
 
 /* ---------- rounds ---------- */
 function newGame(){
-  if(window.speechSynthesis) speechSynthesis.cancel();
+  PG.hush();
   gameTok++;
   queue = buildQueue();
   round = 0; earned = 0; clean = 0;
@@ -479,7 +479,7 @@ $("#tryVoice").addEventListener("click", () => { PG.unlockAudio(); say(sample); 
 
 $("#start").addEventListener("click", () => { PG.unlockAudio(); newGame(); });
 $("#again").addEventListener("click", () => { PG.unlockAudio(); newGame(); });
-$("#quit").addEventListener("click", () => { gameTok++; tapSeq++; if(window.speechSynthesis) speechSynthesis.cancel(); PG.showScreen("title"); });
+$("#quit").addEventListener("click", () => { gameTok++; tapSeq++; PG.hush(); PG.showScreen("title"); });
 
 paintLetterPills();
 setHelpers(helpers);

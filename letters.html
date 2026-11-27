@@ -287,7 +287,7 @@ $("#tryVoice").addEventListener("click", () => { PG.unlockAudio(); PG.speak(samp
 
 $("#start").addEventListener("click", () => { PG.unlockAudio(); PG.speak("Let's find some letters!", newGame); });
 $("#again").addEventListener("click", newGame);
-$("#quit").addEventListener("click", () => { speechSynthesis.cancel(); PG.showScreen("title"); });
+$("#quit").addEventListener("click", () => { PG.hush(); PG.showScreen("title"); });
 
 PG.mountPicker($("#picker"), {collapsible:true});
 

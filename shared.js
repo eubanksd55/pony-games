@@ -364,7 +364,13 @@ function loadVoices(){
   if(!all.length) return;
   voiceList = all.filter(v => !v.lang || v.lang.toLowerCase().startsWith("en"));
   if(!voiceList.length) voiceList = all;
+  // Voices installed on the device come first. Online ones (Chrome's
+  // "Google US English", Edge's "... Online (Natural)") stream from
+  // the internet and fail silently or skip lines, so they are only
+  // used when chosen in the picker. iPad voices are all on-device.
   voiceList.sort((a,b) => {
+    const la = isLocal(a) ? 0 : 1, lb = isLocal(b) ? 0 : 1;
+    if(la !== lb) return la - lb;
     const ra = FEMALE_FIRST.findIndex(n => a.name.startsWith(n));
     const rb = FEMALE_FIRST.findIndex(n => b.name.startsWith(n));
     return (ra < 0 ? 99 : ra) - (rb < 0 ? 99 : rb);
@@ -393,19 +399,94 @@ function setTalkIndicator(el){ talkEl = el; }
 
 // opts.rate slows one line down without touching the default, for
 // a game that wants a word drawn out while she listens to it.
+//
+// Browsers drop speech in a few known ways, and each line here is
+// guarded against them:
+// - A line spoken straight after cancel() is sometimes never played
+//   (Chrome). So cancel only when something is playing, and wait a
+//   beat after it before speaking.
+// - An utterance nothing holds on to can be garbage collected, and
+//   then its end event never fires. `current` holds it.
+// - end and error can both fire for one line (iOS Safari), so the
+//   callback runs once.
+// - A line can fail without any error at all. If it has not started
+//   within START_WAIT, it is retried once. A device voice is retried
+//   as it is; an online voice is swapped for a device one, kept for
+//   the rest of the visit.
+// When nothing was playing, the line is spoken at once, inside the
+// tap that asked for it: iOS needs that for its first line.
+const START_WAIT = 2000, AFTER_CANCEL = 120;
+let current = null, pendingGo = 0, pendingDone = null, lastCancel = -1e9;
+
+// Stop whatever is being said. Games call this rather than
+// speechSynthesis.cancel(), so the next line knows to wait its beat:
+// a Play button that cancels and speaks at once is exactly the line
+// Chrome drops, and it is the first thing she should hear.
+function hush(){
+  const ss = window.speechSynthesis;
+  clearTimeout(pendingGo);
+  if(pendingDone){ const f = pendingDone; pendingDone = null; f(); }
+  if(!ss || !(ss.speaking || ss.pending)) return;
+  // Only cancel what is actually playing. A cancel with nothing to
+  // stop still makes the next line wait, and on iOS that wait moves
+  // the line outside the tap, where its first line is refused.
+  if(current) current.dropped = true;
+  ss.cancel();
+  lastCancel = performance.now();
+}
+const isLocal = v => !!v && v.localService !== false;
+
 function speak(text, then, opts){
-  if(!window.speechSynthesis){ if(then) then(); return; }
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  if(voice) u.voice = voice;
-  u.rate = (opts && opts.rate) || 0.9; u.pitch = 1.1; u.volume = 1;
-  u.lang = (voice && voice.lang) || "en-US";
-  if(talkEl) talkEl.classList.add("talking");
-  u.onend = u.onerror = () => {
+  let finished = false;
+  const done = () => {
+    if(finished) return;
+    finished = true;
     if(talkEl) talkEl.classList.remove("talking");
     if(then) then();
   };
-  speechSynthesis.speak(u);
+  const ss = window.speechSynthesis;
+  if(!ss){ done(); return; }
+
+  // A line still waiting out its pause is replaced, not lost: its
+  // caller hears that it is over.
+  clearTimeout(pendingGo);
+  if(pendingDone){ const f = pendingDone; pendingDone = null; f(); }
+  if(ss.speaking || ss.pending) hush();
+  const wait = AFTER_CANCEL - (performance.now() - lastCancel);
+  if(talkEl) talkEl.classList.add("talking");
+
+  const go = (v, retried) => {
+    pendingDone = null;
+    const u = new SpeechSynthesisUtterance(text);
+    if(v){ u.voice = v; u.lang = v.lang; } else u.lang = "en-US";
+    u.rate = (opts && opts.rate) || 0.9; u.pitch = 1.1; u.volume = 1;
+    current = u;
+    let started = false;
+    u.onstart = () => { started = true; };
+    // A line replaced by a newer one still finishes, so whatever was
+    // waiting on it moves on; the games check their own round tokens.
+    u.onend = u.onerror = () => { if(!u.retired) done(); };
+    setTimeout(() => {
+      if(started || finished || u.dropped || current !== u) return;
+      const next = !v || isLocal(v) ? v : voiceList.find(isLocal);
+      u.retired = true;
+      ss.cancel();
+      lastCancel = performance.now();
+      if(retried || next === undefined){ done(); return; }
+      if(next !== v){
+        voice = next;
+        const sel = document.querySelector("select.voices");
+        if(sel) sel.value = String(voiceList.indexOf(next));
+      }
+      pendingDone = done;
+      pendingGo = setTimeout(() => go(next, true), AFTER_CANCEL);
+    }, START_WAIT);
+    if(ss.paused) ss.resume();
+    ss.speak(u);
+  };
+
+  if(wait > 0){ pendingDone = done; pendingGo = setTimeout(() => go(voice, false), wait); }
+  else go(voice, false);
 }
 
 if(window.speechSynthesis){
@@ -1009,7 +1090,7 @@ return { DEFAULT_FOCUS, ALL_LETTERS, DIGITS, ALL_GLYPHS,
          DEFAULT_WORDS, FILLER_WORDS, cleanWord, words, setWords, lookalikes,
          base, isBig, cased, shuffle, store,
          tone, ding, blip, buzz, cheer, unlockAudio,
-         loadVoices, wireVoicePicker, setTalkIndicator, speak, named, starts,
+         loadVoices, wireVoicePicker, setTalkIndicator, speak, hush, named, starts,
          ruling, tileSVG, wordSVG, wordWidth, ponySVG, dinoSVG, critterSVG, fillMeadow,
          SKINS, skin, setSkin, applySkin, mountPicker, mountSkinSwitch, focusSummary,
          mountWordPicker, mountTracer,

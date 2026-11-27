@@ -242,7 +242,7 @@ $("#say").addEventListener("click", () => {
 
 $("#start").addEventListener("click", () => { PG.unlockAudio(); PG.speak("Let's build some words!", newGame); });
 $("#again").addEventListener("click", newGame);
-$("#quit").addEventListener("click", () => { speechSynthesis.cancel(); PG.showScreen("title"); });
+$("#quit").addEventListener("click", () => { PG.hush(); PG.showScreen("title"); });
 
 PG.mountWordPicker($("#picker"), {collapsible:true});
 

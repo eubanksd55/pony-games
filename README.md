@@ -223,7 +223,7 @@ The research, the decisions and the full line inventory are in
 
 **Step 1 is built and waiting for her ears (2026-11-27).**
 - Open https://eubanksd55.github.io/pony-games/audition/ on her iPad.
-  It is not linked from the hub. Ten voices say 14 lines (letter names
+  It is not linked from the hub. Round 1 has ten voices saying 14 lines (letter names
   A, E and R; bat, bed, pig, pot and bug; bat, bed and pig slow; a
   spelling line; a prompt; a praise line). Tap a number to play, tap
   Good when it sounded right, then press "Copy picks as text" and paste
@@ -232,12 +232,31 @@ The research, the decisions and the full line inventory are in
   Neural2-C (the spelling-words pick); ElevenLabs Jessica and Bella on
   v2, and Jessica on v3; Azure Ava HD and Emma HD. Names are hidden and
   the order is shuffled, so the brand does not sway the ear.
+- **Round 2** (switch at the top of the page) tries new ways of asking,
+  because the spelling-words tests with these services disappointed:
+  - **Cut from a sentence:** "Here is the word. [pause] bed." is made
+    and only "bed" kept, so the word ends the way a spoken sentence
+    does. Done for Chirp 3 HD Kore, ElevenLabs Jessica v2 and Azure Ava
+    HD, on letters and words only. The cut needs a pause of 300 ms or
+    more: a shorter test mistakes the hush before a final b, d, g, p or
+    t for the pause and keeps only the burst. A take that will not cut
+    cleanly is remade, up to three times.
+  - **Tagged:** ElevenLabs v3 with delivery tags (`[warmly]`,
+    `[slowly] [clearly]`), for Jessica and for "Hope - upbeat and
+    clear", a professional voice from the ElevenLabs library.
+  - **Directed (not made yet):** Gemini TTS through the same Google
+    key, with a plain-English direction per line. Google still answers
+    that the Agent Platform API is off in project `spelling-bee-1`
+    (number 927727800910). Once it answers, rerun the generator and
+    the three Gemini voices fill in.
 - The page evens out loudness and skips leading silence as it plays,
   so no voice wins by being louder or quicker to start.
 - Keys are the ones spelling-words already uses: its `.env`
   (ElevenLabs, Azure) and the Google service account key file named
   there. To remake or add clips:
   `node --env-file=../../work/spelling-words/.env audition/generate.mjs`.
+  Round 2 needs ffmpeg (`sudo apt install ffmpeg`, or point `FFMPEG` at
+  a binary). `--only=<voice ids>` limits a run, and `--force` remakes.
   It runs on the laptop, so no keys are stored in this repo's GitHub
   secrets. Step 2 decides whether the full pipeline moves to Actions.
 - No AWS (Polly) key was found on the laptop or in spelling-words, so

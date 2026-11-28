@@ -1,77 +1,91 @@
 {
-  "generated": "2026-11-28T01:31:55.820Z",
+  "generated": "2026-11-28T01:45:44.352Z",
   "slowRate": 0.72,
   "lines": [
     {
       "id": "name-a",
+      "kind": "name",
       "label": "Letter name A",
       "text": "A."
     },
     {
       "id": "name-e",
+      "kind": "name",
       "label": "Letter name E",
       "text": "E."
     },
     {
       "id": "name-r",
+      "kind": "name",
       "label": "Letter name R",
       "text": "R."
     },
     {
       "id": "bat",
+      "kind": "word",
       "label": "bat",
       "text": "bat."
     },
     {
       "id": "bed",
+      "kind": "word",
       "label": "bed",
       "text": "bed."
     },
     {
       "id": "pig",
+      "kind": "word",
       "label": "pig",
       "text": "pig."
     },
     {
       "id": "pot",
+      "kind": "word",
       "label": "pot",
       "text": "pot."
     },
     {
       "id": "bug",
+      "kind": "word",
       "label": "bug",
       "text": "bug."
     },
     {
       "id": "bat-slow",
+      "kind": "word",
       "label": "bat, slow",
       "text": "bat.",
       "slow": true
     },
     {
       "id": "bed-slow",
+      "kind": "word",
       "label": "bed, slow",
       "text": "bed.",
       "slow": true
     },
     {
       "id": "pig-slow",
+      "kind": "word",
       "label": "pig, slow",
       "text": "pig.",
       "slow": true
     },
     {
       "id": "spell",
+      "kind": "sentence",
       "label": "Spelling",
       "text": "Let's write bed. B. E. D. Start with B."
     },
     {
       "id": "prompt",
+      "kind": "sentence",
       "label": "Prompt",
       "text": "Listen for the first sound."
     },
     {
       "id": "praise",
+      "kind": "sentence",
       "label": "Praise",
       "text": "Nice listening!"
     }
@@ -80,6 +94,7 @@
     {
       "id": "g-aoede",
       "label": "Google Chirp 3 HD Aoede",
+      "round": 1,
       "provider": "google",
       "model": "en-US-Chirp3-HD-Aoede",
       "clips": [
@@ -102,6 +117,7 @@
     {
       "id": "g-kore",
       "label": "Google Chirp 3 HD Kore",
+      "round": 1,
       "provider": "google",
       "model": "en-US-Chirp3-HD-Kore",
       "clips": [
@@ -124,6 +140,7 @@
     {
       "id": "g-leda",
       "label": "Google Chirp 3 HD Leda",
+      "round": 1,
       "provider": "google",
       "model": "en-US-Chirp3-HD-Leda",
       "clips": [
@@ -146,6 +163,7 @@
     {
       "id": "g-sulafat",
       "label": "Google Chirp 3 HD Sulafat",
+      "round": 1,
       "provider": "google",
       "model": "en-US-Chirp3-HD-Sulafat",
       "clips": [
@@ -168,6 +186,7 @@
     {
       "id": "g-neural2c",
       "label": "Google Neural2-C",
+      "round": 1,
       "provider": "google",
       "model": "en-US-Neural2-C",
       "clips": [
@@ -190,6 +209,7 @@
     {
       "id": "e-jessica",
       "label": "ElevenLabs Jessica (v2)",
+      "round": 1,
       "provider": "eleven",
       "model": "eleven_multilingual_v2",
       "clips": [
@@ -212,6 +232,7 @@
     {
       "id": "e-bella",
       "label": "ElevenLabs Bella (v2)",
+      "round": 1,
       "provider": "eleven",
       "model": "eleven_multilingual_v2",
       "clips": [
@@ -234,6 +255,7 @@
     {
       "id": "e-jessica-v3",
       "label": "ElevenLabs Jessica (v3)",
+      "round": 1,
       "provider": "eleven",
       "model": "eleven_v3",
       "clips": [
@@ -256,6 +278,7 @@
     {
       "id": "a-ava",
       "label": "Azure Ava HD",
+      "round": 1,
       "provider": "azure",
       "model": "en-US-Ava:DragonHDLatestNeural",
       "clips": [
@@ -278,6 +301,7 @@
     {
       "id": "a-emma",
       "label": "Azure Emma HD",
+      "round": 1,
       "provider": "azure",
       "model": "en-US-Emma:DragonHDLatestNeural",
       "clips": [
@@ -295,6 +319,112 @@
         "spell",
         "prompt",
         "praise"
+      ]
+    },
+    {
+      "id": "e-jessica-v3-tags",
+      "label": "ElevenLabs Jessica (v3), tagged",
+      "round": 2,
+      "provider": "eleven",
+      "model": "eleven_v3",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow",
+        "spell",
+        "prompt",
+        "praise"
+      ]
+    },
+    {
+      "id": "e-hope-v3-tags",
+      "label": "ElevenLabs Hope (v3), tagged",
+      "round": 2,
+      "provider": "eleven",
+      "model": "eleven_v3",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow",
+        "spell",
+        "prompt",
+        "praise"
+      ]
+    },
+    {
+      "id": "g-kore-carrier",
+      "label": "Google Chirp 3 HD Kore, cut from a sentence",
+      "round": 2,
+      "provider": "google",
+      "model": "en-US-Chirp3-HD-Kore",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow"
+      ]
+    },
+    {
+      "id": "e-jessica-carrier",
+      "label": "ElevenLabs Jessica (v2), cut from a sentence",
+      "round": 2,
+      "provider": "eleven",
+      "model": "eleven_multilingual_v2",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow"
+      ]
+    },
+    {
+      "id": "a-ava-carrier",
+      "label": "Azure Ava HD, cut from a sentence",
+      "round": 2,
+      "provider": "azure",
+      "model": "en-US-Ava:DragonHDLatestNeural",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow"
       ]
     }
   ]

@@ -14,6 +14,8 @@
   .bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
   button{font:inherit;border:none;border-radius:999px;padding:10px 16px;background:#E2557F;color:#fff;cursor:pointer;min-height:44px}
   button.quiet{background:#F3E3EC;color:#57315C}
+  #rounds button{background:#F3E3EC;color:#57315C}
+  #rounds button.sel{background:#57315C;color:#fff}
   .line{background:#fff;border-radius:14px;padding:12px 14px;margin:0 0 12px}
   .line header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
   .line b{font-size:17px}
@@ -46,6 +48,12 @@
 <h1>Voice audition</h1>
 <p>Each line is spoken by every voice. Tap a number to hear that voice, and tap <b>Good</b> under it if it sounded right: clear, natural, and the whole word. Names are hidden so the brand does not sway the ear.</p>
 <p id="status">Tap any button to start the sound.</p>
+<p><b>Round 1</b> asks each service plainly. <b>Round 2</b> tries new ways of asking: a voice given spoken directions, delivery tags like [warmly], and words cut from the end of a sentence so they finish naturally. Cut takes have no sentence lines.</p>
+<div class="bar" id="rounds">
+  <button data-round="all">Both rounds</button>
+  <button data-round="1">Round 1</button>
+  <button data-round="2">Round 2</button>
+</div>
 <div class="bar">
   <button class="quiet" id="names">Show names</button>
   <button class="quiet" id="copy">Copy picks as text</button>
@@ -63,13 +71,16 @@
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-let M, order = [], showNames = false, ticks = {};
+let M, order = [], showNames = false, ticks = {}, round = "all";
+try { round = localStorage.getItem("audition-round") || "all"; } catch {}
+const shown = () => order.filter(v => round === "all" || String(v.round) === round);
 const KEY = "audition-ticks";
 try { ticks = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { ticks = {}; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ticks)); } catch {} };
 
-// A fixed shuffle (by a hash of the id), so numbers do not follow the
-// provider order and stay the same on every visit and device.
+// A fixed shuffle (by a hash of the id) within each round, so numbers do
+// not follow the provider order and stay the same on every visit and
+// device. Round 2 numbers follow round 1's.
 const hash = s => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
 const num = v => order.indexOf(v) + 1;
 const tag = v => showNames ? `${num(v)}. ${v.label}` : `Voice ${num(v)}`;
@@ -147,11 +158,12 @@ async function run(list){
 /* ---------- page ---------- */
 function paint(){
   $("names").textContent = showNames ? "Hide names" : "Show names";
+  document.querySelectorAll("#rounds button").forEach(b => b.classList.toggle("sel", b.dataset.round === round));
   $("lines").innerHTML = M.lines.map(l => `
     <section class="line" data-line="${l.id}">
       <header><b>${l.label}</b><q>${l.text}</q>${l.slow ? `<small>(made at ${M.slowRate}x speed)</small>` : ""}
         <button class="quiet" data-all="${l.id}">Play all</button></header>
-      <div class="voices">${order.map(v => {
+      <div class="voices">${shown().map(v => {
         const has = v.clips.includes(l.id), t = ticks[`${v.id}/${l.id}`];
         return `<div class="v">
           <button class="play" data-v="${v.id}" data-l="${l.id}" ${has ? "" : "disabled"}>${num(v)}${showNames ? `<small>${v.label}</small>` : ""}</button>
@@ -161,13 +173,14 @@ function paint(){
   scores();
 }
 function scores(){
-  const rows = order.map(v => ({ v, n: M.lines.filter(l => ticks[`${v.id}/${l.id}`]).length }));
+  const rows = shown().map(v => ({ v, n: M.lines.filter(l => ticks[`${v.id}/${l.id}`]).length }));
   $("scores").innerHTML = rows.map(({ v, n }) => `<tr>
     <td>${tag(v)}</td><td>${n} of ${v.clips.length}</td>
     <td><button class="quiet" data-every="${v.id}">Play every line</button></td></tr>`).join("");
 }
 function picksText(){
   const lines = [`Voice audition picks (${new Date().toLocaleDateString()})`, ""];
+  // Every voice, whichever round is on screen.
   for(const v of order){
     const good = M.lines.filter(l => ticks[`${v.id}/${l.id}`]).map(l => l.label);
     lines.push(`${num(v)}. ${v.label}: ${good.length} of ${v.clips.length}` + (good.length ? ` (${good.join(", ")})` : ""));
@@ -184,7 +197,7 @@ document.addEventListener("click", e => {
     play(b.dataset.v, b.dataset.l, b).catch(() => { $("status").textContent = "That clip did not load."; });
   } else if(b.dataset.all){
     const sec = b.closest(".line");
-    run(order.filter(v => v.clips.includes(b.dataset.all))
+    run(shown().filter(v => v.clips.includes(b.dataset.all))
       .map(v => [v.id, b.dataset.all, sec.querySelector(`.play[data-v="${v.id}"]`)]));
   } else if(b.dataset.every){
     const v = order.find(x => x.id === b.dataset.every);
@@ -196,6 +209,10 @@ document.addEventListener("click", e => {
     b.classList.toggle("yes", !!ticks[k]);
     b.textContent = ticks[k] ? "Good ✓" : "Good";
     scores();
+  } else if(b.dataset.round){
+    round = b.dataset.round; stop();
+    try { localStorage.setItem("audition-round", round); } catch {}
+    paint();
   } else if(b.id === "names"){
     showNames = !showNames; paint();
   } else if(b.id === "clear"){
@@ -211,7 +228,7 @@ document.addEventListener("click", e => {
 
 fetch("manifest.json").then(r => r.json()).then(m => {
   M = m;
-  order = [...m.voices].sort((a, b) => hash(a.id) - hash(b.id));
+  order = [...m.voices].sort((a, b) => (a.round || 1) - (b.round || 1) || hash(a.id) - hash(b.id));
   paint();
 }).catch(() => { $("status").textContent = "Could not load the clip list (manifest.json)."; });
 </script>

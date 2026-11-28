@@ -150,3 +150,31 @@ and read wrap it in `say(text, rate)`.
 - **Bare sounds wanted but avoided:** read.html (around line 127)
   can't model blending aloud. Recorded sounds would allow
   "c... a... t... cat". That would be a later add-on.
+
+## Audition results (2026-11-27)
+
+The owner's picks from `audition/` ("Good" per line, out of 14; cut
+takes out of 11, as they have no sentence lines).
+
+| Voice | Good |
+| --- | --- |
+| ElevenLabs Hope (v3), tagged | 11 |
+| Google Chirp 3 HD Sulafat | 10 |
+| Google Chirp 3 HD Aoede | 10 |
+| Google Chirp 3 HD Kore | 9 |
+| ElevenLabs Jessica (v3), tagged | 9 |
+| Google Gemini TTS Kore, directed | 8 |
+| Azure Emma HD, Google Chirp 3 HD Leda | 7 |
+| Kore cut from a sentence | 6 of 11 |
+| ElevenLabs Bella (v2), Jessica (v3), Azure Ava HD | 6 |
+| Jessica (v2) cut from a sentence | 5 of 11 |
+| Gemini Leda, directed | 4 |
+| Neural2-C, Jessica (v2), Gemini Aoede, Ava cut | 3 |
+
+What it shows:
+- No voice is right on every line in one take. The best is 11 of 14.
+- Plain Chirp 3 HD did better than Gemini with directions, and
+  better than its own takes cut from a sentence. Cutting from a
+  sentence did not help overall.
+- Delivery tags helped ElevenLabs v3 (Jessica 6 untagged, 9 tagged).
+- "bat" was the most often rejected word.

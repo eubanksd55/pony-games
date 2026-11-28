@@ -74,9 +74,11 @@ const ROUND1 = [
 //    out, so it gets the full, natural ending of a spoken sentence.
 //    Bare lines only; the sentences are the same as round 1.
 const ROUND2 = [
-  { id: "gm-kore", label: "Google Gemini TTS Kore, directed", provider: "gemini", name: "Kore" },
-  { id: "gm-aoede", label: "Google Gemini TTS Aoede, directed", provider: "gemini", name: "Aoede" },
-  { id: "gm-leda", label: "Google Gemini TTS Leda, directed", provider: "gemini", name: "Leda" },
+  // batch 2: added after numbers 11-15 were already heard and talked
+  // about, so they number after them instead of reshuffling them.
+  { id: "gm-kore", label: "Google Gemini TTS Kore, directed", provider: "gemini", name: "Kore", batch: 2 },
+  { id: "gm-aoede", label: "Google Gemini TTS Aoede, directed", provider: "gemini", name: "Aoede", batch: 2 },
+  { id: "gm-leda", label: "Google Gemini TTS Leda, directed", provider: "gemini", name: "Leda", batch: 2 },
   { id: "e-jessica-v3-tags", label: "ElevenLabs Jessica (v3), tagged", provider: "eleven", voiceId: "cgSgspJ2msm6clMCkdW9", model: "eleven_v3", tags: true },
   { id: "e-hope-v3-tags", label: "ElevenLabs Hope (v3), tagged", provider: "eleven", voiceId: "tnSpp4vdxKPjI9w0GnoV", model: "eleven_v3", tags: true },
   { id: "g-kore-carrier", label: "Google Chirp 3 HD Kore, cut from a sentence", provider: "google", name: "en-US-Chirp3-HD-Kore", carrier: true },
@@ -158,7 +160,9 @@ const gemini = (v, line) => googleCall(
   { name: v.name, model_name: "gemini-2.5-pro-tts" }, 1);
 
 // ---------- ElevenLabs ----------
-const TAGS = { name: "[clearly]", word: "[warmly]", slow: "[slowly] [clearly]", sentence: "[warmly] [cheerful]" };
+// v3 reads a bracketed word as a sound to perform, so only tags that name
+// a manner of speaking. "[clearly]" came out as a throat clear.
+const TAGS = { name: "[calmly]", word: "[warmly]", slow: "[slowly]", sentence: "[warmly] [cheerful]" };
 async function eleven(v, line, carrier) {
   let text = line.text;
   if (v.tags) text = `${TAGS[line.slow ? "slow" : line.kind]} ${text}`;
@@ -247,8 +251,8 @@ async function main() {
   for (const v of VOICES) {
     if (ONLY.length && !ONLY.includes(v.id)) {
       const clips = []; for (const l of LINES) if (await size(join(CLIPS, v.id, `${l.id}.mp3`))) clips.push(l.id);
-      const { provider, model, name, round } = v;
-      if (clips.length) manifest.voices.push({ id: v.id, label: v.label, round, provider, model: model || name, clips });
+      const { provider, model, name, round, batch } = v;
+      if (clips.length) manifest.voices.push({ id: v.id, label: v.label, round, batch, provider, model: model || name, clips });
       continue;
     }
     if (!HAS_KEY[v.provider]()) { console.log(`SKIP ${v.id}: no key for ${v.provider}`); continue; }
@@ -269,8 +273,8 @@ async function main() {
         }
       }));
     }
-    const { provider, model, name, round } = v;
-    manifest.voices.push({ id: v.id, label: v.label, round, provider, model: model || name, clips: LINES.map((l) => l.id).filter((id) => have.includes(id)) });
+    const { provider, model, name, round, batch } = v;
+    manifest.voices.push({ id: v.id, label: v.label, round, batch, provider, model: model || name, clips: LINES.map((l) => l.id).filter((id) => have.includes(id)) });
     console.log(`${v.id}: ${have.length}/${lines.length} clips`);
   }
   await writeFile(join(HERE, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");

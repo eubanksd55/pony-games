@@ -80,7 +80,8 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ticks)); } c
 
 // A fixed shuffle (by a hash of the id) within each round, so numbers do
 // not follow the provider order and stay the same on every visit and
-// device. Round 2 numbers follow round 1's.
+// device. Round 2 numbers follow round 1's, and a later batch of voices
+// numbers after the earlier ones, so numbers already used stay put.
 const hash = s => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
 const num = v => order.indexOf(v) + 1;
 const tag = v => showNames ? `${num(v)}. ${v.label}` : `Voice ${num(v)}`;
@@ -228,7 +229,7 @@ document.addEventListener("click", e => {
 
 fetch("manifest.json").then(r => r.json()).then(m => {
   M = m;
-  order = [...m.voices].sort((a, b) => (a.round || 1) - (b.round || 1) || hash(a.id) - hash(b.id));
+  order = [...m.voices].sort((a, b) => (a.round || 1) - (b.round || 1) || (a.batch || 1) - (b.batch || 1) || hash(a.id) - hash(b.id));
   paint();
 }).catch(() => { $("status").textContent = "Could not load the clip list (manifest.json)."; });
 </script>

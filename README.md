@@ -244,11 +244,22 @@ The research, the decisions and the full line inventory are in
   - **Tagged:** ElevenLabs v3 with delivery tags (`[warmly]`,
     `[slowly] [clearly]`), for Jessica and for "Hope - upbeat and
     clear", a professional voice from the ElevenLabs library.
-  - **Directed (not made yet):** Gemini TTS through the same Google
-    key, with a plain-English direction per line. Google still answers
-    that the Agent Platform API is off in project `spelling-bee-1`
-    (number 927727800910). Once it answers, rerun the generator and
-    the three Gemini voices fill in.
+  - **Directed:** Gemini TTS (`gemini-2.5-pro-tts`) through the same
+    Google key, with a plain-English direction per line: Kore, Aoede
+    and Leda, numbered 16 to 18 so 11 to 15 kept their numbers. It
+    needed the Agent Platform API on in `spelling-bee-1` and the role
+    Vertex AI User for the key's service account. Its rate limit
+    refuses a few clips per run; rerunning fills them in.
+  - ElevenLabs v3 performs a bracketed word as a sound: `[clearly]`
+    came out as a throat clear. Use tags that name a manner of speaking.
+- **Machine check:** `audition/check.mjs` transcribes every clip with
+  ElevenLabs speech-to-text and flags any whose words differ from the
+  line, or that has a non-speech sound (needs the `speech_to_text`
+  permission on the key). First run, 2026-11-27: no extra sounds in
+  any clip. Most misses were final or first stops heard wrong (bat as
+  "bad" or "that", bed as "bad", bug as "bud"). A recogniser can
+  mishear a bare word, so this is a guide, not a verdict. Step 2 should
+  run it on every clip and remake the ones it flags.
 - The page evens out loudness and skips leading silence as it plays,
   so no voice wins by being louder or quicker to start.
 - Keys are the ones spelling-words already uses: its `.env`

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T01:55:17.828Z",
+  "generated": "2026-11-28T02:04:26.740Z",
   "slowRate": 0.72,
   "lines": [
     {
@@ -304,6 +304,78 @@
       "round": 1,
       "provider": "azure",
       "model": "en-US-Emma:DragonHDLatestNeural",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow",
+        "spell",
+        "prompt",
+        "praise"
+      ]
+    },
+    {
+      "id": "gm-kore",
+      "label": "Google Gemini TTS Kore, directed",
+      "round": 2,
+      "batch": 2,
+      "provider": "gemini",
+      "model": "Kore",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow",
+        "spell",
+        "prompt",
+        "praise"
+      ]
+    },
+    {
+      "id": "gm-aoede",
+      "label": "Google Gemini TTS Aoede, directed",
+      "round": 2,
+      "batch": 2,
+      "provider": "gemini",
+      "model": "Aoede",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow",
+        "spell",
+        "prompt",
+        "praise"
+      ]
+    },
+    {
+      "id": "gm-leda",
+      "label": "Google Gemini TTS Leda, directed",
+      "round": 2,
+      "batch": 2,
+      "provider": "gemini",
+      "model": "Leda",
       "clips": [
         "name-a",
         "name-e",

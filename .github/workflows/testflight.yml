@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["*.html", "*.css", "*.js", "app/**", "!app/*.md", ".github/workflows/testflight.yml"]
+    paths: ["*.html", "*.css", "*.js", "voice/manifest.json", "voice/clips/**", "app/**", "!app/*.md", ".github/workflows/testflight.yml"]
   # A TestFlight build expires after 90 days. A monthly build keeps one
   # on her iPad even when nothing has changed.
   schedule:

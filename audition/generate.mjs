@@ -227,7 +227,7 @@ async function cutLast(mp3) {
 }
 
 const MAKE = { google, gemini, eleven, azure };
-async function make(v, line) {
+export async function make(v, line) {
   if (!v.carrier) return withRetry(() => MAKE[v.provider](v, line));
   // Takes vary, so a take that will not cut cleanly is retried.
   for (let take = 1; ; take++) {
@@ -237,13 +237,13 @@ async function make(v, line) {
 }
 const applies = (v, line) => !(v.carrier && line.kind === "sentence");
 
-const HAS_KEY = {
+export const HAS_KEY = {
   google: () => env.GOOGLE_TTS_API_KEY || env.GOOGLE_APPLICATION_CREDENTIALS,
   gemini: () => env.GOOGLE_APPLICATION_CREDENTIALS,
   eleven: () => env.ELEVENLABS_API_KEY,
   azure: () => env.AZURE_SPEECH_KEY && env.AZURE_SPEECH_REGION,
 };
-const size = (p) => stat(p).then((s) => s.size, () => 0);
+export const size = (p) => stat(p).then((s) => s.size, () => 0);
 
 async function main() {
   const manifest = { generated: new Date().toISOString(), slowRate: SLOW, lines: LINES, voices: [] };
@@ -282,4 +282,4 @@ async function main() {
   if (failed) process.exitCode = 1;
 }
 
-main().catch((e) => { console.error(e.message); process.exit(1); });
+if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e.message); process.exit(1); });

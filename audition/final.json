@@ -1,0 +1,1892 @@
+{
+ "generated": "2026-11-28T02:21:25.151Z",
+ "takesPerLine": 4,
+ "voices": [
+  "e-hope-v3-tags",
+  "g-sulafat",
+  "g-aoede",
+  "g-kore"
+ ],
+ "takes": {
+  "e-hope-v3-tags/name-e": [
+   {
+    "n": 1,
+    "file": "clips/final/e-hope-v3-tags/name-e-1.mp3",
+    "hash": "bcbc3db70da9932d826a91b19d625fde",
+    "heard": "E.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/e-hope-v3-tags/name-e-2.mp3",
+    "hash": "9fa983801ec75358c5485bfceb973ba4",
+    "heard": "E.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/e-hope-v3-tags/name-e-3.mp3",
+    "hash": "3df542a8ee4ba033d685a95c339484e9",
+    "heard": "E.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/e-hope-v3-tags/name-e-4.mp3",
+    "hash": "c8866fa3766f2ad955d14715f9b1c719",
+    "heard": "E.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "e-hope-v3-tags/name-a": [
+   {
+    "n": 1,
+    "file": "clips/final/e-hope-v3-tags/name-a-1.mp3",
+    "hash": "12f41be221a454a80f1478cf8ce26a4c",
+    "heard": "A.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/e-hope-v3-tags/name-a-2.mp3",
+    "hash": "a7839e667b75f03b54eda7a104aa44d0",
+    "heard": "A.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/e-hope-v3-tags/name-a-3.mp3",
+    "hash": "efc856944da50a2f32339b6ee7801744",
+    "heard": "A.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/e-hope-v3-tags/name-a-4.mp3",
+    "hash": "787db11dcb5aaa35656485a332ea2202",
+    "heard": "A.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "e-hope-v3-tags/name-r": [
+   {
+    "n": 1,
+    "file": "clips/final/e-hope-v3-tags/name-r-1.mp3",
+    "hash": "5a802e06d0da0cdf6d1f803aa7f1af0f",
+    "heard": "R.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/e-hope-v3-tags/name-r-2.mp3",
+    "hash": "6cea57913c84938193d2d35cc43a1043",
+    "heard": "R.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/e-hope-v3-tags/name-r-3.mp3",
+    "hash": "b173f6d502e24088b4d3ff1e873fd60e",
+    "heard": "R.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/e-hope-v3-tags/name-r-4.mp3",
+    "hash": "0515a836f133e6e95be69a06ae465dc8",
+    "heard": "R.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "e-hope-v3-tags/bat": [
+   {
+    "n": 1,
+    "file": "clips/final/e-hope-v3-tags/bat-1.mp3",
+    "hash": "9074708661f29779d64569451307f6a3",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/e-hope-v3-tags/bat-2.mp3",
+    "hash": "d864363d05ca1d7b3e4a2083aca844a7",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/e-hope-v3-tags/bat-3.mp3",
+    "hash": "5e34b2c687de7cd7bf1f34bd718dbd7d",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/e-hope-v3-tags/bat-4.mp3",
+    "hash": "5057d90001524ef2b011d30744f5d3d2",
+    "heard": "That.",
+    "events": [],
+    "ok": false
+   }
+  ],
+  "e-hope-v3-tags/pig": [
+   {
+    "n": 1,
+    "file": "clips/final/e-hope-v3-tags/pig-1.mp3",
+    "hash": "893cb86a65cfaee67a2c6de80da6f9b1",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/e-hope-v3-tags/pig-2.mp3",
+    "hash": "34c2a70d6b293e8fc2093ec9b5c92bcc",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/e-hope-v3-tags/pig-3.mp3",
+    "hash": "f3d28a42f3fd006d036e9c4d1feb2bc3",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/e-hope-v3-tags/pig-4.mp3",
+    "hash": "c9f898dff71d576cfc04de67754be423",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "e-hope-v3-tags/bed": [
+   {
+    "n": 1,
+    "file": "clips/final/e-hope-v3-tags/bed-1.mp3",
+    "hash": "8b36dcca6c180fb9ce131d6b6a0799dd",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/e-hope-v3-tags/bed-2.mp3",
+    "hash": "0f0fb34f26a357585bd0043049cf1979",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/e-hope-v3-tags/bed-3.mp3",
+    "hash": "577eee2c509cfa2070fc2330a2786bd5",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/e-hope-v3-tags/bed-4.mp3",
+    "hash": "c524de5bf51ef524092296eef1d90050",
+    "heard": "bed.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "e-hope-v3-tags/pot": [
+   {
+    "n": 1,
+    "file": "clips/final/e-hope-v3-tags/pot-1.mp3",
+    "hash": "b41a90c3245dd315294403bcb5d2bd78",
+    "heard": "Pot.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/e-hope-v3-tags/pot-2.mp3",
+    "hash": "b0600905130b3cb425d306d5ba556597",
+    "heard": "Pot.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/e-hope-v3-tags/pot-3.mp3",
+    "hash": "8bb7981ca7e75afdfe4e50884c992b8f",
+    "heard": "pot.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/e-hope-v3-tags/pot-4.mp3",
+    "hash": "64d4c340083d4c4b6c1316b3a8ecbdd3",
+    "heard": "Pot.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "e-hope-v3-tags/bug": [
+   {
+    "n": 1,
+    "file": "clips/final/e-hope-v3-tags/bug-1.mp3",
+    "hash": "608f1e37933bfba46857a385398fc331",
+    "heard": "Bug.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/e-hope-v3-tags/bug-2.mp3",
+    "hash": "8d99f10c8d05f45a19ca888a21ae2c53",
+    "heard": "Bug.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/e-hope-v3-tags/bug-3.mp3",
+    "hash": "b501b6a8e0ecd0c5e41a9293f9c97d5f",
+    "heard": "Bug.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/e-hope-v3-tags/bug-4.mp3",
+    "hash": "331282d6fd5d7bb4642aa37d3418f028",
+    "heard": "Bug.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "e-hope-v3-tags/bed-slow": [
+   {
+    "n": 1,
+    "file": "clips/final/e-hope-v3-tags/bed-slow-1.mp3",
+    "hash": "fea1d69fb61b46b63e02e63a0b8c0e7c",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/e-hope-v3-tags/bed-slow-2.mp3",
+    "hash": "22695e6754ca4a15726f7482ad0e6f5e",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/e-hope-v3-tags/bed-slow-3.mp3",
+    "hash": "14b505c74b6a66858619490ca8f3fb0d",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/e-hope-v3-tags/bed-slow-4.mp3",
+    "hash": "7eb6a327449a2629742673693e41e630",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "e-hope-v3-tags/bat-slow": [
+   {
+    "n": 1,
+    "file": "clips/final/e-hope-v3-tags/bat-slow-1.mp3",
+    "hash": "bd8bf72e393b134178d458cfcf895c30",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/e-hope-v3-tags/bat-slow-2.mp3",
+    "hash": "fee1088384eecf300c31799af45a885a",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/e-hope-v3-tags/bat-slow-3.mp3",
+    "hash": "5b7f2ac1f53374a2481ee139536d99a9",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/e-hope-v3-tags/bat-slow-4.mp3",
+    "hash": "9dfd37d1b8fc64a9097de2aae09d25b2",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "e-hope-v3-tags/pig-slow": [
+   {
+    "n": 1,
+    "file": "clips/final/e-hope-v3-tags/pig-slow-1.mp3",
+    "hash": "e87148b423fe71d12c4887763f07dad7",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/e-hope-v3-tags/pig-slow-2.mp3",
+    "hash": "5211761c41ccd530510e9c9be8f06572",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/e-hope-v3-tags/pig-slow-3.mp3",
+    "hash": "74facd393c3298bc48d67c7e4348c182",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/e-hope-v3-tags/pig-slow-4.mp3",
+    "hash": "23517cae362d361417d96e8ef9714cbf",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "e-hope-v3-tags/spell": [
+   {
+    "n": 1,
+    "file": "clips/final/e-hope-v3-tags/spell-1.mp3",
+    "hash": "f31253dfa392025e33b42b267af2d706",
+    "heard": "Let's write bed, B-E-D. Start with B.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/e-hope-v3-tags/spell-2.mp3",
+    "hash": "f000ed38b98009eb0d8fe64dc57ae01c",
+    "heard": "Let's write bed. B-E-D. Start with B.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/e-hope-v3-tags/spell-3.mp3",
+    "hash": "2f509378a850c27095b83f6564f77811",
+    "heard": "Let's write bed, B-E-D. Start with B.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/e-hope-v3-tags/spell-4.mp3",
+    "hash": "14f752cb97ebcba9223b4aacb7cdd57f",
+    "heard": "Let's write bed, B-E-D. Start with B.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "e-hope-v3-tags/praise": [
+   {
+    "n": 1,
+    "file": "clips/final/e-hope-v3-tags/praise-1.mp3",
+    "hash": "9a3e603db7e54ffd9e3940d12cc16eea",
+    "heard": "Nice listening.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/e-hope-v3-tags/praise-2.mp3",
+    "hash": "2dd723b8613dc56102714e0a20ba26ae",
+    "heard": "Nice listening.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/e-hope-v3-tags/praise-3.mp3",
+    "hash": "7566945964ebc450c12a404d136200f5",
+    "heard": "Nice listening.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/e-hope-v3-tags/praise-4.mp3",
+    "hash": "6668fcd5f1ee17ab44b7208ec1e6869c",
+    "heard": "Nice listening.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "e-hope-v3-tags/prompt": [
+   {
+    "n": 1,
+    "file": "clips/final/e-hope-v3-tags/prompt-1.mp3",
+    "hash": "96cc6c6472abf456ade9197f9f23976f",
+    "heard": "Listen for the first sound.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/e-hope-v3-tags/prompt-2.mp3",
+    "hash": "e3d1343ea413a5e6b6be279f7191e780",
+    "heard": "Listen for the first sound.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/e-hope-v3-tags/prompt-3.mp3",
+    "hash": "2b658cd37bbb8acd0cc6e38202827e6f",
+    "heard": "Listen for the first sound.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/e-hope-v3-tags/prompt-4.mp3",
+    "hash": "2c10880eb311582577f2819aacd4104a",
+    "heard": "Listen for the first sound.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-sulafat/name-e": [
+   {
+    "n": 1,
+    "file": "clips/final/g-sulafat/name-e-1.mp3",
+    "hash": "ad8c7e360a8b6cf04b710399774b7ccd",
+    "heard": "E.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-sulafat/name-e-2.mp3",
+    "hash": "5d852afd59aa441ddbb16cffe41b438f",
+    "heard": "E.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-sulafat/name-e-3.mp3",
+    "hash": "e0866200941c445fe019a06f0f3b9c29",
+    "heard": "E.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-sulafat/name-e-4.mp3",
+    "hash": "b7e22df62bb3862337dc693cfdd76215",
+    "heard": "E.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-sulafat/name-a": [
+   {
+    "n": 1,
+    "file": "clips/final/g-sulafat/name-a-1.mp3",
+    "hash": "4fa4e3f0c45515bc97432b57291bbe52",
+    "heard": "A.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-sulafat/name-a-2.mp3",
+    "hash": "1ffcdc2d6b310c8f12dc01b5bfc58407",
+    "heard": "A.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-sulafat/name-a-3.mp3",
+    "hash": "9e80cd39841b6ef7cb369251b2ae49d9",
+    "heard": "A.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-sulafat/name-a-4.mp3",
+    "hash": "305132f1b7a334eb36de2c51dc4373aa",
+    "heard": "A.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-sulafat/bat": [
+   {
+    "n": 1,
+    "file": "clips/final/g-sulafat/bat-1.mp3",
+    "hash": "a1b8bc89dede982e0eee5632a7f04db9",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-sulafat/bat-2.mp3",
+    "hash": "958299ffd52050609a680f6e837f91c2",
+    "heard": "Bad.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-sulafat/bat-3.mp3",
+    "hash": "82734f1773441b5a8ad569825765cff8",
+    "heard": "That.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-sulafat/bat-4.mp3",
+    "hash": "b173b9f3e7275876ca55a938ef09269c",
+    "heard": "bat.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-sulafat/name-r": [
+   {
+    "n": 1,
+    "file": "clips/final/g-sulafat/name-r-1.mp3",
+    "hash": "39e910f6d80d2d01c6d5398971e09336",
+    "heard": "R.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-sulafat/name-r-2.mp3",
+    "hash": "d814370dbd3acbfb60a66e665a4a1673",
+    "heard": "R.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-sulafat/name-r-3.mp3",
+    "hash": "e172049e36441ce6dad56205c84b5dc8",
+    "heard": "R.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-sulafat/name-r-4.mp3",
+    "hash": "f59b39867e9ca91bfc7d3605d4a3e3d3",
+    "heard": "are.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-sulafat/bed": [
+   {
+    "n": 1,
+    "file": "clips/final/g-sulafat/bed-1.mp3",
+    "hash": "52108213b469bae74e6efa0f672882ad",
+    "heard": "Third.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-sulafat/bed-2.mp3",
+    "hash": "ef063b6425ecb767ca1035e892eba9ec",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-sulafat/bed-3.mp3",
+    "hash": "c0d8f2e1dbb1b8aaf181148223aba8df",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-sulafat/bed-4.mp3",
+    "hash": "ca4d96b33fdb0ce7a5a471671b208792",
+    "heard": "The bet.",
+    "events": [],
+    "ok": false
+   }
+  ],
+  "g-sulafat/pig": [
+   {
+    "n": 1,
+    "file": "clips/final/g-sulafat/pig-1.mp3",
+    "hash": "f9029a5e1f9e4090437cedb5729f4f67",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-sulafat/pig-2.mp3",
+    "hash": "d822dbdce5a2daf6a02fecf9f32a97ac",
+    "heard": "pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-sulafat/pig-3.mp3",
+    "hash": "982e21d592d0c49f66231668e2570c34",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-sulafat/pig-4.mp3",
+    "hash": "1cc4920127242883f0fb9a31fc7042aa",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-sulafat/pot": [
+   {
+    "n": 1,
+    "file": "clips/final/g-sulafat/pot-1.mp3",
+    "hash": "606c9454f0762383d5a2c644bc7799c1",
+    "heard": "pot.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-sulafat/pot-2.mp3",
+    "hash": "2ff1de90c2c34b563929152291d8e7c4",
+    "heard": "pot.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-sulafat/pot-3.mp3",
+    "hash": "fa67c2d266381c337d0626cd5543e3ea",
+    "heard": "pot.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-sulafat/pot-4.mp3",
+    "hash": "7bcb39e7da5284e66a43ebce1952e89e",
+    "heard": "pot.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-sulafat/bug": [
+   {
+    "n": 1,
+    "file": "clips/final/g-sulafat/bug-1.mp3",
+    "hash": "62a15a1e89a598dff8bda3ef3e1d7224",
+    "heard": "Bug.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-sulafat/bug-2.mp3",
+    "hash": "bf20a8d4cc2db2ce544120073ea03c68",
+    "heard": "Bug.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-sulafat/bug-3.mp3",
+    "hash": "df925c379488b6b960e36fa96afeddac",
+    "heard": "Bug.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-sulafat/bug-4.mp3",
+    "hash": "08cdaa6a78059967d60c8e45bdde097e",
+    "heard": "Bug.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-sulafat/bed-slow": [
+   {
+    "n": 1,
+    "file": "clips/final/g-sulafat/bed-slow-1.mp3",
+    "hash": "9b9db836a9789d747f951986fc40201e",
+    "heard": "Bad.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-sulafat/bed-slow-2.mp3",
+    "hash": "f1e5ee8a6f567e52ced6c9eb84825472",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-sulafat/bed-slow-3.mp3",
+    "hash": "c05f200a46fdca921da047b0504277f3",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-sulafat/bed-slow-4.mp3",
+    "hash": "7b7bb319c3529bfed283703a0a093895",
+    "heard": "Third.",
+    "events": [],
+    "ok": false
+   }
+  ],
+  "g-sulafat/bat-slow": [
+   {
+    "n": 1,
+    "file": "clips/final/g-sulafat/bat-slow-1.mp3",
+    "hash": "7bb080921e4908ec1c8a14be95287bc0",
+    "heard": "That.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-sulafat/bat-slow-2.mp3",
+    "hash": "6094ebe57d79b377e8fe9831f8f6cfef",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-sulafat/bat-slow-3.mp3",
+    "hash": "8bffeed64e0f87b9cd1d9c677d52a607",
+    "heard": "Bad.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-sulafat/bat-slow-4.mp3",
+    "hash": "46fc276917eb16327a2ac6437283b9e3",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-sulafat/pig-slow": [
+   {
+    "n": 1,
+    "file": "clips/final/g-sulafat/pig-slow-1.mp3",
+    "hash": "1d537f1223ad4737f2491ab953c1ffa3",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-sulafat/pig-slow-2.mp3",
+    "hash": "0f18808b5890fa5d07bb7ce58fa9156e",
+    "heard": "pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-sulafat/pig-slow-3.mp3",
+    "hash": "7037d2adda390058251b4927e8ff6e2f",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-sulafat/pig-slow-4.mp3",
+    "hash": "4dbe0f72acff68bb2ec2882c03d8a832",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-sulafat/spell": [
+   {
+    "n": 1,
+    "file": "clips/final/g-sulafat/spell-1.mp3",
+    "hash": "a5de74f8de66d6969f3f0b00a3b63c6e",
+    "heard": "Let's write bed, B-E-D. Start with B.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-sulafat/spell-2.mp3",
+    "hash": "7295ed969b4fb760e1dd8825960f71ab",
+    "heard": "Let's write bed, B-E-D. Start with B.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-sulafat/spell-3.mp3",
+    "hash": "3b8d07f605637ffd8e4dfaa3c3c06ede",
+    "heard": "Let's write bed, B-E-D. Start with B.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-sulafat/spell-4.mp3",
+    "hash": "1699ce29820c56c8ae3a4bf50b556404",
+    "heard": "Let's write bed, B-E-D. Start with B.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-sulafat/praise": [
+   {
+    "n": 1,
+    "file": "clips/final/g-sulafat/praise-1.mp3",
+    "hash": "61ed978d2494d148f140e8ea7ee08e6b",
+    "heard": "Nice listening.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-sulafat/praise-2.mp3",
+    "hash": "daf29de6cd6f692abb159e8e1435eadf",
+    "heard": "Nice listening.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-sulafat/praise-3.mp3",
+    "hash": "7d747ab790c16a794fe83c60ea4d8ac8",
+    "heard": "Nice listening.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-sulafat/praise-4.mp3",
+    "hash": "d14b467d2d2d13428c220f75f0209392",
+    "heard": "Nice listening.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-sulafat/prompt": [
+   {
+    "n": 1,
+    "file": "clips/final/g-sulafat/prompt-1.mp3",
+    "hash": "140cd2f9042d4d84cd7728aa4d7067de",
+    "heard": "Listen for the first sound.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-sulafat/prompt-2.mp3",
+    "hash": "39575c33233f9cf01039dc4d777ffb93",
+    "heard": "Listen for the first sound.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-sulafat/prompt-3.mp3",
+    "hash": "6b6cf5fe043d6fb0c4ceaac259a9cf0d",
+    "heard": "Listen for the first sound.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-aoede/name-e": [
+   {
+    "n": 1,
+    "file": "clips/final/g-aoede/name-e-1.mp3",
+    "hash": "8cc5643168d4f0203853995aeb5fefa9",
+    "heard": "E.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-aoede/name-e-2.mp3",
+    "hash": "e163258c43aa464b6de97e57dcbd7030",
+    "heard": "E.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-aoede/name-e-3.mp3",
+    "hash": "e0923347f1502992b902ffb03f5ed458",
+    "heard": "8.",
+    "events": [],
+    "ok": false
+   }
+  ],
+  "g-aoede/name-a": [
+   {
+    "n": 1,
+    "file": "clips/final/g-aoede/name-a-1.mp3",
+    "hash": "04c32aef91b45059ea63694223d48739",
+    "heard": "A.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-aoede/name-a-2.mp3",
+    "hash": "f586c22d0e0926c5b0a1ca11871c3ed7",
+    "heard": "A.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-aoede/name-a-3.mp3",
+    "hash": "820486c2964af6183e7ed14ced5c9509",
+    "heard": "Eight.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-aoede/name-a-4.mp3",
+    "hash": "b459d7424c2c6127eb500ae4ae933d64",
+    "heard": "A.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-aoede/name-r": [
+   {
+    "n": 1,
+    "file": "clips/final/g-aoede/name-r-1.mp3",
+    "hash": "e236b9c8086e4f2a61c92aafb8d77ab1",
+    "heard": "R.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-aoede/name-r-2.mp3",
+    "hash": "1aa4a5e7d61379c65fc0b012d2a5587a",
+    "heard": "R.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-aoede/name-r-3.mp3",
+    "hash": "415153f14476a8e6a130ae70018d0726",
+    "heard": "R.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-aoede/name-r-4.mp3",
+    "hash": "3d57cd16b9d87a33620b08699d4ce9a3",
+    "heard": "R.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-aoede/bat": [
+   {
+    "n": 1,
+    "file": "clips/final/g-aoede/bat-1.mp3",
+    "hash": "71e7d7e18088a7226923e500b362cd96",
+    "heard": "that.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-aoede/bat-2.mp3",
+    "hash": "8175af68e72cb2a0425044a2e007d49d",
+    "heard": "That.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-aoede/bat-3.mp3",
+    "hash": "4fe2f4b31d6543a22708203cd0b959aa",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-aoede/bat-4.mp3",
+    "hash": "c14b465b6866d223e926311a00e8e7c0",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-aoede/bed": [
+   {
+    "n": 1,
+    "file": "clips/final/g-aoede/bed-1.mp3",
+    "hash": "66e0ddb552accc7d36a421d6d6219024",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-aoede/bed-2.mp3",
+    "hash": "fa6f425368b497b958e309bf548492b2",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-aoede/bed-3.mp3",
+    "hash": "6a98f451a31fd943d3b6ffafae7d90b4",
+    "heard": "The-",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-aoede/bed-4.mp3",
+    "hash": "38d4680608c3034da533a7f645eb5b49",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-aoede/pig": [
+   {
+    "n": 1,
+    "file": "clips/final/g-aoede/pig-1.mp3",
+    "hash": "6aef6c9263182ad8c32c565d2a724d2e",
+    "heard": "Peg.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-aoede/pig-2.mp3",
+    "hash": "7fe891d31156bb3f9e5219b1fc9edfef",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-aoede/pig-3.mp3",
+    "hash": "9197f1adaa5c234acdaf2e820e2f1eb4",
+    "heard": "Hey.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-aoede/pig-4.mp3",
+    "hash": "19ac134312afec376077edea538e22ed",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-aoede/pot": [
+   {
+    "n": 1,
+    "file": "clips/final/g-aoede/pot-1.mp3",
+    "hash": "b7250bda9945c6227d6f0d2282135f8d",
+    "heard": "pot.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-aoede/pot-2.mp3",
+    "hash": "c545d1f354045e392fa2687a1b9856dc",
+    "heard": "part.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-aoede/pot-3.mp3",
+    "hash": "abcbf6ef6d2af6639b2ecc67cf51cea6",
+    "heard": "pie.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-aoede/pot-4.mp3",
+    "hash": "b7ee2be19ea91082d160d7c20802837d",
+    "heard": "Pot.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-aoede/bug": [
+   {
+    "n": 1,
+    "file": "clips/final/g-aoede/bug-1.mp3",
+    "hash": "df213ff191862ddb4bd3cadfae26740d",
+    "heard": "Bug.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-aoede/bug-2.mp3",
+    "hash": "2bfeab09051e6996c7a60aec78f7591c",
+    "heard": "Bug.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-aoede/bug-3.mp3",
+    "hash": "a18dfbc1b68d61e17f12708b65e24ee8",
+    "heard": "Bug.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-aoede/bug-4.mp3",
+    "hash": "f614d77401edaaf9a106121f4d89dc43",
+    "heard": "Bug.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-aoede/bed-slow": [
+   {
+    "n": 1,
+    "file": "clips/final/g-aoede/bed-slow-1.mp3",
+    "hash": "d78b003db541afa3b3e82cf53697121b",
+    "heard": "Third.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-aoede/bed-slow-2.mp3",
+    "hash": "fe6d3cad48a36eeb5631ebfd5473a0f3",
+    "heard": "Bad.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-aoede/bed-slow-3.mp3",
+    "hash": "14a0e85c5fe3b675b469e4d160ddf578",
+    "heard": "bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-aoede/bed-slow-4.mp3",
+    "hash": "71fa42cb29d336233d18915035085942",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-aoede/bat-slow": [
+   {
+    "n": 1,
+    "file": "clips/final/g-aoede/bat-slow-1.mp3",
+    "hash": "6c7b17bd8677136cbfe2e265bbd0a878",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-aoede/bat-slow-2.mp3",
+    "hash": "d78eea31011f44242787a4955ff3ac82",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-aoede/bat-slow-3.mp3",
+    "hash": "5ad435b6da051ecdb2aa06fab0f1bd80",
+    "heard": "bat.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-aoede/bat-slow-4.mp3",
+    "hash": "90b1ccd85dcd2f993fa89668df059dcb",
+    "heard": "That.",
+    "events": [],
+    "ok": false
+   }
+  ],
+  "g-aoede/pig-slow": [
+   {
+    "n": 1,
+    "file": "clips/final/g-aoede/pig-slow-1.mp3",
+    "hash": "21f9a27116e98a4ae9b203fb21a2fdd4",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-aoede/pig-slow-2.mp3",
+    "hash": "3b9f422f10054a661af3fae17cbdfadd",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-aoede/pig-slow-3.mp3",
+    "hash": "74de1196f420c42df0c5c5c10ee2dbc2",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-aoede/pig-slow-4.mp3",
+    "hash": "f65129abf23644428d06fcd2bd3ea94f",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-aoede/spell": [
+   {
+    "n": 1,
+    "file": "clips/final/g-aoede/spell-1.mp3",
+    "hash": "cb25c1ec548e0f0f9fddf72e56755105",
+    "heard": "Let's write bed, B-E-D. Start with B.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-aoede/spell-2.mp3",
+    "hash": "02cca0d084d89b7d8af6f97552194104",
+    "heard": "Let's write bed, B-E-D. Start with B.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-aoede/spell-3.mp3",
+    "hash": "145fbf6b414df6a886e1c55b87e5e25c",
+    "heard": "Let's write bed. B-E-D. Start with B.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-aoede/spell-4.mp3",
+    "hash": "be57f4161f0a64ed8446dd959c228c4c",
+    "heard": "Let's write bed, B-E-D. Start with B.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-aoede/praise": [
+   {
+    "n": 1,
+    "file": "clips/final/g-aoede/praise-1.mp3",
+    "hash": "809331fbc53d06bafa831f849209e3db",
+    "heard": "Nice listening.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-aoede/praise-2.mp3",
+    "hash": "650fd6ab0fb7551cc18deca963876bb1",
+    "heard": "Nice listening.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-aoede/praise-3.mp3",
+    "hash": "d435c2d62c445f92c1b9a4206c0c65d2",
+    "heard": "Nice listening.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-aoede/praise-4.mp3",
+    "hash": "d4d648fd6fece1bf56c595acd1156960",
+    "heard": "Nice listening.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-aoede/prompt": [
+   {
+    "n": 1,
+    "file": "clips/final/g-aoede/prompt-1.mp3",
+    "hash": "054994fc477492e072be0d91ea145581",
+    "heard": "Listen for the first sound.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-aoede/prompt-2.mp3",
+    "hash": "8e4c8016cdf47b1a08398bb19045d851",
+    "heard": "Listen for the first sound.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-aoede/prompt-3.mp3",
+    "hash": "99648bd6d31f9e940b3a84f551402e28",
+    "heard": "Listen for the first sound.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-aoede/prompt-4.mp3",
+    "hash": "6e2c2745e2a4f1e7c9e1361cf8c631e2",
+    "heard": "Listen for the first sound.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-kore/name-e": [
+   {
+    "n": 1,
+    "file": "clips/final/g-kore/name-e-1.mp3",
+    "hash": "3b200e4c73bc239ce45e734bb06f3b0e",
+    "heard": "E.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-kore/name-e-2.mp3",
+    "hash": "762d059cc90f4a16d97050f0eaf8b22d",
+    "heard": "Mm.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-kore/name-e-3.mp3",
+    "hash": "c8ca515e15ff923fcea855ccac9b267a",
+    "heard": "E.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-kore/name-e-4.mp3",
+    "hash": "1eb06f0fe052d07110f4479702b8af9b",
+    "heard": "E.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-kore/name-a": [
+   {
+    "n": 1,
+    "file": "clips/final/g-kore/name-a-1.mp3",
+    "hash": "6580101024ff17cac0774293d5c310bd",
+    "heard": "A.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-kore/name-a-2.mp3",
+    "hash": "a7992ae03e5723ca6719052821c3e4c4",
+    "heard": "A.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-kore/name-a-3.mp3",
+    "hash": "da1f63cb7ce9f5be4adb01d1bc171e88",
+    "heard": "A.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-kore/name-a-4.mp3",
+    "hash": "fe0e99503952e9b19209fe0c6c788022",
+    "heard": "A.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-kore/bat": [
+   {
+    "n": 1,
+    "file": "clips/final/g-kore/bat-1.mp3",
+    "hash": "777ac71240b9352e7023ed691494779b",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-kore/bat-2.mp3",
+    "hash": "743ec6886bccba87cf229ef7729d72f5",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-kore/bat-3.mp3",
+    "hash": "d00486804c8cf896ad706be632874d2d",
+    "heard": "Bad.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-kore/bat-4.mp3",
+    "hash": "c4b0b35403870a78087389be96cfd7f1",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-kore/name-r": [
+   {
+    "n": 1,
+    "file": "clips/final/g-kore/name-r-1.mp3",
+    "hash": "342e3332c66d1f69befd954ae7c28eb1",
+    "heard": "R.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-kore/name-r-2.mp3",
+    "hash": "27ba481b6ed8247018a0cb12baab2617",
+    "heard": "are.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-kore/name-r-3.mp3",
+    "hash": "b173db3fcf874c80f76c4c6a788ccc83",
+    "heard": "are.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-kore/name-r-4.mp3",
+    "hash": "12ae0efbd9a7104172ead6b5b5a6da3e",
+    "heard": "R.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-kore/pig": [
+   {
+    "n": 1,
+    "file": "clips/final/g-kore/pig-1.mp3",
+    "hash": "f81867520f20b81dcc3692b88c7f7e47",
+    "heard": "Pig?",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-kore/pig-2.mp3",
+    "hash": "eaebc1d0dff204f0102fb2e0b04c7001",
+    "heard": "Kick.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-kore/pig-3.mp3",
+    "hash": "20458ed1d2fe137a784ce08325cff45b",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-kore/pig-4.mp3",
+    "hash": "37912a7947b01b4d5fbd54a86e33f5f0",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-kore/bed": [
+   {
+    "n": 1,
+    "file": "clips/final/g-kore/bed-1.mp3",
+    "hash": "7dc6f106caee1055b491d879f5e5d863",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-kore/bed-2.mp3",
+    "hash": "fdfbb4b5e0f10d872e7727fd4f379ce0",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-kore/bed-3.mp3",
+    "hash": "38e8482219fcf05861d34631f65b661e",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-kore/bed-4.mp3",
+    "hash": "1cb6b660723782cd09e49d1a766e9dba",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-kore/pot": [
+   {
+    "n": 1,
+    "file": "clips/final/g-kore/pot-1.mp3",
+    "hash": "14481a1071081a4ee3ecbd0dc3a3b864",
+    "heard": "Pot.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-kore/pot-2.mp3",
+    "hash": "7e2a11039194c099e24b2d4cfdedf89b",
+    "heard": "Pot.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-kore/pot-3.mp3",
+    "hash": "371086ee3102101d9b526407f6e998e2",
+    "heard": "Pot.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-kore/pot-4.mp3",
+    "hash": "96a5718462e53f34ea9afcf4f0b1e4a0",
+    "heard": "pie.",
+    "events": [],
+    "ok": false
+   }
+  ],
+  "g-kore/bug": [
+   {
+    "n": 1,
+    "file": "clips/final/g-kore/bug-1.mp3",
+    "hash": "692b7c1998c31d03a13ea417cc47bbd6",
+    "heard": "Bug.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-kore/bug-2.mp3",
+    "hash": "c152d89379a1bf501f63e56640a4e917",
+    "heard": "Bug.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-kore/bug-3.mp3",
+    "hash": "8ae30265e6a5cfdc20e6233a7424df66",
+    "heard": "Bug.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-kore/bug-4.mp3",
+    "hash": "a3c91f4c5b16527bbcb1d7477d86e237",
+    "heard": "Bug.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-kore/bat-slow": [
+   {
+    "n": 1,
+    "file": "clips/final/g-kore/bat-slow-1.mp3",
+    "hash": "4ade3616074e94e6319894c2a2782c06",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-kore/bat-slow-2.mp3",
+    "hash": "6ebf2417a7fa70a16c30cf12ca8c02ed",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-kore/bat-slow-3.mp3",
+    "hash": "fcc91b3777c65a75392473bc5d913a82",
+    "heard": "Fat.",
+    "events": [],
+    "ok": false
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-kore/bat-slow-4.mp3",
+    "hash": "730efb6974531a2f2c5cefd7d29611e7",
+    "heard": "Bat.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-kore/bed-slow": [
+   {
+    "n": 1,
+    "file": "clips/final/g-kore/bed-slow-1.mp3",
+    "hash": "df66a708b0c330aeef0cbac788dc8a8f",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-kore/bed-slow-2.mp3",
+    "hash": "fe080d75f24e81f6cb9e7eb5814b0bce",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-kore/bed-slow-3.mp3",
+    "hash": "088ecf5e81962f4ca01f08b5c4c8b4e4",
+    "heard": "Bed.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-kore/pig-slow": [
+   {
+    "n": 1,
+    "file": "clips/final/g-kore/pig-slow-1.mp3",
+    "hash": "a633584d466452257336724f3e5fa731",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-kore/pig-slow-2.mp3",
+    "hash": "a0cac702d02396f598d01465c863b3fd",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-kore/pig-slow-3.mp3",
+    "hash": "4c9185f7bdd2a27a3a4a025a06f9b06d",
+    "heard": "Pig.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-kore/pig-slow-4.mp3",
+    "hash": "3ce46569b8aa857e98fb7fc75e49313c",
+    "heard": "pig.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-kore/spell": [
+   {
+    "n": 1,
+    "file": "clips/final/g-kore/spell-1.mp3",
+    "hash": "3f76cac0af0cc4aaad410fcc9862e91f",
+    "heard": "Let's write bed. B-E-D. Start with B.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-kore/spell-2.mp3",
+    "hash": "8b1621fbb600e530b9590a48f902cbb1",
+    "heard": "Let's write bed, B-E-D. Start with B.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-kore/spell-3.mp3",
+    "hash": "4e7786c11a96092172ea82ec4a40c469",
+    "heard": "Let's write bed, B-E-D. Start with B.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-kore/spell-4.mp3",
+    "hash": "476c62acb7fa547e6987d7877595c429",
+    "heard": "Let's write bed, B-E-D. Start with B.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-kore/praise": [
+   {
+    "n": 1,
+    "file": "clips/final/g-kore/praise-1.mp3",
+    "hash": "cd8c0ccb656fc1d076e893325110222d",
+    "heard": "Nice listening.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-kore/praise-2.mp3",
+    "hash": "f22affcb4ef1697e50df1dc0b8f41bb5",
+    "heard": "Nice listening.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-kore/praise-3.mp3",
+    "hash": "2749a2161281850ced2c8bb11a3edb28",
+    "heard": "Nice listening.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-kore/praise-4.mp3",
+    "hash": "f9e06843c23be9a7908c0ceb238ff12b",
+    "heard": "Nice listening.",
+    "events": [],
+    "ok": true
+   }
+  ],
+  "g-kore/prompt": [
+   {
+    "n": 1,
+    "file": "clips/final/g-kore/prompt-1.mp3",
+    "hash": "d6828f87f51755daabc6c145c8e5a23f",
+    "heard": "Listen for the first sound.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 2,
+    "file": "clips/final/g-kore/prompt-2.mp3",
+    "hash": "48630299814b242a264bca36cbbbee35",
+    "heard": "Listen for the first sound.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 3,
+    "file": "clips/final/g-kore/prompt-3.mp3",
+    "hash": "0bdbaa0737302dbaa052471530688381",
+    "heard": "Listen for the first sound.",
+    "events": [],
+    "ok": true
+   },
+   {
+    "n": 4,
+    "file": "clips/final/g-kore/prompt-4.mp3",
+    "hash": "36635b2a7c8cf8b168258a3e16c032f2",
+    "heard": "Listen for the first sound.",
+    "events": [],
+    "ok": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Final</title>
+<style>
+  :root{color-scheme:light}
+  body{font:16px/1.45 -apple-system,system-ui,sans-serif;margin:0;padding:16px;background:#FBF6F9;color:#3A2A44}
+  main{max-width:980px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 4px}
+  h2{font-size:17px;margin:24px 0 8px}
+  p{margin:0 0 12px;max-width:65ch}
+  a{color:#7A4A80}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  button{font:inherit;border:none;border-radius:999px;padding:10px 16px;background:#E2557F;color:#fff;cursor:pointer;min-height:44px}
+  button.quiet{background:#F3E3EC;color:#57315C}
+  .line{background:#fff;border-radius:14px;padding:12px 14px;margin:0 0 12px}
+  .line header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+  .line b{font-size:17px}
+  .line q{color:#7A5C8A}
+  .row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #EEE3EA;flex-wrap:wrap}
+  .who{width:92px;font-weight:700;font-size:15px}
+  .who small{display:block;font-weight:400;font-size:11px;color:#7A5C8A;line-height:1.2}
+  .takes{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+  .t{display:flex;flex-direction:column;gap:4px;width:72px}
+  .t .play{border-radius:12px;padding:6px 4px;font-weight:700;background:#7A4A80}
+  .t .play.on{background:#E2557F;outline:3px solid #E2557F;outline-offset:2px}
+  .t.flag .play{background:#B9A6C4}
+  .t .note{font-size:11px;line-height:1.2;color:#7A5C8A;min-height:13px;text-align:center;overflow-wrap:anywhere}
+  .t .pick{border-radius:12px;padding:4px;min-height:36px;background:#F3E3EC;color:#57315C;font-size:14px}
+  .t .pick.yes{background:#8FDCBB;color:#1E4D38;font-weight:700}
+  @media (max-width:560px){ .who{width:100%} }
+  table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #EEE3EA;vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#7A5C8A}
+  #status{font-size:14px;color:#7A5C8A}
+  textarea{width:100%;box-sizing:border-box;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+  footer{font-size:13px;color:#7A5C8A;margin-top:20px}
+</style>
+</head>
+<body>
+<!-- Bench tool, not linked from the games. Final round of the voice
+     audition: several takes of every line in each finalist voice, made
+     by final.mjs. A voice wins by having one right take per line, which
+     is how the real clip set will be made. -->
+<main>
+<h1>Voice audition: final</h1>
+<p>Four finalists, up to four takes of every line each. For each voice, tap the takes and press <b>Best</b> on the one you would keep. Leave a voice without a pick if none of its takes is right. Greyed takes were flagged by the machine check, with what it heard underneath; they are there in case it misheard.</p>
+<p><a href="./">Back to rounds 1 and 2</a></p>
+<p id="status">Tap any button to start the sound.</p>
+<div class="bar">
+  <button class="quiet" id="names">Show names</button>
+  <button class="quiet" id="copy">Copy picks as text</button>
+  <button class="quiet" id="clear">Clear picks</button>
+</div>
+<div id="lines"></div>
+<h2>Scores</h2>
+<table>
+  <thead><tr><th>Voice</th><th>Lines with a pick</th><th>Still missing</th></tr></thead>
+  <tbody id="scores"></tbody>
+</table>
+<textarea id="out" hidden readonly></textarea>
+<footer>Clips made with Google Cloud Text-to-Speech and ElevenLabs.</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let M, F, voices = [], showNames = false, picks = {};
+const KEY = "audition-final-picks";
+try { picks = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { picks = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch {} };
+
+// Same numbers as the rounds page (index.html), so "voice 12" means the
+// same voice on both.
+const hash = s => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+/* ---------- audio (as on the rounds page) ---------- */
+let ctx, playing;
+const cache = new Map();
+function audio(){
+  if(!ctx){
+    try { if(navigator.audioSession) navigator.audioSession.type = "playback"; } catch {}
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if(ctx.state === "suspended") ctx.resume();
+  return ctx;
+}
+function measure(buf){
+  const d = buf.getChannelData(0), n = d.length, th = 0.02;
+  let a = 0, b = n - 1;
+  while(a < n && Math.abs(d[a]) < th) a++;
+  while(b > a && Math.abs(d[b]) < th) b--;
+  let sum = 0, peak = 0;
+  for(let i = a; i <= b; i++){ sum += d[i] * d[i]; peak = Math.max(peak, Math.abs(d[i])); }
+  const rms = Math.sqrt(sum / Math.max(1, b - a + 1)) || 1e-4;
+  const gain = Math.min(0.1 / rms, 0.95 / (peak || 1), 6);
+  const sr = buf.sampleRate;
+  const start = Math.max(0, a / sr - 0.015), end = Math.min(buf.duration, b / sr + 0.08);
+  return { buf, gain, start, dur: end - start };
+}
+function load(file){
+  if(!cache.has(file)) cache.set(file, fetch(file)
+    .then(r => { if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    .then(b => new Promise((ok, no) => audio().decodeAudioData(b, ok, no)))
+    .then(measure)
+    .catch(e => { cache.delete(file); throw e; }));
+  return cache.get(file);
+}
+async function play(file, btn){
+  const c = audio();
+  const clip = await load(file);
+  if(playing){ try { playing.stop(); } catch {} }
+  const src = c.createBufferSource(), g = c.createGain();
+  src.buffer = clip.buf; g.gain.value = clip.gain;
+  src.connect(g).connect(c.destination);
+  document.querySelectorAll(".play.on").forEach(b => b.classList.remove("on"));
+  btn.classList.add("on");
+  playing = src;
+  src.onended = () => { btn.classList.remove("on"); if(playing === src) playing = null; };
+  src.start(0, clip.start, clip.dur);
+}
+
+/* ---------- page ---------- */
+const who = v => `Voice ${v.num}${showNames ? `<small>${esc(v.label)}</small>` : ""}`;
+function paint(){
+  $("names").textContent = showNames ? "Hide names" : "Show names";
+  $("lines").innerHTML = M.lines.map(l => `
+    <section class="line">
+      <header><b>${esc(l.label)}</b><q>${esc(l.text)}</q></header>
+      ${voices.map(v => {
+        const key = `${v.id}/${l.id}`;
+        return `<div class="row"><div class="who">${who(v)}</div><div class="takes">${
+          (F.takes[key] || []).map(t => {
+            const on = picks[key] === t.n;
+            return `<div class="t ${t.ok ? "" : "flag"}">
+              <button class="play" data-file="${t.file}">Take ${t.n}</button>
+              <div class="note">${t.ok ? "" : esc(t.events?.length ? t.events.join(", ") : `"${t.heard}"`)}</div>
+              <button class="pick ${on ? "yes" : ""}" data-key="${key}" data-n="${t.n}">${on ? "Best ✓" : "Best"}</button>
+            </div>`; }).join("")
+        }</div></div>`; }).join("")}
+    </section>`).join("");
+  scores();
+}
+function tally(v){
+  const missing = M.lines.filter(l => !picks[`${v.id}/${l.id}`]).map(l => l.label);
+  return { have: M.lines.length - missing.length, missing };
+}
+function scores(){
+  $("scores").innerHTML = voices.map(v => { const t = tally(v); return `<tr>
+    <td>Voice ${v.num}${showNames ? ` (${esc(v.label)})` : ""}</td><td>${t.have} of ${M.lines.length}</td>
+    <td>${t.missing.length ? esc(t.missing.join(", ")) : "none"}</td></tr>`; }).join("");
+}
+function picksText(){
+  const out = [`Voice audition final picks (${new Date().toLocaleDateString()})`, ""];
+  for(const v of voices){
+    const t = tally(v);
+    out.push(`${v.num}. ${v.label}: ${t.have} of ${M.lines.length}` + (t.missing.length ? ` (missing: ${t.missing.join(", ")})` : ""));
+    out.push("   takes: " + M.lines.map(l => `${l.id} ${picks[`${v.id}/${l.id}`] || "-"}`).join(", "));
+  }
+  return out.join("\n");
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b || !M) return;
+  audio();
+  $("status").textContent = "";
+  if(b.dataset.file){
+    play(b.dataset.file, b).catch(() => { $("status").textContent = "That take did not load."; });
+  } else if(b.dataset.key){
+    const k = b.dataset.key, n = +b.dataset.n;
+    if(picks[k] === n) delete picks[k]; else picks[k] = n;
+    save();
+    b.closest(".takes").querySelectorAll(".pick").forEach(p => {
+      const on = picks[k] === +p.dataset.n;
+      p.classList.toggle("yes", on); p.textContent = on ? "Best ✓" : "Best";
+    });
+    scores();
+  } else if(b.id === "names"){
+    showNames = !showNames; paint();
+  } else if(b.id === "clear"){
+    if(confirm("Clear every pick?")){ picks = {}; save(); paint(); }
+  } else if(b.id === "copy"){
+    const t = picksText(), out = $("out");
+    out.value = t; out.hidden = false;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject())
+      .then(() => { $("status").textContent = "Copied. Paste it back into the chat."; },
+            () => { out.select(); $("status").textContent = "Copy the text in the box below."; });
+  }
+});
+
+Promise.all([fetch("manifest.json").then(r => r.json()), fetch("final.json").then(r => r.json())]).then(([m, f]) => {
+  M = m; F = f;
+  const order = [...m.voices].sort((a, b) => (a.round || 1) - (b.round || 1) || (a.batch || 1) - (b.batch || 1) || hash(a.id) - hash(b.id));
+  voices = order.map((v, i) => ({ ...v, num: i + 1 })).filter(v => f.voices.includes(v.id));
+  paint();
+}).catch(() => { $("status").textContent = "Could not load the take list."; });
+</script>
+</body>
+</html>

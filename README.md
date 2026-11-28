@@ -277,6 +277,20 @@ The research, the decisions and the full line inventory are in
   about 1.4 times for the rest. Chirp 3 HD also pads up to a second
   of silence before a short line; the clip pipeline must trim it.
 
+**Final round (built 2026-11-27):** https://eubanksd55.github.io/pony-games/audition/final.html
+- Finalists from the picks (`docs/recorded-voice.md`): ElevenLabs Hope
+  v3 tagged (12), Chirp 3 HD Sulafat (3), Aoede (6) and Kore (9).
+- Up to four takes of every line each. Take 1 is the clip already
+  heard; the rest are new, and a take identical to an earlier one is
+  asked for again (Chirp 3 HD sometimes repeats itself exactly).
+- Every take is run through `check.mjs`. Flagged takes stay on the
+  page, greyed with what was heard, in case the recogniser misheard.
+  On the first run every finalist had a passing take for all 14 lines.
+- The owner presses Best on one take per line per voice. A voice wins
+  by covering all 14 lines, which is how the real set will be made.
+- Remake: `node --env-file=../../work/spelling-words/.env audition/final.mjs`
+  (writes `final.json`; `--force` remakes takes 2 and up).
+
 Delete `audition/` once a voice is picked and written into
 `docs/recorded-voice.md`.
 

@@ -2532,17 +2532,10 @@
    "file": "dog-r72-78e97f.mp3",
    "sig": "19bd6d312f",
    "take": 1,
-   "ok": false,
-   "seconds": 0.74675,
-   "why": "waiting for a pick by ear",
-   "heard": [
-    "1: Dog. (0.75s)",
-    "2: dog. (0.61s)",
-    "3: Dog. (0.75s)",
-    "4: dog. (0.51s)",
-    "5: dog. (0.67s)",
-    "6: Dog. (0.75s)"
-   ]
+   "ok": true,
+   "seconds": 0.75,
+   "heard": "1: Dog. (0.75s)",
+   "by": "ear"
   },
   "dot. @0.72": {
    "text": "dot.",
@@ -3455,17 +3448,10 @@
    "file": "pot-r72-06ee1f.mp3",
    "sig": "53034aee89",
    "take": 3,
-   "ok": false,
-   "seconds": 0.743167,
-   "why": "waiting for a pick by ear",
-   "heard": [
-    "1: pot. (0.58s)",
-    "2: pot. (0.47s)",
-    "3: Pot. (0.74s)",
-    "4: pot. (0.65s)",
-    "5: pot. (0.65s)",
-    "6: Pot. (0.72s)"
-   ]
+   "ok": true,
+   "seconds": 0.74,
+   "heard": "3: Pot. (0.74s)",
+   "by": "ear"
   },
   "pug. @0.72": {
    "text": "pug.",

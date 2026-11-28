@@ -153,7 +153,7 @@ and read wrap it in `say(text, rate)`.
 
 ## Audition results (2026-11-27)
 
-The owner's picks from `audition/` ("Good" per line, out of 14; cut
+The owner's picks from `audition/` (deleted 2026-11-28, in git history) ("Good" per line, out of 14; cut
 takes out of 11, as they have no sentence lines).
 
 | Voice | Good |

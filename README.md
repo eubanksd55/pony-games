@@ -24,7 +24,7 @@ All files live at the repo root; there is no build step and no dependencies.
 | `shared.js`        | Shared runtime, defines the global `PG`              |
 | `proof.html`       | Bench tool, not linked from the games                |
 | `voices.html`      | Bench tool: lists the voices this browser shares     |
-| `audition/`        | Voice audition page and clip generator (throwaway)   |
+| `voice/`           | Recorded voice: clip list, generator, clips, listen page |
 | `docs/`            | Research behind planned work (recorded voice)        |
 | `app/`             | iPad app shell (Capacitor). See below                |
 
@@ -227,127 +227,70 @@ slow takes). All four finalists covered every line with the best of
 four takes; Kore was the most consistent free voice. Results are in
 `docs/recorded-voice.md`.
 
-**Step 2, the clip pipeline (in progress, 2026-11-27).** In `voice/`:
-- `lines.mjs` lists every clip (1,588), reading word lists, names and
+**Step 2, the clip pipeline (done 2026-11-28).** In `voice/`:
+- `lines.mjs` lists every clip (1,539), reading word lists, names and
   places from the games, so a word added to a game is picked up. The
   sentence patterns are copied by hand: change a pattern in a game,
-  change it there too. `node voice/lines.mjs --list` prints them all.
-- **Clip rule:** the player will look a line up whole, else sentence by
-  sentence. Every sentence naming a word or letter is its own clip
-  ("That says bad.", "Find big bee."), never a piece plus a word.
-  Pieces only where two things vary at once ("That one is big bee." +
-  "Now find little dee.").
+  change it there too, then rerun `make.mjs`.
+  `node voice/lines.mjs --list` prints them all.
+- **Clip rule:** a clip is a whole line or one sentence. Every sentence
+  naming a word or letter is its own clip ("That says bad.", "Find big
+  bee."). Pieces only where two things vary at once ("That one is big
+  bee." + "Now find little dee.").
+- **Only reachable lines are made.** A wrong answer is spoken back only
+  when the swap makes a SAFE word, so SAFE words no swap reaches (tot)
+  get no clip.
 - **The voice is given capital letters** ("Find big B.") where the
   games write "bee", as in the audition. Lookup uses the game's text.
-- **Her own words** will get 7 clips each from the step 4 endpoint
-  (`spellingClips` in `lines.mjs`).
-- `make.mjs` makes them: Kore take, trim both ends, even loudness to
-  -16 LUFS, speech-to-text check, up to 4 takes. A clip is skipped while
-  current, so reruns only make what changed. Never-passing clips keep
-  the slowest right take (else take 1), and every take stays in
-  `voice/review/` (committed, so listen.html can play it) until the
-  clip passes or a person picks one.
+- `make.mjs` makes them: Kore take, trim both ends, loudness -16 LUFS,
+  speech-to-text check, up to 4 takes. Current clips are skipped, so a
+  rerun makes only what changed. Options are at the top of the file
+  (`--match`, `--force`, `--flagged`, `--takes`, `--rescore`, `--ear`,
+  `--picks`).
   `node --env-file=../../work/spelling-words/.env voice/make.mjs`
-  (`--match=<regex>`, `--force`, `--no-check`, `--flagged`,
-  `--takes=<n>`, `--rescore`, `--picks=<file>`; see the top of the file).
-- **Kore treats speed as a hint.** Slow takes came out 0.9 to 2.1 times
-  as long as normal. So a slow take must be 1.25 times the normal clip
-  and a stretched one 1.6 times (and longer than slow), else another
-  take; the slowest right take is kept and flagged. Ratios are a guess.
-- **Full run (2026-11-28):** 80 failed the check in 4 takes; 31 were
-  the recogniser's spelling ("Matt", "Doug", "10"), now accepted, 33
-  passed with up to 8 takes, and the owner picked takes by ear for the
-  rest (`--picks`). Clips a wrong answer can never produce ("tot") are
-  no longer made: 1,539 clips. Slow dog and pot sounded wrong though
-  they passed, so they wait for a pick on
-  https://eubanksd55.github.io/pony-games/voice/listen.html (`--ear`).
-  mop's slow and stretched picks lose the final p.
-- **Ear check of the test clips (2026-11-28):** slow and stretched
-  speeds and the lone "A" lines were judged "ok enough", so the ratios
-  stay. Slow "dog" sounded like "gog" though the check heard "Dog.":
-  the recogniser can miss a wrong first sound, so spot-listening stays
-  part of the job. Remake one clip with `--force --match=<its key>`.
-- Still to do in step 2: the full run, then delete `audition/` except
-  what the docs point at. Step 3 must teach `app/copy-web.mjs` to copy
-  `voice/` (it copies only root files). Slow takes of the SAFE-only
-  words (a chip like "bid") have no normal clip to measure against, so
-  the speed rule cannot apply to them.
-- Gemini TTS needed the Agent Platform API and the Vertex AI User
-  role; both are now set on `spelling-bee-1`. The ElevenLabs key now
-  has `speech_to_text`.
+- **Kore treats speed as a hint** (a slow take came out 0.9 to 2.1
+  times normal). So a slow take must be 1.25 times the normal clip and
+  a stretched one 1.6 times and longer than slow, else another take.
+  The owner judged these speeds "ok enough".
+- **The check is a guide.** It accepts the recogniser's spellings of
+  the same sound ("Matt", "Doug", "10"). It also passed a slow dog that
+  sounded like "gog", so a clip that sounds wrong is remade with
+  `--force --ear --match=<its key>` and picked on
+  https://eubanksd55.github.io/pony-games/voice/listen.html (copy the
+  notes, save them to a file, `--picks=<file>`). 17 clips were picked
+  by ear; `by: "ear"` in `log.json` marks them.
+- Files: `clips/` (about 15 MB), `manifest.json` (key to file, 71 KB,
+  18 KB gzipped, for the player), `log.json` (how each clip was made),
+  `review/` (takes waiting for a pick; empty when none are).
+- The ElevenLabs key cannot read its own balance (no `user_read`).
 
-**Step 1, the audition (done 2026-11-27).**
-- Open https://eubanksd55.github.io/pony-games/audition/ on her iPad.
-  It is not linked from the hub. Round 1 has ten voices saying 14 lines (letter names
-  A, E and R; bat, bed, pig, pot and bug; bat, bed and pig slow; a
-  spelling line; a prompt; a praise line). Tap a number to play, tap
-  Good when it sounded right, then press "Copy picks as text" and paste
-  the result into a session.
-- Voices: Google Chirp 3 HD Aoede, Kore, Leda and Sulafat; Google
-  Neural2-C (the spelling-words pick); ElevenLabs Jessica and Bella on
-  v2, and Jessica on v3; Azure Ava HD and Emma HD. Names are hidden and
-  the order is shuffled, so the brand does not sway the ear.
-- **Round 2** (switch at the top of the page) tries new ways of asking,
-  because the spelling-words tests with these services disappointed:
-  - **Cut from a sentence:** "Here is the word. [pause] bed." is made
-    and only "bed" kept, so the word ends the way a spoken sentence
-    does. Done for Chirp 3 HD Kore, ElevenLabs Jessica v2 and Azure Ava
-    HD, on letters and words only. The cut needs a pause of 300 ms or
-    more: a shorter test mistakes the hush before a final b, d, g, p or
-    t for the pause and keeps only the burst. A take that will not cut
-    cleanly is remade, up to three times.
-  - **Tagged:** ElevenLabs v3 with delivery tags (`[warmly]`,
-    `[slowly] [clearly]`), for Jessica and for "Hope - upbeat and
-    clear", a professional voice from the ElevenLabs library.
-  - **Directed:** Gemini TTS (`gemini-2.5-pro-tts`) through the same
-    Google key, with a plain-English direction per line: Kore, Aoede
-    and Leda, numbered 16 to 18 so 11 to 15 kept their numbers. It
-    needed the Agent Platform API on in `spelling-bee-1` and the role
-    Vertex AI User for the key's service account. Its rate limit
-    refuses a few clips per run; rerunning fills them in.
-  - ElevenLabs v3 performs a bracketed word as a sound: `[clearly]`
-    came out as a throat clear. Use tags that name a manner of speaking.
-- **Machine check:** `audition/check.mjs` transcribes every clip with
-  ElevenLabs speech-to-text and flags any whose words differ from the
-  line, or that has a non-speech sound (needs the `speech_to_text`
-  permission on the key). First run, 2026-11-27: no extra sounds in
-  any clip. Most misses were final or first stops heard wrong (bat as
-  "bad" or "that", bed as "bad", bug as "bud"). A recogniser can
-  mishear a bare word, so this is a guide, not a verdict. Step 2 should
-  run it on every clip and remake the ones it flags.
-- The page evens out loudness and skips leading silence as it plays,
-  so no voice wins by being louder or quicker to start.
-- Keys are the ones spelling-words already uses: its `.env`
-  (ElevenLabs, Azure) and the Google service account key file named
-  there. To remake or add clips:
-  `node --env-file=../../work/spelling-words/.env audition/generate.mjs`.
-  Round 2 needs ffmpeg (`sudo apt install ffmpeg`, or point `FFMPEG` at
-  a binary). `--only=<voice ids>` limits a run, and `--force` remakes.
-  It runs on the laptop, so no keys are stored in this repo's GitHub
-  secrets. Step 2 decides whether the full pipeline moves to Actions.
-- No AWS (Polly) key was found on the laptop or in spelling-words, so
-  Polly is not in the audition.
-- Measured by ffmpeg: every voice's slow take is longer, but the
-  Chirp 3 HD voices slow down only about 1.1 times at 0.72, against
-  about 1.4 times for the rest. Chirp 3 HD also pads up to a second
-  of silence before a short line; the clip pipeline must trim it.
+**Next session starts at step 3 (the player).** What is known:
+- **Lookup key:** `lineKey(text, rate)` in `voice/lines.mjs`: lower
+  case, spaces collapsed, a full stop added if the line has no closing
+  mark, and ` @<rate>` when the rate is not 1. The player must compute
+  exactly this. Look the whole line up first, else split it after each
+  `.`, `!` or `?` and look up each sentence at the same rate ("Listen.
+  bat." at SLOW is "listen. @0.72" + "bat. @0.72").
+- **Recommended fallback:** if any sentence of a line has no clip, say
+  the whole line with the device voice, so one line never mixes voices.
+  Her own spelling words hit this until step 4.
+- Play sentence clips back to back through Web Audio with a short gap;
+  spelled letters ("bee. ay. tee.") are separate clips and need an even
+  beat. `PG.unlockAudio` already runs on the first tap.
+- `app/copy-web.mjs` copies only root files: it must also copy
+  `voice/clips/` and `voice/manifest.json` (not `review/` or the log).
+- Every game's voice picker (`sample`, `wireVoicePicker`) can go once
+  clips play, or stay only for the fallback.
+- Step 4's endpoint makes `spellingClips(word)` from `lines.mjs` (7
+  clips per word) for her own words.
 
-**Final round (built 2026-11-27):** https://eubanksd55.github.io/pony-games/audition/final.html
-- Finalists from the picks (`docs/recorded-voice.md`): ElevenLabs Hope
-  v3 tagged (12), Chirp 3 HD Sulafat (3), Aoede (6) and Kore (9).
-- Up to four takes of every line each. Take 1 is the clip already
-  heard; the rest are new, and a take identical to an earlier one is
-  asked for again (Chirp 3 HD sometimes repeats itself exactly).
-- Every take is run through `check.mjs`. Flagged takes stay on the
-  page, greyed with what was heard, in case the recogniser misheard.
-  On the first run every finalist had a passing take for all 14 lines.
-- The owner presses Best on one take per line per voice. A voice wins
-  by covering all 14 lines, which is how the real set will be made.
-- Remake: `node --env-file=../../work/spelling-words/.env audition/final.mjs`
-  (writes `final.json`; `--force` remakes takes 2 and up).
-
-Keep `audition/` until step 2 is done: `generate.mjs` and `check.mjs`
-are the starting point for the pipeline. Delete the rest then.
+**Step 1, the audition (done 2026-11-27).** Ten voices from Google
+Chirp 3 HD, Neural2, ElevenLabs and Azure, then a final round of four,
+were judged by ear on her iPad; Kore won. The pages and scripts were in
+`audition/`, deleted 2026-11-28 (in git history up to commit `fd9daf7`).
+Picks, results and what was learned are in `docs/recorded-voice.md`.
+Gemini TTS needed the Agent Platform API and the Vertex AI User role on
+`spelling-bee-1`; the ElevenLabs key has `speech_to_text`.
 
 ## Letterforms
 

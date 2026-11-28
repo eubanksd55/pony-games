@@ -23,6 +23,13 @@
   .bad{border-radius:12px;padding:6px 10px;min-height:44px;background:#F3E3EC;color:#57315C;font-size:14px}
   .bad.yes{background:#F6B8B8;color:#6B1F1F;font-weight:700}
   .note{font-size:13px;color:#7A5C8A;width:100%}
+  .flagrow{display:block}
+  .flagrow .txt{display:block;margin:0 0 6px;font-weight:700}
+  .takes{display:flex;flex-wrap:wrap;gap:8px}
+  .t{display:flex;flex-direction:column;gap:4px;width:84px}
+  .t .note{text-align:center;font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+  .best{border-radius:12px;padding:4px;min-height:36px;background:#F3E3EC;color:#57315C;font-size:14px}
+  .best.yes{background:#8FDCBB;color:#1E4D38;font-weight:700}
   .bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
   #status{font-size:14px;color:#7A5C8A}
   textarea{width:100%;box-sizing:border-box;min-height:140px;font:13px/1.4 ui-monospace,monospace}
@@ -46,7 +53,7 @@
 <div id="letters"></div>
 
 <h2>Flagged by the machine check</h2>
-<p>These never passed. The clip kept is shown; its other takes are on the laptop in <code>voice/review/</code>.</p>
+<p>No take of these passed the check. Play the takes, which show what the check heard, and press <b>Best</b> on one you would keep, or <b>None right</b>.</p>
 <div id="flagged"></div>
 
 <div class="bar">
@@ -63,13 +70,14 @@ const store = {
   set(v){ try { localStorage.setItem("listen-notes", JSON.stringify(v)); } catch {} },
 };
 let notes = store.get(), log = {};
+// Picks live in the same store, under "pick:" + key: a take number or "none".
 
 const audio = new Audio();
 let playing = null;
 function play(btn){
   if (playing) playing.classList.remove("on");
   playing = btn; btn.classList.add("on");
-  audio.src = "clips/" + btn.dataset.file;
+  audio.src = (btn.dataset.dir || "clips/") + btn.dataset.file;
   audio.play().catch(() => { $("#status").textContent = "Could not play " + btn.dataset.file; });
 }
 audio.addEventListener("ended", () => { if (playing) playing.classList.remove("on"); playing = null; });
@@ -101,16 +109,27 @@ function render(){
 
   const flagged = keys.filter((k) => log[k].ok === false);
   $("#flagged").innerHTML = flagged.map((k) => {
-    const c = log[k];
-    const heard = Array.isArray(c.heard) ? c.heard.join("; ") : c.heard;
-    return `<div class="row"><span class="txt">${esc(c.say)} <small>(${label(c.rate)})</small></span>${playBtn(k, "take " + c.take)}${badBtn(k)}
-      <span class="note">${esc(c.why || "")}. Heard: ${esc(heard || "")}</span></div>`;
+    const c = log[k], pick = notes["pick:" + k];
+    const takes = (Array.isArray(c.heard) ? c.heard : []).map((h) => h.match(/^(\d+): (.*) \(([\d.]+)s\)/)).filter(Boolean);
+    const best = (v, name) => `<button class="best${String(pick) === String(v) ? " yes" : ""}" data-pick="${esc(k)}" data-v="${v}">${name}</button>`;
+    return `<div class="row flagrow"><span class="txt">${esc(c.say)} <small>(${label(c.rate)}${c.why ? ", " + esc(c.why) : ""})</small></span>
+      <div class="takes">${takes.map(([, n, heard, sec]) => `<div class="t">
+        <button class="play" data-file="${esc(c.file.replace(/\.mp3$/, "-take" + n + ".mp3"))}" data-dir="review/">take ${n}<small>${(+sec).toFixed(2)}s</small></button>
+        <span class="note">heard ${esc(heard)}</span>${best(n, "Best")}</div>`).join("")}
+        <div class="t">${best("none", "None right")}</div></div></div>`;
   }).join("") || "<p>Nothing flagged.</p>";
 }
 
 document.addEventListener("click", (e) => {
   const p = e.target.closest(".play");
   if (p) return play(p);
+  const pk = e.target.closest(".best");
+  if (pk) {
+    const k = "pick:" + pk.dataset.pick;
+    if (String(notes[k]) === pk.dataset.v) delete notes[k]; else notes[k] = pk.dataset.v;
+    store.set(notes);
+    return render();
+  }
   const b = e.target.closest(".bad");
   if (b) {
     const k = b.dataset.key;
@@ -120,7 +139,10 @@ document.addEventListener("click", (e) => {
   }
 });
 $("#copy").addEventListener("click", async () => {
-  const lines = Object.keys(notes).filter((k) => log[k]).map((k) => `Not right: ${log[k].say} (${label(log[k].rate)}, take ${log[k].take}, ${log[k].file})`);
+  const lines = [
+    ...Object.keys(notes).filter((k) => k.startsWith("pick:") && log[k.slice(5)]).map((k) => `pick: ${k.slice(5)} = ${notes[k]}`),
+    ...Object.keys(notes).filter((k) => log[k]).map((k) => `Not right: ${log[k].say} (${label(log[k].rate)}, take ${log[k].take}, ${log[k].file})`),
+  ];
   const text = lines.length ? lines.join("\n") : "Everything sounded right.";
   const out = $("#out");
   out.value = text; out.hidden = false;

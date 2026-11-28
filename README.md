@@ -244,18 +244,24 @@ four takes; Kore was the most consistent free voice. Results are in
 - `make.mjs` makes them: Kore take, trim both ends, even loudness to
   -16 LUFS, speech-to-text check, up to 4 takes. A clip is skipped while
   current, so reruns only make what changed. Never-passing clips keep
-  take 1 and save every take in `voice/review/` (not committed).
+  the slowest right take (else take 1), and every take stays in
+  `voice/review/` (committed, so listen.html can play it) until the
+  clip passes or a person picks one.
   `node --env-file=../../work/spelling-words/.env voice/make.mjs`
-  (`--match=<regex>`, `--force`, `--no-check`).
+  (`--match=<regex>`, `--force`, `--no-check`, `--flagged`,
+  `--takes=<n>`, `--rescore`, `--picks=<file>`; see the top of the file).
 - **Kore treats speed as a hint.** Slow takes came out 0.9 to 2.1 times
   as long as normal. So a slow take must be 1.25 times the normal clip
   and a stretched one 1.6 times (and longer than slow), else another
   take; the slowest right take is kept and flagged. Ratios are a guess.
-- **Now:** 35 test clips are made. Open
-  https://eubanksd55.github.io/pony-games/voice/listen.html on her iPad
-  and judge the slow takes and the lone "A" lines by ear before the
-  full run. The ElevenLabs key cannot read its own balance (no
-  `user_read`); check credits on its dashboard first.
+- **Full run (2026-11-28):** all 1,588 made. 80 failed the check in 4
+  takes; 31 were the recogniser's spelling ("Matt", "Doug", "10"), now
+  accepted, and 33 passed with up to 8 takes. **16 are left** and look
+  like the voice itself: cot (said like "caught" or "cut"), bin, den,
+  met, mop and tot slow or stretched, bat and bib a little too fast,
+  "That one says an." and "That one says than.". They wait for picks by
+  ear on https://eubanksd55.github.io/pony-games/voice/listen.html
+  (paste the copied text into a file, then `--picks=<file>`).
 - **Ear check of the test clips (2026-11-28):** slow and stretched
   speeds and the lone "A" lines were judged "ok enough", so the ratios
   stay. Slow "dog" sounded like "gog" though the check heard "Dog.":

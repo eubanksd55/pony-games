@@ -4,7 +4,7 @@
 // For each clip: ask Google Chirp 3 HD Kore for a take, trim the silence
 // at both ends, even the loudness, then transcribe it (ElevenLabs
 // speech-to-text) and keep it if the words match and there is no stray
-// sound. A take that fails is retried, up to MAX_TAKES. A clip that never
+// sound. A take that fails is retried, up to 4 takes (--takes). A clip that never
 // passes keeps its first take, is marked in log.json, and every take is
 // saved in review/ for a person to hear. The owner never picked a take
 // the check had flagged in the audition, so the check decides by default.
@@ -16,12 +16,18 @@
 //   --match=<regex>  only clips whose key matches, e.g. --match="^bat\."
 //   --force          remake the matched clips even if they are current
 //   --no-check       skip speech-to-text (keeps the first take)
+//   --flagged        only the clips that never passed (implies --force)
+//   --takes=<n>      try up to n takes instead of 4
+//   --picks=<file>   apply a person's picks from listen.html: lines of
+//                    "pick: <key> = <take>" ("none" keeps it flagged)
+//   --rescore        no new takes: judge flagged clips again from what
+//                    the check already heard, after a change to its rules
 // Writes clips/*.mp3, manifest.json (key -> file, for the player) and
 // log.json (what was made, how, and what the check heard).
 import { execFile } from "node:child_process";
 import { createHash, createSign } from "node:crypto";
 import { existsSync } from "node:fs";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -36,6 +42,10 @@ const arg = (name) => (process.argv.find((a) => a.startsWith(`--${name}=`)) || "
 const FORCE = process.argv.includes("--force");
 const CHECK = !process.argv.includes("--no-check");
 const MATCH = arg("match") ? new RegExp(arg("match")) : null;
+const TAKES = Number(arg("takes")) || 4;
+const FLAGGED = process.argv.includes("--flagged");
+const RESCORE = process.argv.includes("--rescore");
+const PICKS = arg("picks");
 const FFMPEG = env.FFMPEG || "ffmpeg";
 const run = promisify(execFile);
 
@@ -44,7 +54,6 @@ const run = promisify(execFile);
 const VOICE = "en-US-Chirp3-HD-Kore";
 const LUFS = -16;
 const PROCESS = `trim-50dB-30ms-80ms lufs${LUFS} limit-1dB mono24k-48k`;
-const MAX_TAKES = 4;
 const WORKERS = 3;
 
 const sha = (s, n) => createHash("sha1").update(s).digest("hex").slice(0, n);
@@ -142,20 +151,23 @@ async function processTake(raw, out) {
 // recogniser cannot tell "a" from "ay", so those are left to the ear.
 const FORMS = {
   a: "a ay eh", b: "b bee be", c: "c see sea", d: "d dee", e: "e ee", f: "f eff ef", g: "g gee",
-  h: "h aitch", i: "i eye aye", j: "j jay", k: "k kay", l: "l ell el", m: "m em", n: "n en",
+  h: "h aitch", i: "i eye aye", j: "j jay", k: "k kay", l: "l ell el elle", m: "m em", n: "n en",
   o: "o oh", p: "p pea pee", q: "q cue queue", r: "r ar are", s: "s ess es", t: "t tee tea",
-  u: "u you", v: "v vee", w: "w", x: "x ex", y: "y why", z: "z zee zed",
+  u: "u you yu", v: "v vee", w: "w", x: "x ex", y: "y why", z: "z zee zed",
 };
 // Words that sound the same; the recogniser may write either.
 const HOMOPHONES = ["sun son", "to too two", "for four", "one won", "there their they're", "eight ate",
-  "no know", "new knew", "right write", "our hour", "by buy bye", "here hear", "which witch", "hi high"];
+  "no know", "new knew", "right write", "our hour", "by buy bye", "here hear", "which witch", "hi high",
+  // Found in the first full run: the recogniser spells a word as a name
+  // or a brand ("Matt", "Doug", "Saab") although the sound is the same.
+  "mat matt", "dug doug", "fin finn", "led lead", "sax saks sacks", "sob saab", "sum some"];
 const CANON = {};
 for (const [l, forms] of Object.entries(FORMS)) for (const f of forms.split(" ")) CANON[f] = `#${l}`;
 for (const g of HOMOPHONES) for (const f of g.split(" ")) CANON[f] = `=${g.split(" ")[0]}`;
-const DIGIT = "zero one two three four five six seven eight nine".split(" ");
+const DIGIT = "zero one two three four five six seven eight nine ten".split(" ");
 const words = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
   .replace(/double[ -]?(you|u)\b/g, "w").replace(/\bxray\b/g, "x ray").replace(/[^a-z0-9' ]/g, " ")
-  .split(/\s+/).filter(Boolean).map((w) => (/^\d$/.test(w) ? DIGIT[w] : w)).map((w) => CANON[w] || w);
+  .split(/\s+/).filter(Boolean).map((w) => (/^\d+$/.test(w) && DIGIT[+w] ? DIGIT[+w] : w)).map((w) => CANON[w] || w);
 const same = (a, b) => a.join(" ") === b.join(" ");
 
 async function transcribe(file) {
@@ -185,7 +197,7 @@ const MIN_RATIO = { 0.72: 1.25, 0.5: 1.6 };
 async function makeClip(c, need) {
   const file = fileName(c), out = join(OUT, file);
   const takes = [], seen = new Set();
-  for (let n = 1; n <= MAX_TAKES; n++) {
+  for (let n = 1; n <= TAKES; n++) {
     // Chirp 3 HD sometimes repeats a take exactly; ask again for a new one.
     let raw;
     for (let again = 0; again < 3; again++) {
@@ -215,6 +227,63 @@ async function makeClip(c, need) {
   };
 }
 
+/* ---------- rescore ---------- */
+// Re-judges each flagged clip from the heard text kept in log.json and
+// the takes kept in review/, so a fix to the check costs no new takes.
+async function rescore(log, todo, need, save) {
+  let fixed = 0;
+  for (const c of todo) {
+    const v = log.clips[c.key];
+    if (v?.ok !== false || !Array.isArray(v.heard)) continue;
+    const takes = v.heard.map((h) => h.match(/^(\d+): (.*) \(([\d.]+)s\)( \[.*\])?$/)).filter(Boolean)
+      .map((m) => ({ n: +m[1], heard: m[2], seconds: +m[3], events: !!m[4] }));
+    const pass = takes.find((t) => !t.events && same(words(t.heard), words(c.say)) && t.seconds >= need(c));
+    if (!pass) continue;
+    const take = (n) => join(REVIEW, v.file.replace(/\.mp3$/, `-take${n}.mp3`));
+    await writeFile(join(OUT, v.file), await readFile(take(pass.n)));
+    for (const t of takes) await rm(take(t.n), { force: true });
+    log.clips[c.key] = { ...v, take: pass.n, ok: true, seconds: pass.seconds, heard: pass.heard };
+    delete log.clips[c.key].why;
+    fixed++;
+    console.log(`passes now: take ${pass.n}  ${c.key}`);
+  }
+  await save();
+  console.log(`${fixed} of ${todo.length} flagged clips pass under the current rules.`);
+}
+
+/* ---------- picks by ear ---------- */
+const takePath = (v, n) => join(REVIEW, v.file.replace(/\.mp3$/, `-take${n}.mp3`));
+
+// A flagged clip a person picked a take for is kept, marked by:"ear",
+// so later runs leave it alone. "none" leaves it flagged for remaking.
+async function applyPicks(log, save) {
+  const text = await readFile(PICKS, "utf8");
+  for (const m of text.matchAll(/^pick: (.+) = (\d+|none)\s*$/gm)) {
+    const [, key, n] = m, v = log.clips[key];
+    if (!v) { console.log(`no such clip: ${key}`); continue; }
+    if (v.ok !== false) { console.log(`not flagged, left alone: ${key}`); continue; }
+    if (n === "none") { console.log(`none right, stays flagged: ${key}`); continue; }
+    const from = takePath(v, n);
+    if (!existsSync(from)) { console.log(`no take ${n} for ${key}`); continue; }
+    await writeFile(join(OUT, v.file), await readFile(from));
+    const heard = v.heard.find((h) => h.startsWith(`${n}: `));
+    const seconds = Number(heard?.match(/\(([\d.]+)s\)/)?.[1]) || v.seconds;
+    log.clips[key] = { ...v, ok: true, by: "ear", take: +n, seconds, heard: heard || v.heard };
+    delete log.clips[key].why;
+    console.log(`kept take ${n}: ${key}`);
+  }
+  await save();
+  await pruneReview(log);
+}
+
+// review/ holds only the takes of clips still flagged.
+async function pruneReview(log) {
+  const keep = new Set();
+  for (const v of Object.values(log.clips))
+    if (v.ok === false && Array.isArray(v.heard)) v.heard.forEach((h) => keep.add(takePath(v, parseInt(h, 10))));
+  for (const f of await readdir(REVIEW)) if (!keep.has(join(REVIEW, f))) await rm(join(REVIEW, f), { force: true });
+}
+
 /* ---------- main ---------- */
 const readJson = async (p, d) => { try { return JSON.parse(await readFile(p, "utf8")); } catch { return d; } };
 
@@ -223,7 +292,8 @@ async function main() {
   await mkdir(REVIEW, { recursive: true });
   const log = await readJson(join(HERE, "log.json"), { voice: VOICE, clips: {} });
   const current = (c) => log.clips[c.key]?.sig === signature(c) && existsSync(join(OUT, log.clips[c.key].file));
-  const todo = CLIPS.filter((c) => (!MATCH || MATCH.test(c.key)) && (FORCE || !current(c)));
+  const todo = CLIPS.filter((c) => (!MATCH || MATCH.test(c.key))
+    && (FLAGGED ? log.clips[c.key]?.ok === false : FORCE || !current(c)));
   console.log(`${todo.length} clips to make${MATCH ? ` (matching ${MATCH})` : ""}`);
 
   // Saved after every clip, so a stopped run keeps what it made.
@@ -243,6 +313,8 @@ async function main() {
     const slower = CLIPS.filter((o) => o.text === c.text && o.rate > c.rate && o.rate < 1).map((o) => log.clips[o.key]?.seconds || 0);
     return Math.max(base * MIN_RATIO[c.rate], ...slower.map((s) => s + 0.05));
   };
+  if (RESCORE) return rescore(log, todo, need, save);
+  if (PICKS) return applyPicks(log, save);
   let done = 0, failed = 0;
   for (const rate of [...new Set(todo.map((c) => c.rate))].sort((x, y) => y - x)) {
   const queue = todo.filter((c) => c.rate === rate);
@@ -271,6 +343,7 @@ async function main() {
       if (!CLIPS.some((c) => c.key === key) && !keep.has(v.file)) await rm(join(OUT, v.file), { force: true });
   }
   await save();
+  await pruneReview(log);
 
   const flagged = Object.entries(log.clips).filter(([, v]) => v.ok === false);
   console.log(`\nDone: ${done - failed} made, ${failed} flagged or failed. ${flagged.length} clips in all never passed the check:`);

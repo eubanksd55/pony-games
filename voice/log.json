@@ -513,20 +513,11 @@
    "rate": 1,
    "file": "cot-c7fef1.mp3",
    "sig": "43629d0f85",
-   "take": 1,
-   "ok": false,
-   "seconds": 0.422792,
-   "why": "words",
-   "heard": [
-    "1: car. (0.42s)",
-    "2: cut. (0.63s)",
-    "3: cut. (0.37s)",
-    "4: card. (0.47s)",
-    "5: cut. (0.37s)",
-    "6: cut. (0.49s)",
-    "7: cut. (0.53s)",
-    "8: cut. (0.53s)"
-   ]
+   "take": 2,
+   "ok": true,
+   "seconds": 0.63,
+   "heard": "2: cut. (0.63s)",
+   "by": "ear"
   },
   "cub.": {
    "text": "cub.",
@@ -2162,20 +2153,11 @@
    "rate": 0.72,
    "file": "bat-r72-2a0e4f.mp3",
    "sig": "c2f09e960c",
-   "take": 5,
-   "ok": false,
-   "seconds": 0.664875,
-   "why": "too fast: 0.66s, needs 0.76s",
-   "heard": [
-    "1: bad. (0.80s)",
-    "2: back. (0.56s)",
-    "3: bat. (0.57s)",
-    "4: back. (0.56s)",
-    "5: bat. (0.66s)",
-    "6: fat. (0.57s)",
-    "7: fat. (0.56s)",
-    "8: fat. (0.56s)"
-   ]
+   "take": 1,
+   "ok": true,
+   "seconds": 0.8,
+   "heard": "1: bad. (0.80s)",
+   "by": "ear"
   },
   "bed. @0.72": {
    "text": "bed.",
@@ -2249,20 +2231,11 @@
    "rate": 0.72,
    "file": "bin-r72-b0c1a7.mp3",
    "sig": "693b325f08",
-   "take": 1,
-   "ok": false,
-   "seconds": 0.592625,
-   "why": "words",
-   "heard": [
-    "1: Ben. (0.59s)",
-    "2: thin. (0.60s)",
-    "3: band. (0.68s)",
-    "4: then. (0.59s)",
-    "5: then. (0.55s)",
-    "6: bent. (0.55s)",
-    "7: thin. (0.60s)",
-    "8: bent. (0.55s)"
-   ]
+   "take": 7,
+   "ok": true,
+   "seconds": 0.6,
+   "heard": "7: thin. (0.60s)",
+   "by": "ear"
   },
   "bit. @0.72": {
    "text": "bit.",
@@ -2424,20 +2397,11 @@
    "rate": 0.72,
    "file": "cot-r72-fe9de4.mp3",
    "sig": "ea0326e38b",
-   "take": 1,
-   "ok": false,
-   "seconds": 0.547542,
-   "why": "words",
-   "heard": [
-    "1: cut. (0.55s)",
-    "2: cut. (0.46s)",
-    "3: caught. (0.70s)",
-    "4: cut. (0.64s)",
-    "5: caught. (0.70s)",
-    "6: caught. (0.61s)",
-    "7: caught. (0.84s)",
-    "8: caught. (0.61s)"
-   ]
+   "take": 5,
+   "ok": true,
+   "seconds": 0.7,
+   "heard": "5: caught. (0.70s)",
+   "by": "ear"
   },
   "cub. @0.72": {
    "text": "cub.",
@@ -2501,19 +2465,10 @@
    "file": "den-r72-96d2f5.mp3",
    "sig": "e97969c428",
    "take": 1,
-   "ok": false,
-   "seconds": 0.89975,
-   "why": "words",
-   "heard": [
-    "1: Then. (0.90s)",
-    "2: Then. (0.68s)",
-    "3: 10. (0.56s)",
-    "4: 10. (0.70s)",
-    "5: Then. (0.68s)",
-    "6: 10. (0.56s)",
-    "7: 10. (0.52s)",
-    "8: then. (0.68s)"
-   ]
+   "ok": true,
+   "seconds": 0.9,
+   "heard": "1: Then. (0.90s)",
+   "by": "ear"
   },
   "did. @0.72": {
    "text": "did.",
@@ -2577,9 +2532,17 @@
    "file": "dog-r72-78e97f.mp3",
    "sig": "19bd6d312f",
    "take": 1,
-   "ok": true,
+   "ok": false,
    "seconds": 0.74675,
-   "heard": "dog."
+   "why": "waiting for a pick by ear",
+   "heard": [
+    "1: Dog. (0.75s)",
+    "2: dog. (0.61s)",
+    "3: Dog. (0.75s)",
+    "4: dog. (0.51s)",
+    "5: dog. (0.67s)",
+    "6: Dog. (0.75s)"
+   ]
   },
   "dot. @0.72": {
    "text": "dot.",
@@ -2624,17 +2587,6 @@
    "ok": true,
    "seconds": 0.987458,
    "heard": "Fed."
-  },
-  "fib. @0.72": {
-   "text": "fib.",
-   "say": "fib.",
-   "rate": 0.72,
-   "file": "fib-r72-ed7d02.mp3",
-   "sig": "730852597a",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.671167,
-   "heard": "Fib."
   },
   "fig. @0.72": {
    "text": "fig.",
@@ -2910,17 +2862,6 @@
    "ok": true,
    "seconds": 0.699958,
    "heard": "hot."
-  },
-  "hub. @0.72": {
-   "text": "hub.",
-   "say": "hub.",
-   "rate": 0.72,
-   "file": "hub-r72-f91e2c.mp3",
-   "sig": "3e906b2dfd",
-   "take": 2,
-   "ok": true,
-   "seconds": 0.6915,
-   "heard": "hub."
   },
   "hug. @0.72": {
    "text": "hug.",
@@ -3225,20 +3166,11 @@
    "rate": 0.72,
    "file": "met-r72-4d7429.mp3",
    "sig": "f88870fb36",
-   "take": 6,
-   "ok": false,
-   "seconds": 0.669708,
-   "why": "too fast: 0.67s, needs 0.76s",
-   "heard": [
-    "1: Matt. (0.57s)",
-    "2: Matt. (0.80s)",
-    "3: Mad. (0.76s)",
-    "4: Matt. (0.80s)",
-    "5: met. (0.59s)",
-    "6: Met. (0.67s)",
-    "7: Matt. (0.80s)",
-    "8: Met. (0.64s)"
-   ]
+   "take": 3,
+   "ok": true,
+   "seconds": 0.76,
+   "heard": "3: Mad. (0.76s)",
+   "by": "ear"
   },
   "mid. @0.72": {
    "text": "mid.",
@@ -3279,20 +3211,11 @@
    "rate": 0.72,
    "file": "mop-r72-fe579f.mp3",
    "sig": "05715f920a",
-   "take": 1,
-   "ok": false,
-   "seconds": 0.699292,
-   "why": "too fast: 0.70s, needs 0.93s",
-   "heard": [
-    "1: mop. (0.70s)",
-    "2: Mob. (0.69s)",
-    "3: Mark. (0.63s)",
-    "4: Map. (1.00s)",
-    "5: Mob. (0.69s)",
-    "6: Map. (1.00s)",
-    "7: Mob. (0.69s)",
-    "8: Ma. (0.52s)"
-   ]
+   "take": 6,
+   "ok": true,
+   "seconds": 1,
+   "heard": "6: Map. (1.00s)",
+   "by": "ear"
   },
   "mud. @0.72": {
    "text": "mud.",
@@ -3531,10 +3454,18 @@
    "rate": 0.72,
    "file": "pot-r72-06ee1f.mp3",
    "sig": "53034aee89",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.718667,
-   "heard": "Pot."
+   "take": 3,
+   "ok": false,
+   "seconds": 0.743167,
+   "why": "waiting for a pick by ear",
+   "heard": [
+    "1: pot. (0.58s)",
+    "2: pot. (0.47s)",
+    "3: Pot. (0.74s)",
+    "4: pot. (0.65s)",
+    "5: pot. (0.65s)",
+    "6: Pot. (0.72s)"
+   ]
   },
   "pug. @0.72": {
    "text": "pug.",
@@ -3833,17 +3764,6 @@
    "seconds": 0.843125,
    "heard": "Sub."
   },
-  "sum. @0.72": {
-   "text": "sum.",
-   "say": "sum.",
-   "rate": 0.72,
-   "file": "sum-r72-9f20c3.mp3",
-   "sig": "f47ea49403",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.75,
-   "heard": "Some."
-  },
   "sun. @0.72": {
    "text": "sun.",
    "say": "sun.",
@@ -3942,27 +3862,6 @@
    "ok": true,
    "seconds": 0.728,
    "heard": "top."
-  },
-  "tot. @0.72": {
-   "text": "tot.",
-   "say": "tot.",
-   "rate": 0.72,
-   "file": "tot-r72-c017b9.mp3",
-   "sig": "c1c317d7be",
-   "take": 1,
-   "ok": false,
-   "seconds": 0.704833,
-   "why": "words",
-   "heard": [
-    "1: pot. (0.70s)",
-    "2: talk. (0.57s)",
-    "3: time. (0.48s)",
-    "4: hot. (0.70s)",
-    "5: taught. (0.71s)",
-    "6: Pie. (0.44s)",
-    "7: talk. (0.57s)",
-    "8: time. (0.48s)"
-   ]
   },
   "tub. @0.72": {
    "text": "tub.",
@@ -4223,20 +4122,11 @@
    "rate": 0.5,
    "file": "bib-r50-cd29a6.mp3",
    "sig": "7661a1f63b",
-   "take": 6,
-   "ok": false,
-   "seconds": 0.8215,
-   "why": "too fast: 0.82s, needs 0.84s",
-   "heard": [
-    "1: Babe. (0.96s)",
-    "2: Bed. (0.95s)",
-    "3: bed. (0.71s)",
-    "4: Bed. (0.92s)",
-    "5: Bib. (0.72s)",
-    "6: Bib. (0.82s)",
-    "7: Bib. (0.72s)",
-    "8: Babe. (0.96s)"
-   ]
+   "take": 5,
+   "ok": true,
+   "seconds": 0.72,
+   "heard": "5: Bib. (0.72s)",
+   "by": "ear"
   },
   "big. @0.5": {
    "text": "big.",
@@ -4255,20 +4145,11 @@
    "rate": 0.5,
    "file": "bin-r50-bee315.mp3",
    "sig": "efcad1ea65",
-   "take": 1,
-   "ok": false,
-   "seconds": 0.82025,
-   "why": "words",
-   "heard": [
-    "1: Spin. (0.82s)",
-    "2: Then. (0.77s)",
-    "3: Ben. (0.95s)",
-    "4: Then. (0.82s)",
-    "5: Ben. (0.95s)",
-    "6: Then. (0.82s)",
-    "7: Then. (0.82s)",
-    "8: Ben. (0.95s)"
-   ]
+   "take": 5,
+   "ok": true,
+   "seconds": 0.95,
+   "heard": "5: Ben. (0.95s)",
+   "by": "ear"
   },
   "bit. @0.5": {
    "text": "bit.",
@@ -4397,20 +4278,11 @@
    "rate": 0.5,
    "file": "cot-r50-d2e8b2.mp3",
    "sig": "c60597c9b8",
-   "take": 1,
-   "ok": false,
-   "seconds": 1.165333,
-   "why": "words",
-   "heard": [
-    "1: Caught. (1.17s)",
-    "2: Caught. (0.88s)",
-    "3: Cut. (0.75s)",
-    "4: Caught. (0.96s)",
-    "5: Cut. (0.66s)",
-    "6: Cod. (0.84s)",
-    "7: Cut. (0.75s)",
-    "8: Caught. (0.88s)"
-   ]
+   "take": 4,
+   "ok": true,
+   "seconds": 0.96,
+   "heard": "4: Caught. (0.96s)",
+   "by": "ear"
   },
   "cub. @0.5": {
    "text": "cub.",
@@ -4473,20 +4345,11 @@
    "rate": 0.5,
    "file": "den-r50-00ade9.mp3",
    "sig": "2d4d28ceb6",
-   "take": 1,
-   "ok": false,
-   "seconds": 0.964833,
-   "why": "words",
-   "heard": [
-    "1: 10. (0.96s)",
-    "2: Then. (0.97s)",
-    "3: 10. (0.96s)",
-    "4: 10. (0.80s)",
-    "5: Dan. (1.10s)",
-    "6: 10. (0.80s)",
-    "7: 10. (0.72s)",
-    "8: Then... (1.26s)"
-   ]
+   "take": 5,
+   "ok": true,
+   "seconds": 1.1,
+   "heard": "5: Dan. (1.10s)",
+   "by": "ear"
   },
   "did. @0.5": {
    "text": "did.",
@@ -5100,19 +4963,10 @@
    "file": "met-r50-ce042e.mp3",
    "sig": "dd07772cc3",
    "take": 3,
-   "ok": false,
-   "seconds": 0.814917,
-   "why": "too fast: 0.81s, needs 0.97s",
-   "heard": [
-    "1: Mad. (1.08s)",
-    "2: Matt. (0.93s)",
-    "3: Met. (0.81s)",
-    "4: Mad. (1.08s)",
-    "5: Matt. (0.76s)",
-    "6: Matt. (1.11s)",
-    "7: Mad. (1.08s)",
-    "8: Mad. (1.08s)"
-   ]
+   "ok": true,
+   "seconds": 0.81,
+   "heard": "3: Met. (0.81s)",
+   "by": "ear"
   },
   "mix. @0.5": {
    "text": "mix.",
@@ -5142,20 +4996,11 @@
    "rate": 0.5,
    "file": "mop-r50-595840.mp3",
    "sig": "2b5375530d",
-   "take": 3,
-   "ok": false,
-   "seconds": 0.985958,
-   "why": "too fast: 0.99s, needs 1.19s",
-   "heard": [
-    "1: Mob. (1.08s)",
-    "2: map. (0.69s)",
-    "3: Mop. (0.99s)",
-    "4: Mom. (0.69s)",
-    "5: mob. (0.94s)",
-    "6: Map. (0.85s)",
-    "7: Map. (0.85s)",
-    "8: Map. (1.40s)"
-   ]
+   "take": 8,
+   "ok": true,
+   "seconds": 1.4,
+   "heard": "8: Map. (1.40s)",
+   "by": "ear"
   },
   "mud. @0.5": {
    "text": "mud.",
@@ -6334,17 +6179,6 @@
    "seconds": 1.189,
    "heard": "that says bet."
   },
-  "that says bib.": {
-   "text": "That says bib.",
-   "say": "That says bib.",
-   "rate": 1,
-   "file": "that-says-bib-d2c0f3.mp3",
-   "sig": "feb2848b46",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.065042,
-   "heard": "That says bib."
-  },
   "that says bid.": {
    "text": "That says bid.",
    "say": "That says bid.",
@@ -6411,17 +6245,6 @@
    "seconds": 1.064333,
    "heard": "That says bot."
   },
-  "that says box.": {
-   "text": "That says box.",
-   "say": "That says box.",
-   "rate": 1,
-   "file": "that-says-box-9a2f41.mp3",
-   "sig": "fd805165c7",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.935625,
-   "heard": "That says box"
-  },
   "that says bud.": {
    "text": "That says bud.",
    "say": "That says bud.",
@@ -6455,17 +6278,6 @@
    "seconds": 1.073625,
    "heard": "That says bun."
   },
-  "that says bus.": {
-   "text": "That says bus.",
-   "say": "That says bus.",
-   "rate": 1,
-   "file": "that-says-bus-4fb697.mp3",
-   "sig": "f2934b1547",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.179292,
-   "heard": "That says bus."
-  },
   "that says but.": {
    "text": "That says but.",
    "say": "That says but.",
@@ -6487,17 +6299,6 @@
    "ok": true,
    "seconds": 1.116833,
    "heard": "That says cab."
-  },
-  "that says can.": {
-   "text": "That says can.",
-   "say": "That says can.",
-   "rate": 1,
-   "file": "that-says-can-2ae14d.mp3",
-   "sig": "dc4a0bf00c",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.957083,
-   "heard": "That says can."
   },
   "that says cap.": {
    "text": "That says cap.",
@@ -6576,17 +6377,6 @@
    "seconds": 0.939167,
    "heard": "that says cut."
   },
-  "that says dab.": {
-   "text": "That says dab.",
-   "say": "That says dab.",
-   "rate": 1,
-   "file": "that-says-dab-5f42c4.mp3",
-   "sig": "e5d2e2e2f7",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.146292,
-   "heard": "that says dab."
-  },
   "that says dad.": {
    "text": "That says dad.",
    "say": "That says dad.",
@@ -6631,17 +6421,6 @@
    "seconds": 1.411625,
    "heard": "That says dig."
   },
-  "that says dim.": {
-   "text": "That says dim.",
-   "say": "That says dim.",
-   "rate": 1,
-   "file": "that-says-dim-69ba25.mp3",
-   "sig": "b058269c2c",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.022333,
-   "heard": "That says dim."
-  },
   "that says din.": {
    "text": "That says din.",
    "say": "That says din.",
@@ -6652,17 +6431,6 @@
    "ok": true,
    "seconds": 1.076542,
    "heard": "that says Din."
-  },
-  "that says dip.": {
-   "text": "That says dip.",
-   "say": "That says dip.",
-   "rate": 1,
-   "file": "that-says-dip-018e1b.mp3",
-   "sig": "f5684e6f71",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.915667,
-   "heard": "That says dip."
   },
   "that says dog.": {
    "text": "That says dog.",
@@ -6708,28 +6476,6 @@
    "seconds": 1.028125,
    "heard": "that says fan."
   },
-  "that says fed.": {
-   "text": "That says fed.",
-   "say": "That says fed.",
-   "rate": 1,
-   "file": "that-says-fed-add766.mp3",
-   "sig": "8d656670a5",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.039,
-   "heard": "that says fed."
-  },
-  "that says fib.": {
-   "text": "That says fib.",
-   "say": "That says fib.",
-   "rate": 1,
-   "file": "that-says-fib-30f5dc.mp3",
-   "sig": "330bb81f2e",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.105958,
-   "heard": "that says fib."
-  },
   "that says fig.": {
    "text": "That says fig.",
    "say": "That says fig.",
@@ -6751,17 +6497,6 @@
    "ok": true,
    "seconds": 1,
    "heard": "That says Finn?"
-  },
-  "that says fit.": {
-   "text": "That says fit.",
-   "say": "That says fit.",
-   "rate": 1,
-   "file": "that-says-fit-822289.mp3",
-   "sig": "bd18bd8767",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.0475,
-   "heard": "That says fit."
   },
   "that says fix.": {
    "text": "That says fix.",
@@ -6806,28 +6541,6 @@
    "ok": true,
    "seconds": 0.978833,
    "heard": "that says fun."
-  },
-  "that says gap.": {
-   "text": "That says gap.",
-   "say": "That says gap.",
-   "rate": 1,
-   "file": "that-says-gap-d5e1a6.mp3",
-   "sig": "3cb87ec34f",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.868875,
-   "heard": "that says gap."
-  },
-  "that says gas.": {
-   "text": "That says gas.",
-   "say": "That says gas.",
-   "rate": 1,
-   "file": "that-says-gas-5d755e.mp3",
-   "sig": "94817d24ed",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.187417,
-   "heard": "That says gas."
   },
   "that says gem.": {
    "text": "That says gem.",
@@ -6917,17 +6630,6 @@
    "seconds": 0.862583,
    "heard": "That says hem."
   },
-  "that says hen.": {
-   "text": "That says hen.",
-   "say": "That says hen.",
-   "rate": 1,
-   "file": "that-says-hen-33fa9c.mp3",
-   "sig": "bc15c325be",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.021667,
-   "heard": "That says hen."
-  },
   "that says hid.": {
    "text": "That says hid.",
    "say": "That says hid.",
@@ -7005,17 +6707,6 @@
    "seconds": 1.097958,
    "heard": "That says hot."
   },
-  "that says hub.": {
-   "text": "That says hub.",
-   "say": "That says hub.",
-   "rate": 1,
-   "file": "that-says-hub-2b159d.mp3",
-   "sig": "220bb644cf",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.116792,
-   "heard": "That says hub."
-  },
   "that says hug.": {
    "text": "That says hug.",
    "say": "That says hug.",
@@ -7049,28 +6740,6 @@
    "seconds": 1.046833,
    "heard": "That says hut."
   },
-  "that says jam.": {
-   "text": "That says jam.",
-   "say": "That says jam.",
-   "rate": 1,
-   "file": "that-says-jam-7b9f4c.mp3",
-   "sig": "2b7dcc8028",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.057958,
-   "heard": "That says jam."
-  },
-  "that says jet.": {
-   "text": "That says jet.",
-   "say": "That says jet.",
-   "rate": 1,
-   "file": "that-says-jet-6cf5eb.mp3",
-   "sig": "c839719931",
-   "take": 4,
-   "ok": true,
-   "seconds": 0.866958,
-   "heard": "that says Jet."
-  },
   "that says jig.": {
    "text": "That says jig.",
    "say": "That says jig.",
@@ -7081,17 +6750,6 @@
    "ok": true,
    "seconds": 1.136833,
    "heard": "That says jig."
-  },
-  "that says job.": {
-   "text": "That says job.",
-   "say": "That says job.",
-   "rate": 1,
-   "file": "that-says-job-25d2c4.mp3",
-   "sig": "dd8f6dd198",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.917167,
-   "heard": "That says job."
   },
   "that says jog.": {
    "text": "That says jog.",
@@ -7114,28 +6772,6 @@
    "ok": true,
    "seconds": 1.29475,
    "heard": "That says jug."
-  },
-  "that says kid.": {
-   "text": "That says kid.",
-   "say": "That says kid.",
-   "rate": 1,
-   "file": "that-says-kid-3f0f12.mp3",
-   "sig": "24528e3b5f",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.9575,
-   "heard": "That says kid."
-  },
-  "that says kit.": {
-   "text": "That says kit.",
-   "say": "That says kit.",
-   "rate": 1,
-   "file": "that-says-kit-4a0f50.mp3",
-   "sig": "78c6d38547",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.972167,
-   "heard": "That says kit."
   },
   "that says lad.": {
    "text": "That says lad.",
@@ -7202,17 +6838,6 @@
    "ok": true,
    "seconds": 1.151583,
    "heard": "That says let."
-  },
-  "that says lid.": {
-   "text": "That says lid.",
-   "say": "That says lid.",
-   "rate": 1,
-   "file": "that-says-lid-5efa1b.mp3",
-   "sig": "d4853c3d28",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.991833,
-   "heard": "That says lid."
   },
   "that says lip.": {
    "text": "That says lip.",
@@ -7335,28 +6960,6 @@
    "seconds": 0.951083,
    "heard": "That says mid."
   },
-  "that says mix.": {
-   "text": "That says mix.",
-   "say": "That says mix.",
-   "rate": 1,
-   "file": "that-says-mix-394871.mp3",
-   "sig": "9029b08709",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.010708,
-   "heard": "That says mix."
-  },
-  "that says mom.": {
-   "text": "That says mom.",
-   "say": "That says mom.",
-   "rate": 1,
-   "file": "that-says-mom-100966.mp3",
-   "sig": "a00aa26f6a",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.111333,
-   "heard": "that says mom."
-  },
   "that says mop.": {
    "text": "That says mop.",
    "say": "That says mop.",
@@ -7379,28 +6982,6 @@
    "seconds": 1.079583,
    "heard": "that says mud."
   },
-  "that says mug.": {
-   "text": "That says mug.",
-   "say": "That says mug.",
-   "rate": 1,
-   "file": "that-says-mug-cc5475.mp3",
-   "sig": "102bb6fc8f",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.954083,
-   "heard": "That says mug."
-  },
-  "that says nap.": {
-   "text": "That says nap.",
-   "say": "That says nap.",
-   "rate": 1,
-   "file": "that-says-nap-fb055c.mp3",
-   "sig": "0f33c9d5e5",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.09375,
-   "heard": "That says nap."
-  },
   "that says net.": {
    "text": "That says net.",
    "say": "That says net.",
@@ -7422,17 +7003,6 @@
    "ok": true,
    "seconds": 1.075875,
    "heard": "That says nip."
-  },
-  "that says nod.": {
-   "text": "That says nod.",
-   "say": "That says nod.",
-   "rate": 1,
-   "file": "that-says-nod-4c3321.mp3",
-   "sig": "c331cd0446",
-   "take": 3,
-   "ok": true,
-   "seconds": 0.958583,
-   "heard": "That says nod."
   },
   "that says not.": {
    "text": "That says not.",
@@ -7654,17 +7224,6 @@
    "seconds": 1.09425,
    "heard": "That says rag."
   },
-  "that says ram.": {
-   "text": "That says ram.",
-   "say": "That says ram.",
-   "rate": 1,
-   "file": "that-says-ram-ab8e09.mp3",
-   "sig": "37d16d3bc0",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.954458,
-   "heard": "that says Ram."
-  },
   "that says ran.": {
    "text": "That says ran.",
    "say": "That says ran.",
@@ -7675,17 +7234,6 @@
    "ok": true,
    "seconds": 1.046917,
    "heard": "That says Ran."
-  },
-  "that says rat.": {
-   "text": "That says rat.",
-   "say": "That says rat.",
-   "rate": 1,
-   "file": "that-says-rat-6f275b.mp3",
-   "sig": "f272c7b49e",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.974458,
-   "heard": "That says rat."
   },
   "that says red.": {
    "text": "That says red.",
@@ -7731,17 +7279,6 @@
    "seconds": 1.086167,
    "heard": "That says rim."
   },
-  "that says rip.": {
-   "text": "That says rip.",
-   "say": "That says rip.",
-   "rate": 1,
-   "file": "that-says-rip-da9167.mp3",
-   "sig": "31b3bd031f",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.139708,
-   "heard": "That says rip."
-  },
   "that says rod.": {
    "text": "That says rod.",
    "say": "That says rod.",
@@ -7775,17 +7312,6 @@
    "seconds": 1.202667,
    "heard": "That says rub."
   },
-  "that says rug.": {
-   "text": "That says rug.",
-   "say": "That says rug.",
-   "rate": 1,
-   "file": "that-says-rug-4da74b.mp3",
-   "sig": "0f3ab6678e",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.890542,
-   "heard": "That says rug."
-  },
   "that says run.": {
    "text": "That says run.",
    "say": "That says run.",
@@ -7796,17 +7322,6 @@
    "ok": true,
    "seconds": 0.974125,
    "heard": "That says run."
-  },
-  "that says sad.": {
-   "text": "That says sad.",
-   "say": "That says sad.",
-   "rate": 1,
-   "file": "that-says-sad-e4faef.mp3",
-   "sig": "2035c4f29f",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.194542,
-   "heard": "That says sad."
   },
   "that says sap.": {
    "text": "That says sap.",
@@ -7852,17 +7367,6 @@
    "seconds": 1.168917,
    "heard": "That says set."
   },
-  "that says sip.": {
-   "text": "That says sip.",
-   "say": "That says sip.",
-   "rate": 1,
-   "file": "that-says-sip-e21699.mp3",
-   "sig": "d69b5c08ca",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.842083,
-   "heard": "That says sip."
-  },
   "that says sit.": {
    "text": "That says sit.",
    "say": "That says sit.",
@@ -7874,17 +7378,6 @@
    "seconds": 1.583042,
    "heard": "That says, \"Sit.\""
   },
-  "that says six.": {
-   "text": "That says six.",
-   "say": "That says six.",
-   "rate": 1,
-   "file": "that-says-six-9f98d8.mp3",
-   "sig": "961ef870f6",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.216875,
-   "heard": "That says six."
-  },
   "that says sob.": {
    "text": "That says sob.",
    "say": "That says sob.",
@@ -7895,39 +7388,6 @@
    "ok": true,
    "seconds": 1.16,
    "heard": "That says Saab."
-  },
-  "that says sub.": {
-   "text": "That says sub.",
-   "say": "That says sub.",
-   "rate": 1,
-   "file": "that-says-sub-ebe257.mp3",
-   "sig": "ef0e518c5d",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.916833,
-   "heard": "that says sub."
-  },
-  "that says sum.": {
-   "text": "That says sum.",
-   "say": "That says sum.",
-   "rate": 1,
-   "file": "that-says-sum-579642.mp3",
-   "sig": "e456101133",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.16,
-   "heard": "That says some."
-  },
-  "that says sun.": {
-   "text": "That says sun.",
-   "say": "That says sun.",
-   "rate": 1,
-   "file": "that-says-sun-4b33c4.mp3",
-   "sig": "b64f670c24",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.201958,
-   "heard": "that says sun."
   },
   "that says tab.": {
    "text": "That says tab.",
@@ -8017,28 +7477,6 @@
    "seconds": 0.9305,
    "heard": "That says top."
   },
-  "that says tot.": {
-   "text": "That says tot.",
-   "say": "That says tot.",
-   "rate": 1,
-   "file": "that-says-tot-b93712.mp3",
-   "sig": "d9c5cfc188",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.097208,
-   "heard": "That says tot."
-  },
-  "that says tub.": {
-   "text": "That says tub.",
-   "say": "That says tub.",
-   "rate": 1,
-   "file": "that-says-tub-4fc60f.mp3",
-   "sig": "bd2fe276b9",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.120333,
-   "heard": "That says tub."
-  },
   "that says tug.": {
    "text": "That says tug.",
    "say": "That says tug.",
@@ -8049,28 +7487,6 @@
    "ok": true,
    "seconds": 1.10925,
    "heard": "that says tug."
-  },
-  "that says van.": {
-   "text": "That says van.",
-   "say": "That says van.",
-   "rate": 1,
-   "file": "that-says-van-5fc09d.mp3",
-   "sig": "60368b2c07",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.030042,
-   "heard": "That says van."
-  },
-  "that says vet.": {
-   "text": "That says vet.",
-   "say": "That says vet.",
-   "rate": 1,
-   "file": "that-says-vet-43bac4.mp3",
-   "sig": "84ecf5f5fc",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.994542,
-   "heard": "That says vet."
   },
   "that says wag.": {
    "text": "That says wag.",
@@ -8083,39 +7499,6 @@
    "seconds": 1.266542,
    "heard": "That says wag."
   },
-  "that says wax.": {
-   "text": "That says wax.",
-   "say": "That says wax.",
-   "rate": 1,
-   "file": "that-says-wax-3224a7.mp3",
-   "sig": "1137daccff",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.075333,
-   "heard": "that says wax."
-  },
-  "that says web.": {
-   "text": "That says web.",
-   "say": "That says web.",
-   "rate": 1,
-   "file": "that-says-web-f5ac19.mp3",
-   "sig": "c138ed390a",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.031542,
-   "heard": "That says web."
-  },
-  "that says wet.": {
-   "text": "That says wet.",
-   "say": "That says wet.",
-   "rate": 1,
-   "file": "that-says-wet-019c4f.mp3",
-   "sig": "ba355de391",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.111625,
-   "heard": "that says wet."
-  },
   "that says wig.": {
    "text": "That says wig.",
    "say": "That says wig.",
@@ -8126,17 +7509,6 @@
    "ok": true,
    "seconds": 1.283625,
    "heard": "That says wig."
-  },
-  "that says win.": {
-   "text": "That says win.",
-   "say": "That says win.",
-   "rate": 1,
-   "file": "that-says-win-5992b7.mp3",
-   "sig": "bb7e4e773b",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.766708,
-   "heard": "That says win."
   },
   "that says wit.": {
    "text": "That says wit.",
@@ -8159,28 +7531,6 @@
    "ok": true,
    "seconds": 0.972333,
    "heard": "That says yam."
-  },
-  "that says yes.": {
-   "text": "That says yes.",
-   "say": "That says yes.",
-   "rate": 1,
-   "file": "that-says-yes-3cd62f.mp3",
-   "sig": "515035c0a2",
-   "take": 1,
-   "ok": true,
-   "seconds": 1.013042,
-   "heard": "That says yes."
-  },
-  "that says yet.": {
-   "text": "That says yet.",
-   "say": "That says yet.",
-   "rate": 1,
-   "file": "that-says-yet-d68a54.mp3",
-   "sig": "62d53c6530",
-   "take": 1,
-   "ok": true,
-   "seconds": 0.989,
-   "heard": "That says yet."
   },
   "that says yum.": {
    "text": "That says yum.",
@@ -16548,20 +15898,11 @@
    "rate": 1,
    "file": "that-one-says-an-3920a2.mp3",
    "sig": "12ff031285",
-   "take": 1,
-   "ok": false,
-   "seconds": 1.598417,
-   "why": "words",
-   "heard": [
-    "1: That one says un. (1.60s)",
-    "2: That one says N. (1.19s)",
-    "3: That one says N. (1.09s)",
-    "4: That one says N. (1.20s)",
-    "5: That one says N. (1.32s)",
-    "6: That one says, \"And-\" (0.94s)",
-    "7: That one says N. (1.20s)",
-    "8: That one says N. (1.20s)"
-   ]
+   "take": 2,
+   "ok": true,
+   "seconds": 1.19,
+   "heard": "2: That one says N. (1.19s)",
+   "by": "ear"
   },
   "that one says as.": {
    "text": "That one says as.",
@@ -17119,20 +16460,11 @@
    "rate": 1,
    "file": "that-one-says-than-5e75e7.mp3",
    "sig": "1d738b2242",
-   "take": 1,
-   "ok": false,
-   "seconds": 1.271167,
-   "why": "words",
-   "heard": [
-    "1: That one says Dan. (1.27s)",
-    "2: That one says then. (1.31s)",
-    "3: That one says van. (1.19s)",
-    "4: That one says then. (1.27s)",
-    "5: That one says van. (1.21s)",
-    "6: That one says then. (1.39s)",
-    "7: That one says then. (1.21s)",
-    "8: That one says van. (1.21s)"
-   ]
+   "take": 2,
+   "ok": true,
+   "seconds": 1.31,
+   "heard": "2: That one says then. (1.31s)",
+   "by": "ear"
   },
   "that one says with.": {
    "text": "That one says with.",

@@ -20,6 +20,9 @@
 //   --takes=<n>      try up to n takes instead of 4
 //   --picks=<file>   apply a person's picks from listen.html: lines of
 //                    "pick: <key> = <take>" ("none" keeps it flagged)
+//   --ear            make every take and leave them all for a pick by
+//                    ear, even if one passes (for a clip the check
+//                    passed but a person did not)
 //   --rescore        no new takes: judge flagged clips again from what
 //                    the check already heard, after a change to its rules
 // Writes clips/*.mp3, manifest.json (key -> file, for the player) and
@@ -46,6 +49,7 @@ const TAKES = Number(arg("takes")) || 4;
 const FLAGGED = process.argv.includes("--flagged");
 const RESCORE = process.argv.includes("--rescore");
 const PICKS = arg("picks");
+const EAR = process.argv.includes("--ear");
 const FFMPEG = env.FFMPEG || "ffmpeg";
 const run = promisify(execFile);
 
@@ -211,16 +215,16 @@ async function makeClip(c, need) {
     if (CHECK) Object.assign(take, await transcribe(path));
     take.said = !CHECK || (same(words(take.heard), words(c.say)) && !take.events.length);
     take.slow = take.seconds >= need;
-    if (take.said && take.slow) break;
+    if (take.said && take.slow && !EAR) break;
   }
   // The winner: a take that passes both, else the slowest that said the
   // words right, else the first. Only a full pass clears review/.
   const right = takes.filter((t) => t.said);
   const pick = right.find((t) => t.slow) || right.sort((x, y) => y.seconds - x.seconds)[0] || takes[0];
-  const ok = CHECK ? pick.said && pick.slow : null;
+  const ok = EAR ? false : CHECK ? pick.said && pick.slow : null;
   await writeFile(out, await readFile(pick.path));
   if (ok !== false) for (const t of takes) await rm(t.path, { force: true });
-  const why = !pick.said ? "words" : !pick.slow ? `too fast: ${pick.seconds.toFixed(2)}s, needs ${need.toFixed(2)}s` : null;
+  const why = EAR ? "waiting for a pick by ear" : !pick.said ? "words" : !pick.slow ? `too fast: ${pick.seconds.toFixed(2)}s, needs ${need.toFixed(2)}s` : null;
   return {
     file, sig: signature(c), take: pick.n, ok, seconds: pick.seconds, ...(why && { why }),
     heard: ok ? pick.heard : takes.map((t) => `${t.n}: ${t.heard} (${t.seconds.toFixed(2)}s)${t.events?.length ? ` [${t.events.join(", ")}]` : ""}`),
@@ -279,7 +283,7 @@ async function applyPicks(log, save) {
 // review/ holds only the takes of clips still flagged.
 async function pruneReview(log) {
   const keep = new Set();
-  for (const v of Object.values(log.clips))
+  for (const v of CLIPS.map((c) => log.clips[c.key]).filter(Boolean))
     if (v.ok === false && Array.isArray(v.heard)) v.heard.forEach((h) => keep.add(takePath(v, parseInt(h, 10))));
   for (const f of await readdir(REVIEW)) if (!keep.has(join(REVIEW, f))) await rm(join(REVIEW, f), { force: true });
 }

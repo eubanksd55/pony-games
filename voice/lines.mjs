@@ -56,8 +56,8 @@ function grab(file, names) {
 }
 
 const shared = grab("shared.js", ["NAMES", "KEYWORD", "DEFAULT_WORDS", "FILLER_WORDS"]);
-const first = grab("first.html", ["PRAISE", "WORDS", "SAFE"]);
-const vowels = grab("vowels.html", ["PRAISE", "PICS", "LISTEN", "WORDS", "SAFE"]);
+const first = grab("first.html", ["ORDER", "PRAISE", "WORDS", "SAFE"]);
+const vowels = grab("vowels.html", ["ORDER", "PICS", "LISTEN", "PRAISE", "WORDS", "SAFE"]);
 const read = grab("read.html", ["PRAISE", "PICS"]);
 // SLOW and STRETCH share one declaration, so they are read by pattern.
 const rate = (file, name) => {
@@ -113,7 +113,14 @@ for (const l of LETTERS) add("letter name", nameText(l) + ".", { say: nameSay(l)
 // own sentence ("Super! bat."), read says a keyword when a letter is
 // tapped, and the spelling games say a word alone before spelling it.
 const SOUND_WORDS = [...new Set([...first.WORDS, ...vowels.WORDS, ...Object.keys(read.PICS)])].sort();
-const SAFE = [...new Set([...first.SAFE, ...vowels.SAFE])].sort();
+// A wrong answer is spoken back only when it makes a SAFE word: first
+// swaps the first letter (big -> dig), vowels the middle (hat -> hot).
+// Only those words can be said, so a SAFE word no swap reaches (tot)
+// gets no clip.
+const SAFE = [...new Set([
+  ...first.WORDS.flatMap((w) => first.ORDER.map((g) => g + w.slice(1)).filter((a) => a !== w && first.SAFE.has(a))),
+  ...vowels.WORDS.flatMap((w) => vowels.ORDER.map((v) => w[0] + v + w[2]).filter((a) => a !== w && vowels.SAFE.has(a))),
+])].sort();
 for (const w of SOUND_WORDS) add("word", w + ".");
 for (const w of Object.values(KEYWORD)) add("keyword", w + ".");
 

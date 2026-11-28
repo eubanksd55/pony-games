@@ -282,8 +282,8 @@ const sample = () => {
   return "Find " + (mode === "sound" && PG.hasSound(g) ? PG.starts(g) : PG.named(g)) + ".";
 };
 PG.setTalkIndicator($("#say"));
-PG.wireVoicePicker(() => PG.speak(sample()));
-$("#tryVoice").addEventListener("click", () => { PG.unlockAudio(); PG.speak(sample()); });
+PG.wireVoicePicker(() => PG.speak(sample(), null, { device: true }));
+$("#tryVoice").addEventListener("click", () => { PG.unlockAudio(); PG.speak(sample(), null, { device: true }); });
 
 $("#start").addEventListener("click", () => { PG.unlockAudio(); PG.speak("Let's find some letters!", newGame); });
 $("#again").addEventListener("click", newGame);

@@ -194,8 +194,8 @@ $("#cBoth").addEventListener("click",  () => setCase("both"));
 setCase(PG.store.get("case") || "lower");
 
 PG.setTalkIndicator($("#say"));
-PG.wireVoicePicker(() => PG.speak("Let's write little bee."));
-$("#tryVoice").addEventListener("click", () => { PG.unlockAudio(); PG.speak("Let's write little bee."); });
+PG.wireVoicePicker(() => PG.speak("Let's write little bee.", null, { device: true }));
+$("#tryVoice").addEventListener("click", () => { PG.unlockAudio(); PG.speak("Let's write little bee.", null, { device: true }); });
 $("#say").addEventListener("click", () => { if(glyph) PG.speak("Let's write " + PG.named(glyph) + "."); });
 
 $("#start").addEventListener("click", () => { PG.unlockAudio(); PG.speak("Let's write some letters!", newGame); });

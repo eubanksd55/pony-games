@@ -457,6 +457,7 @@ let nativeBusy = 0;   // app lines sent to iOS and not yet over
 // Chrome drops, and it is the first thing she should hear.
 function hush(){
   const ss = window.speechSynthesis;
+  stopClips();
   clearTimeout(pendingGo);
   if(pendingDone){ const f = pendingDone; pendingDone = null; f(); }
   if(NATIVE){
@@ -473,7 +474,105 @@ function hush(){
 }
 const isLocal = v => !!v && v.localService !== false;
 
+/* ---------- recorded voice ---------- */
+// Lines are played from pre-made clips in one voice (voice/, see the
+// README), the same way on the web and in the app. The device voice
+// is only the fallback.
+// - The key is lineKey from voice/lines.mjs, and must stay identical
+//   to it: lower case, spaces collapsed, a full stop if the line has
+//   no closing mark, and " @<rate>" when the rate is not 1.
+// - The whole line is looked up first, then each sentence at the same
+//   rate. If any sentence has no clip, the whole line goes to the
+//   device voice, so one line never mixes two voices.
+// - Clips play back to back through Web Audio, which needs the tap
+//   unlockAudio runs on. Before that, the device voice speaks.
+// - Spelled letters start on an even beat, so "bee. ay. tee." keeps
+//   its rhythm whatever each name's length. Letter clips run 0.37 to
+//   0.66 s (pea, 0.97 s, is the one that overruns it).
+const CLIP_GAP = 0.14, LETTER_BEAT = 0.76, LETTER_GAP = 0.1;
+let clipMap = null, clipLine = null;
+const clipBufs = new Map();
+const LETTER_KEYS = new Set(Object.values(NAMES).map(n => n.toLowerCase() + "."));
+try{
+  fetch("voice/manifest.json")
+    .then(r => r.ok ? r.json() : null)
+    .then(m => { if(m && m.clips) clipMap = m.clips; })
+    .catch(() => {});
+}catch(e){}
+
+const lineKey = (text, rate) => {
+  let t = String(text).replace(/\s+/g, " ").trim().toLowerCase();
+  if(!/[.!?]$/.test(t)) t += ".";
+  return rate === 1 ? t : `${t} @${rate}`;
+};
+function clipsFor(text, rate){
+  if(!clipMap) return null;
+  const whole = clipMap[lineKey(text, rate)];
+  if(whole) return [{ file: whole, letter: false }];
+  const parts = String(text).match(/[^.!?]+[.!?]*/g) || [];
+  const out = [];
+  for(const p of parts){
+    if(!p.trim()) continue;
+    const key = lineKey(p, rate), file = clipMap[key];
+    if(!file) return null;
+    out.push({ file, letter: LETTER_KEYS.has(key.split(" @")[0]) });
+  }
+  return out.length ? out : null;
+}
+function loadClip(file){
+  let p = clipBufs.get(file);
+  if(!p){
+    p = fetch("voice/clips/" + file)
+      .then(r => { if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      // The callback form: older iOS Safari has no promise form.
+      .then(ab => new Promise((res, rej) => ac.decodeAudioData(ab, res, rej)));
+    p.catch(() => clipBufs.delete(file));
+    clipBufs.set(file, p);
+  }
+  return p;
+}
+// A line stopped or replaced while its clips load still reports that
+// it is over, once: hush calls its done.
+function stopClips(){
+  if(!clipLine) return;
+  const c = clipLine;
+  clipLine = null;
+  c.sources.forEach(s => { s.onended = null; try{ s.stop(); }catch(e){} });
+  c.done();
+}
+function playClips(parts, done, fallback){
+  const c = { sources: [], done };
+  clipLine = c;
+  if(ac.state === "suspended") ac.resume();
+  Promise.all(parts.map(p => loadClip(p.file))).then(bufs => {
+    if(clipLine !== c) return;
+    let t = ac.currentTime + 0.03;
+    bufs.forEach((b, i) => {
+      const s = ac.createBufferSource();
+      s.buffer = b;
+      s.connect(ac.destination);
+      s.start(t);
+      c.sources.push(s);
+      const next = parts[i + 1];
+      t += parts[i].letter && next && next.letter
+        ? Math.max(b.duration + LETTER_GAP, LETTER_BEAT)
+        : b.duration + CLIP_GAP;
+    });
+    c.sources[c.sources.length - 1].onended = () => {
+      if(clipLine !== c) return;
+      clipLine = null;
+      done();
+    };
+  }, () => {
+    if(clipLine !== c) return;
+    clipLine = null;
+    fallback();
+  });
+}
+
 let lineSeq = 0;
+// opts.device skips the clips: the voice picker's "Hear it" has to
+// play the voice it names.
 function speak(text, then, opts){
   let finished = false;
   const line = ++lineSeq;
@@ -486,6 +585,17 @@ function speak(text, then, opts){
     if(then) then();
   };
   const rate = (opts && opts.rate) || 0.9;
+
+  stopClips();
+  const parts = ac && !(opts && opts.device) && clipsFor(text, (opts && opts.rate) || 1);
+  if(parts){
+    hush();
+    if(talkEl) talkEl.classList.add("talking");
+    // A clip that will not load hands the line to the device voice.
+    playClips(parts, done, () => speak(text, then, Object.assign({}, opts, { device: true })));
+    return;
+  }
+  if(clipMap && !(opts && opts.device)) console.debug("[voice] no clip:", lineKey(text, (opts && opts.rate) || 1));
 
   // iOS speaks the line itself. What was learned on her iPad:
   // - A stop followed at once by the next line clips that line's

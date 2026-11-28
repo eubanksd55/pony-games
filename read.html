@@ -165,7 +165,9 @@ function say(text, rate){
   return new Promise(res => {
     let done = false, t = 0;
     const fin = () => { if(done) return; done = true; clearTimeout(t); res(); };
-    t = setTimeout(fin, Math.min(8000, (900 + text.length * 90) / (rate || 0.9)));
+    // The slack covers a clip that is slower than the device voice,
+    // and its first load.
+    t = setTimeout(fin, Math.min(8000, (1900 + text.length * 90) / (rate || 0.9)));
     PG.speak(text, fin, rate ? { rate } : undefined);
   });
 }
@@ -391,8 +393,8 @@ wordEl.addEventListener("click", e => {
 $("#slide").addEventListener("click", () => { if(cur && !locked) sweep(CRAWL); });
 
 const sample = "Read the word. Then tap its picture.";
-PG.wireVoicePicker(() => say(sample));
-$("#tryVoice").addEventListener("click", () => { PG.unlockAudio(); say(sample); });
+PG.wireVoicePicker(() => PG.speak(sample, null, { device: true }));
+$("#tryVoice").addEventListener("click", () => { PG.unlockAudio(); PG.speak(sample, null, { device: true }); });
 
 $("#start").addEventListener("click", () => { PG.unlockAudio(); newGame(); });
 $("#again").addEventListener("click", () => { PG.unlockAudio(); newGame(); });

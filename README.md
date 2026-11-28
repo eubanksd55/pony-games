@@ -151,7 +151,8 @@ Never call `speechSynthesis.cancel()` from a game.
 - **E's name is a capital "E"**, because "ee" was read as two letters.
   `PG.spellOut` joins letter names with full stops, so each letter
   gets its own beat. The three spelling games share it.
-- **Still not good enough.** See "Recorded voice" below.
+- **Now only the fallback.** Lines play as recorded clips; see
+  "Recorded voice" below.
 
 ## iPad app
 
@@ -190,7 +191,7 @@ build, so a change to a game reaches the website and the app alike.
   start failing, move `runs-on` from `macos-26` to a runner that has
   it.
 
-## Recorded voice (planned, not built)
+## Recorded voice
 
 Live device speech is not good enough, even with Premium voices: words
 clip, letter names slur. The plan, agreed 2026-11-27, is to replace it
@@ -264,25 +265,40 @@ four takes; Kore was the most consistent free voice. Results are in
   `review/` (takes waiting for a pick; empty when none are).
 - The ElevenLabs key cannot read its own balance (no `user_read`).
 
-**Next session starts at step 3 (the player).** What is known:
-- **Lookup key:** `lineKey(text, rate)` in `voice/lines.mjs`: lower
-  case, spaces collapsed, a full stop added if the line has no closing
-  mark, and ` @<rate>` when the rate is not 1. The player must compute
-  exactly this. Look the whole line up first, else split it after each
-  `.`, `!` or `?` and look up each sentence at the same rate ("Listen.
-  bat." at SLOW is "listen. @0.72" + "bat. @0.72").
-- **Recommended fallback:** if any sentence of a line has no clip, say
-  the whole line with the device voice, so one line never mixes voices.
-  Her own spelling words hit this until step 4.
-- Play sentence clips back to back through Web Audio with a short gap;
-  spelled letters ("bee. ay. tee.") are separate clips and need an even
-  beat. `PG.unlockAudio` already runs on the first tap.
-- `app/copy-web.mjs` copies only root files: it must also copy
-  `voice/clips/` and `voice/manifest.json` (not `review/` or the log).
-- Every game's voice picker (`sample`, `wireVoicePicker`) can go once
-  clips play, or stay only for the fallback.
-- Step 4's endpoint makes `spellingClips(word)` from `lines.mjs` (7
-  clips per word) for her own words.
+**Step 3, the player (done 2026-11-28).** In `shared.js`, under
+"recorded voice":
+- `PG.speak` looks the line up in `voice/manifest.json` (fetched once
+  at load) with `lineKey`, a copy of the one in `voice/lines.mjs`.
+  Change one, change both. Whole line first, else each sentence at
+  the same rate.
+- **One line, one voice.** If any sentence has no clip, or a clip
+  fails to load, the whole line goes to the device voice. So does
+  any line before the first tap, since Web Audio needs it.
+- Clips play back to back through Web Audio, 0.14 s apart. Spelled
+  letters start every 0.76 s, an even beat: letter clips run 0.37
+  to 0.66 s.
+- `PG.hush()` stops clips too, and a stopped line still reports that
+  it is over, once.
+- **The voice pickers now set only the fallback voice.** Their "Hear
+  it" passes `{ device: true }`, so it plays the voice it names.
+- The sound games' wait ceiling has a second more slack, since a
+  clip can run longer than the device voice it was sized for.
+- A line with no clip logs `[voice] no clip: <key>` to the console.
+  Random play through every game, in headless Chromium, logged none.
+- `app/copy-web.mjs` copies `voice/manifest.json` and `voice/clips/`
+  into the app.
+
+**Next session starts at step 4 (her own spelling words).** What is
+known:
+- They live on the device, so until step 4 every line naming one is
+  said by the device voice.
+- The endpoint makes `spellingClips(word)` from `lines.mjs` (7 clips
+  per word). The device has to keep them and the player has to look
+  in that store as well as the manifest.
+- Once step 4 is in, the voice pickers can go.
+- **Ear check:** the "pea" letter clip is 0.97 s, against 0.66 s for
+  the next longest. Listen to it in a spelled word; if it drags,
+  remake it with `--force --ear --match=pea.`.
 
 **Step 1, the audition (done 2026-11-27).** Ten voices from Google
 Chirp 3 HD, Neural2, ElevenLabs and Azure, then a final round of four,

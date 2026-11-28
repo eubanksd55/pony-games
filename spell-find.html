@@ -197,8 +197,8 @@ setMode(PG.store.get("findmode") || "word");
 // test previews the real thing rather than a fixed line.
 const sample = () => ask(PG.words()[0]);
 PG.setTalkIndicator($("#say"));
-PG.wireVoicePicker(() => PG.speak(sample()));
-$("#tryVoice").addEventListener("click", () => { PG.unlockAudio(); PG.speak(sample()); });
+PG.wireVoicePicker(() => PG.speak(sample(), null, { device: true }));
+$("#tryVoice").addEventListener("click", () => { PG.unlockAudio(); PG.speak(sample(), null, { device: true }); });
 
 $("#start").addEventListener("click", () => { PG.unlockAudio(); PG.speak("Let's find some words!", newGame); });
 $("#again").addEventListener("click", newGame);

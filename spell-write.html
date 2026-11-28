@@ -201,8 +201,8 @@ function finish(){
 const sample = () => { const w = PG.words()[0]; return "Let's write " + w + ". " + spellOut(w) + "."; };
 
 PG.setTalkIndicator($("#say"));
-PG.wireVoicePicker(() => PG.speak(sample()));
-$("#tryVoice").addEventListener("click", () => { PG.unlockAudio(); PG.speak(sample()); });
+PG.wireVoicePicker(() => PG.speak(sample(), null, { device: true }));
+$("#tryVoice").addEventListener("click", () => { PG.unlockAudio(); PG.speak(sample(), null, { device: true }); });
 $("#say").addEventListener("click", () => {
   if(word) PG.speak(word + ". " + spellOut(word) + ".");
 });

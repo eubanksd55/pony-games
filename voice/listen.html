@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Clips</title>
+<style>
+  :root{color-scheme:light}
+  body{font:16px/1.45 -apple-system,system-ui,sans-serif;margin:0;padding:16px;background:#FBF6F9;color:#3A2A44}
+  main{max-width:820px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 4px}
+  h2{font-size:17px;margin:24px 0 4px}
+  p{margin:0 0 12px;max-width:65ch}
+  button{font:inherit;border:none;border-radius:999px;padding:10px 16px;background:#E2557F;color:#fff;cursor:pointer;min-height:44px}
+  button.quiet{background:#F3E3EC;color:#57315C}
+  .row{background:#fff;border-radius:14px;padding:10px 12px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .row b{min-width:64px;font-size:17px}
+  .row .txt{flex:1 1 220px}
+  .play{border-radius:12px;padding:6px 12px;background:#7A4A80;display:flex;flex-direction:column;align-items:center;line-height:1.15;min-width:78px}
+  .play small{font-size:11px;opacity:.85}
+  .play.on{background:#E2557F}
+  .play.flag{background:#B9A6C4}
+  .bad{border-radius:12px;padding:6px 10px;min-height:44px;background:#F3E3EC;color:#57315C;font-size:14px}
+  .bad.yes{background:#F6B8B8;color:#6B1F1F;font-weight:700}
+  .note{font-size:13px;color:#7A5C8A;width:100%}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+  #status{font-size:14px;color:#7A5C8A}
+  textarea{width:100%;box-sizing:border-box;min-height:140px;font:13px/1.4 ui-monospace,monospace}
+</style>
+</head>
+<body>
+<!-- Bench tool, not linked from the games. Plays the clips made by
+     make.mjs so a person can check by ear what the machine check cannot:
+     whether slow takes sound slow, and whether a lone "A" is said "ay". -->
+<main>
+<h1>Voice clips: listen</h1>
+<p>Tap to play. Press <b>Not right</b> on any clip that sounds wrong, then <b>Copy notes as text</b> and paste them into a session.</p>
+<p id="status">Loading…</p>
+
+<h2>Slow and stretched</h2>
+<p>Each word at normal speed, slow (a replay), and stretched (after a right answer). Is slow clearly slower? Is stretched slower again, and still one smooth word?</p>
+<div id="speed"></div>
+
+<h2>Letter A on its own</h2>
+<p>The voice is given a capital A. Listen for "ay", not "uh".</p>
+<div id="letters"></div>
+
+<h2>Flagged by the machine check</h2>
+<p>These never passed. The clip kept is shown; its other takes are on the laptop in <code>voice/review/</code>.</p>
+<div id="flagged"></div>
+
+<div class="bar">
+  <button class="quiet" id="copy">Copy notes as text</button>
+  <button class="quiet" id="clear">Clear notes</button>
+</div>
+<textarea id="out" readonly hidden></textarea>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem("listen-notes") || "{}"); } catch { return {}; } },
+  set(v){ try { localStorage.setItem("listen-notes", JSON.stringify(v)); } catch {} },
+};
+let notes = store.get(), log = {};
+
+const audio = new Audio();
+let playing = null;
+function play(btn){
+  if (playing) playing.classList.remove("on");
+  playing = btn; btn.classList.add("on");
+  audio.src = "clips/" + btn.dataset.file;
+  audio.play().catch(() => { $("#status").textContent = "Could not play " + btn.dataset.file; });
+}
+audio.addEventListener("ended", () => { if (playing) playing.classList.remove("on"); playing = null; });
+
+const label = (r) => r === 1 ? "normal" : r === 0.72 ? "slow" : r === 0.5 ? "stretched" : "rate " + r;
+function playBtn(key, name){
+  const c = log[key];
+  if (!c) return "";
+  return `<button class="play${c.ok === false ? " flag" : ""}" data-file="${esc(c.file)}">${esc(name)}<small>${c.seconds.toFixed(2)}s</small></button>`;
+}
+const badBtn = (key) => `<button class="bad${notes[key] ? " yes" : ""}" data-key="${esc(key)}">Not right</button>`;
+
+function render(){
+  const keys = Object.keys(log);
+  // Words that have a slow or stretched take, with their normal clip.
+  const words = [...new Set(keys.filter((k) => log[k].rate !== 1).map((k) => log[k].text))]
+    .filter((t) => !/\s/.test(t.replace(/\.$/, "")));
+  $("#speed").innerHTML = words.map((t) => {
+    const base = t.toLowerCase(), slow = base + " @0.72", str = base + " @0.5";
+    const ratio = (k) => log[k] && log[base] ? (log[k].seconds / log[base].seconds).toFixed(2) + "x" : "";
+    return `<div class="row"><b>${esc(t.replace(/\.$/, ""))}</b>
+      ${playBtn(base, "normal")}${playBtn(slow, "slow " + ratio(slow))}${playBtn(str, "stretched " + ratio(str))}
+      ${log[slow] ? badBtn(slow) : ""}</div>`;
+  }).join("") || "<p>None made yet.</p>";
+
+  const lone = keys.filter((k) => /(^|\s)A[.!\s]/.test(log[k].say));
+  $("#letters").innerHTML = lone.map((k) =>
+    `<div class="row"><span class="txt">${esc(log[k].say)}</span>${playBtn(k, "play")}${badBtn(k)}</div>`).join("") || "<p>None made yet.</p>";
+
+  const flagged = keys.filter((k) => log[k].ok === false);
+  $("#flagged").innerHTML = flagged.map((k) => {
+    const c = log[k];
+    const heard = Array.isArray(c.heard) ? c.heard.join("; ") : c.heard;
+    return `<div class="row"><span class="txt">${esc(c.say)} <small>(${label(c.rate)})</small></span>${playBtn(k, "take " + c.take)}${badBtn(k)}
+      <span class="note">${esc(c.why || "")}. Heard: ${esc(heard || "")}</span></div>`;
+  }).join("") || "<p>Nothing flagged.</p>";
+}
+
+document.addEventListener("click", (e) => {
+  const p = e.target.closest(".play");
+  if (p) return play(p);
+  const b = e.target.closest(".bad");
+  if (b) {
+    const k = b.dataset.key;
+    if (notes[k]) delete notes[k]; else notes[k] = true;
+    store.set(notes);
+    document.querySelectorAll(`.bad[data-key="${CSS.escape(k)}"]`).forEach((x) => x.classList.toggle("yes", !!notes[k]));
+  }
+});
+$("#copy").addEventListener("click", async () => {
+  const lines = Object.keys(notes).filter((k) => log[k]).map((k) => `Not right: ${log[k].say} (${label(log[k].rate)}, take ${log[k].take}, ${log[k].file})`);
+  const text = lines.length ? lines.join("\n") : "Everything sounded right.";
+  const out = $("#out");
+  out.value = text; out.hidden = false;
+  try { await navigator.clipboard.writeText(text); $("#status").textContent = "Copied."; }
+  catch { out.select(); $("#status").textContent = "Select the text below and copy it."; }
+});
+$("#clear").addEventListener("click", () => { notes = {}; store.set(notes); render(); });
+
+fetch("log.json", { cache: "no-store" }).then((r) => r.json()).then((j) => {
+  log = j.clips;
+  $("#status").textContent = Object.keys(log).length + " clips made, voice " + j.voice + ".";
+  render();
+}).catch(() => { $("#status").textContent = "Could not load log.json."; });
+</script>
+</body>
+</html>

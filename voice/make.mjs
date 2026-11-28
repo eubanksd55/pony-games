@@ -26,7 +26,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { CLIPS } from "./lines.mjs";
+import { CLIPS, lineKey } from "./lines.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, "clips");
@@ -48,7 +48,7 @@ const MAX_TAKES = 4;
 const WORKERS = 3;
 
 const sha = (s, n) => createHash("sha1").update(s).digest("hex").slice(0, n);
-const signature = (c) => sha(JSON.stringify([VOICE, c.say, c.rate, PROCESS]), 10);
+const signature = (c) => sha(JSON.stringify([VOICE, c.say, c.rate, PROCESS, MIN_RATIO[c.rate] || 1]), 10);
 // Readable and unique: the words, the speed, and a hash of the key.
 const fileName = (c) => {
   const words = c.key.replace(/ @.*/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
@@ -175,7 +175,14 @@ async function transcribe(file) {
 }
 
 /* ---------- one clip ---------- */
-async function makeClip(c) {
+// Kore takes the speed setting only as a hint: in the first test a
+// slow take came out anywhere from 0.9 to 2.1 times as long as the
+// normal one. So a slow or stretched take must also be long enough,
+// measured against the same word's normal clip (and a stretched one
+// against its slow clip too). Ratios to be tuned by ear on listen.html.
+const MIN_RATIO = { 0.72: 1.25, 0.5: 1.6 };
+
+async function makeClip(c, need) {
   const file = fileName(c), out = join(OUT, file);
   const takes = [], seen = new Set();
   for (let n = 1; n <= MAX_TAKES; n++) {
@@ -186,28 +193,25 @@ async function makeClip(c) {
       if (!seen.has(sha(raw, 16))) break;
     }
     seen.add(sha(raw, 16));
-    const path = n === 1 ? out : join(REVIEW, file.replace(/\.mp3$/, `-take${n}.mp3`));
-    const seconds = await processTake(raw, path);
-    if (!CHECK) return { file, sig: signature(c), take: 1, ok: null, seconds };
-    const t = await transcribe(path);
-    const ok = same(words(t.heard), words(c.say)) && !t.events.length;
-    takes.push({ n, path, seconds, heard: t.heard, events: t.events, ok });
-    if (ok) {
-      if (n > 1) {
-        await rm(out, { force: true });
-        await writeFile(out, await readFile(path));
-      }
-      for (const k of takes) if (k.path !== out) await rm(k.path, { force: true });
-      return { file, sig: signature(c), take: n, ok: true, seconds, heard: t.heard };
-    }
+    const path = join(REVIEW, file.replace(/\.mp3$/, `-take${n}.mp3`));
+    const take = { n, path, seconds: await processTake(raw, path) };
+    takes.push(take);
+    if (CHECK) Object.assign(take, await transcribe(path));
+    take.said = !CHECK || (same(words(take.heard), words(c.say)) && !take.events.length);
+    take.slow = take.seconds >= need;
+    if (take.said && take.slow) break;
   }
-  // Never passed: take 1 stays as the clip, and take 1 goes to review/ too
-  // so all the takes for a person to compare sit side by side.
-  await mkdir(REVIEW, { recursive: true });
-  await writeFile(join(REVIEW, file.replace(/\.mp3$/, "-take1.mp3")), await readFile(out));
+  // The winner: a take that passes both, else the slowest that said the
+  // words right, else the first. Only a full pass clears review/.
+  const right = takes.filter((t) => t.said);
+  const pick = right.find((t) => t.slow) || right.sort((x, y) => y.seconds - x.seconds)[0] || takes[0];
+  const ok = CHECK ? pick.said && pick.slow : null;
+  await writeFile(out, await readFile(pick.path));
+  if (ok !== false) for (const t of takes) await rm(t.path, { force: true });
+  const why = !pick.said ? "words" : !pick.slow ? `too fast: ${pick.seconds.toFixed(2)}s, needs ${need.toFixed(2)}s` : null;
   return {
-    file, sig: signature(c), take: 1, ok: false, seconds: takes[0].seconds,
-    heard: takes.map((k) => `${k.n}: ${k.heard}${k.events.length ? ` [${k.events.join(", ")}]` : ""}`),
+    file, sig: signature(c), take: pick.n, ok, seconds: pick.seconds, ...(why && { why }),
+    heard: ok ? pick.heard : takes.map((t) => `${t.n}: ${t.heard} (${t.seconds.toFixed(2)}s)${t.events?.length ? ` [${t.events.join(", ")}]` : ""}`),
   };
 }
 
@@ -231,13 +235,22 @@ async function main() {
     await writeFile(join(HERE, "manifest.json"), JSON.stringify(manifest) + "\n");
   }));
 
+  // Normal clips first, then slow, then stretched, so each slow take
+  // can be measured against clips that already exist.
+  const need = (c) => {
+    if (c.rate === 1) return 0;
+    const base = log.clips[lineKey(c.text)]?.seconds || 0;
+    const slower = CLIPS.filter((o) => o.text === c.text && o.rate > c.rate && o.rate < 1).map((o) => log.clips[o.key]?.seconds || 0);
+    return Math.max(base * MIN_RATIO[c.rate], ...slower.map((s) => s + 0.05));
+  };
   let done = 0, failed = 0;
-  const queue = [...todo];
+  for (const rate of [...new Set(todo.map((c) => c.rate))].sort((x, y) => y - x)) {
+  const queue = todo.filter((c) => c.rate === rate);
   await Promise.all(Array.from({ length: WORKERS }, async () => {
     for (let c; (c = queue.shift()); ) {
       try {
         const old = log.clips[c.key];
-        log.clips[c.key] = { text: c.text, say: c.say, rate: c.rate, ...(await makeClip(c)) };
+        log.clips[c.key] = { text: c.text, say: c.say, rate: c.rate, ...(await makeClip(c, need(c))) };
         if (old && old.file !== log.clips[c.key].file) await rm(join(OUT, old.file), { force: true });
         if (log.clips[c.key].ok === false) failed++;
         const r = log.clips[c.key];
@@ -249,6 +262,7 @@ async function main() {
       await save();
     }
   }));
+  }
 
   // A full run also clears clips that left the list.
   if (!MATCH) {
@@ -260,7 +274,7 @@ async function main() {
 
   const flagged = Object.entries(log.clips).filter(([, v]) => v.ok === false);
   console.log(`\nDone: ${done - failed} made, ${failed} flagged or failed. ${flagged.length} clips in all never passed the check:`);
-  for (const [key, v] of flagged) console.log(`  ${key}  heard ${JSON.stringify(v.heard)}`);
+  for (const [key, v] of flagged) console.log(`  ${key}  ${v.why}  heard ${JSON.stringify(v.heard)}`);
 }
 
 main().catch((e) => { console.error(e.message); process.exit(1); });

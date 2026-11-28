@@ -227,30 +227,40 @@ slow takes). All four finalists covered every line with the best of
 four takes; Kore was the most consistent free voice. Results are in
 `docs/recorded-voice.md`.
 
-**Next session starts at step 2 (the clip pipeline).** What is known:
-- **Start by laying out the clip list for the owner to check**, before
-  writing the generator. It has to match how step 3's player will
-  split lines, so decide the clip keys first. The plan: look a line up
-  whole, else play it as sentence or fragment clips plus word clips.
-- **Where speech comes from** (`grep -nE "\b(say|speak|PG\.speak)\(" *.html`
-  finds about 87 calls):
-  - first, vowels and read wrap `PG.speak` in `say(text, rate)` and
-    pass `SLOW` or `STRETCH`; the other games call `PG.speak` directly.
-  - `PRAISE` lists live in first, vowels and read (read has "You read
-    it!" and "Nice reading!" in place of "You got it!" and "Nice
-    listening!").
-  - letters, spell-find, spell-build and spell-write build lines in
-    their own `ask()`, `praise()`, `correct()` and `sample()`; these
-    were not read yet.
-  - Finish lines use `S.place` ("The meadow is full!").
-  - Every game has a `sample` line for the voice picker; that picker
-    may go once clips replace device speech.
-- **Make takes until one passes `audition/check.mjs`**, up to a limit,
-  and list the clips that never pass for the owner to hear. The owner
-  never picked a take the check had flagged.
-- **Run it on the laptop** with the spelling-words keys, as the
-  audition does, unless step 2 finds a reason to move to Actions.
-  Needs ffmpeg: `sudo apt install ffmpeg` (not installed yet).
+**Step 2, the clip pipeline (in progress, 2026-11-27).** In `voice/`:
+- `lines.mjs` lists every clip (1,588), reading word lists, names and
+  places from the games, so a word added to a game is picked up. The
+  sentence patterns are copied by hand: change a pattern in a game,
+  change it there too. `node voice/lines.mjs --list` prints them all.
+- **Clip rule:** the player will look a line up whole, else sentence by
+  sentence. Every sentence naming a word or letter is its own clip
+  ("That says bad.", "Find big bee."), never a piece plus a word.
+  Pieces only where two things vary at once ("That one is big bee." +
+  "Now find little dee.").
+- **The voice is given capital letters** ("Find big B.") where the
+  games write "bee", as in the audition. Lookup uses the game's text.
+- **Her own words** will get 7 clips each from the step 4 endpoint
+  (`spellingClips` in `lines.mjs`).
+- `make.mjs` makes them: Kore take, trim both ends, even loudness to
+  -16 LUFS, speech-to-text check, up to 4 takes. A clip is skipped while
+  current, so reruns only make what changed. Never-passing clips keep
+  take 1 and save every take in `voice/review/` (not committed).
+  `node --env-file=../../work/spelling-words/.env voice/make.mjs`
+  (`--match=<regex>`, `--force`, `--no-check`).
+- **Kore treats speed as a hint.** Slow takes came out 0.9 to 2.1 times
+  as long as normal. So a slow take must be 1.25 times the normal clip
+  and a stretched one 1.6 times (and longer than slow), else another
+  take; the slowest right take is kept and flagged. Ratios are a guess.
+- **Now:** 35 test clips are made. Open
+  https://eubanksd55.github.io/pony-games/voice/listen.html on her iPad
+  and judge the slow takes and the lone "A" lines by ear before the
+  full run. The ElevenLabs key cannot read its own balance (no
+  `user_read`); check credits on its dashboard first.
+- Still to do in step 2: the full run, then delete `audition/` except
+  what the docs point at. Step 3 must teach `app/copy-web.mjs` to copy
+  `voice/` (it copies only root files). Slow takes of the SAFE-only
+  words (a chip like "bid") have no normal clip to measure against, so
+  the speed rule cannot apply to them.
 - Gemini TTS needed the Agent Platform API and the Vertex AI User
   role; both are now set on `spelling-bee-1`. The ElevenLabs key now
   has `speech_to_text`.

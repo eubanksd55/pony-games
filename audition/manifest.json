@@ -1,0 +1,301 @@
+{
+  "generated": "2026-11-28T01:31:55.820Z",
+  "slowRate": 0.72,
+  "lines": [
+    {
+      "id": "name-a",
+      "label": "Letter name A",
+      "text": "A."
+    },
+    {
+      "id": "name-e",
+      "label": "Letter name E",
+      "text": "E."
+    },
+    {
+      "id": "name-r",
+      "label": "Letter name R",
+      "text": "R."
+    },
+    {
+      "id": "bat",
+      "label": "bat",
+      "text": "bat."
+    },
+    {
+      "id": "bed",
+      "label": "bed",
+      "text": "bed."
+    },
+    {
+      "id": "pig",
+      "label": "pig",
+      "text": "pig."
+    },
+    {
+      "id": "pot",
+      "label": "pot",
+      "text": "pot."
+    },
+    {
+      "id": "bug",
+      "label": "bug",
+      "text": "bug."
+    },
+    {
+      "id": "bat-slow",
+      "label": "bat, slow",
+      "text": "bat.",
+      "slow": true
+    },
+    {
+      "id": "bed-slow",
+      "label": "bed, slow",
+      "text": "bed.",
+      "slow": true
+    },
+    {
+      "id": "pig-slow",
+      "label": "pig, slow",
+      "text": "pig.",
+      "slow": true
+    },
+    {
+      "id": "spell",
+      "label": "Spelling",
+      "text": "Let's write bed. B. E. D. Start with B."
+    },
+    {
+      "id": "prompt",
+      "label": "Prompt",
+      "text": "Listen for the first sound."
+    },
+    {
+      "id": "praise",
+      "label": "Praise",
+      "text": "Nice listening!"
+    }
+  ],
+  "voices": [
+    {
+      "id": "g-aoede",
+      "label": "Google Chirp 3 HD Aoede",
+      "provider": "google",
+      "model": "en-US-Chirp3-HD-Aoede",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow",
+        "spell",
+        "prompt",
+        "praise"
+      ]
+    },
+    {
+      "id": "g-kore",
+      "label": "Google Chirp 3 HD Kore",
+      "provider": "google",
+      "model": "en-US-Chirp3-HD-Kore",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow",
+        "spell",
+        "prompt",
+        "praise"
+      ]
+    },
+    {
+      "id": "g-leda",
+      "label": "Google Chirp 3 HD Leda",
+      "provider": "google",
+      "model": "en-US-Chirp3-HD-Leda",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow",
+        "spell",
+        "prompt",
+        "praise"
+      ]
+    },
+    {
+      "id": "g-sulafat",
+      "label": "Google Chirp 3 HD Sulafat",
+      "provider": "google",
+      "model": "en-US-Chirp3-HD-Sulafat",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow",
+        "spell",
+        "prompt",
+        "praise"
+      ]
+    },
+    {
+      "id": "g-neural2c",
+      "label": "Google Neural2-C",
+      "provider": "google",
+      "model": "en-US-Neural2-C",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow",
+        "spell",
+        "prompt",
+        "praise"
+      ]
+    },
+    {
+      "id": "e-jessica",
+      "label": "ElevenLabs Jessica (v2)",
+      "provider": "eleven",
+      "model": "eleven_multilingual_v2",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow",
+        "spell",
+        "prompt",
+        "praise"
+      ]
+    },
+    {
+      "id": "e-bella",
+      "label": "ElevenLabs Bella (v2)",
+      "provider": "eleven",
+      "model": "eleven_multilingual_v2",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow",
+        "spell",
+        "prompt",
+        "praise"
+      ]
+    },
+    {
+      "id": "e-jessica-v3",
+      "label": "ElevenLabs Jessica (v3)",
+      "provider": "eleven",
+      "model": "eleven_v3",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow",
+        "spell",
+        "prompt",
+        "praise"
+      ]
+    },
+    {
+      "id": "a-ava",
+      "label": "Azure Ava HD",
+      "provider": "azure",
+      "model": "en-US-Ava:DragonHDLatestNeural",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow",
+        "spell",
+        "prompt",
+        "praise"
+      ]
+    },
+    {
+      "id": "a-emma",
+      "label": "Azure Emma HD",
+      "provider": "azure",
+      "model": "en-US-Emma:DragonHDLatestNeural",
+      "clips": [
+        "name-a",
+        "name-e",
+        "name-r",
+        "bat",
+        "bed",
+        "pig",
+        "pot",
+        "bug",
+        "bat-slow",
+        "bed-slow",
+        "pig-slow",
+        "spell",
+        "prompt",
+        "praise"
+      ]
+    }
+  ]
+}

@@ -24,6 +24,7 @@ All files live at the repo root; there is no build step and no dependencies.
 | `shared.js`        | Shared runtime, defines the global `PG`              |
 | `proof.html`       | Bench tool, not linked from the games                |
 | `voices.html`      | Bench tool: lists the voices this browser shares     |
+| `audition/`        | Voice audition page and clip generator (throwaway)   |
 | `docs/`            | Research behind planned work (recorded voice)        |
 | `app/`             | iPad app shell (Capacitor). See below                |
 
@@ -220,23 +221,34 @@ no AI voice says them reliably, so keywords keep standing in.
 The research, the decisions and the full line inventory are in
 `docs/recorded-voice.md`.
 
-**Next session starts at step 1.** Before it, the owner:
-- creates an ElevenLabs account and an API key (the free plan is
-  enough for the audition)
-- optionally creates a Google Cloud project with the Text-to-Speech
-  API turned on, billing enabled and an API key
-- saves both keys in Bitwarden
+**Step 1 is built and waiting for her ears (2026-11-27).**
+- Open https://eubanksd55.github.io/pony-games/audition/ on her iPad.
+  It is not linked from the hub. Ten voices say 14 lines (letter names
+  A, E and R; bat, bed, pig, pot and bug; bat, bed and pig slow; a
+  spelling line; a prompt; a praise line). Tap a number to play, tap
+  Good when it sounded right, then press "Copy picks as text" and paste
+  the result into a session.
+- Voices: Google Chirp 3 HD Aoede, Kore, Leda and Sulafat; Google
+  Neural2-C (the spelling-words pick); ElevenLabs Jessica and Bella on
+  v2, and Jessica on v3; Azure Ava HD and Emma HD. Names are hidden and
+  the order is shuffled, so the brand does not sway the ear.
+- The page evens out loudness and skips leading silence as it plays,
+  so no voice wins by being louder or quicker to start.
+- Keys are the ones spelling-words already uses: its `.env`
+  (ElevenLabs, Azure) and the Google service account key file named
+  there. To remake or add clips:
+  `node --env-file=../../work/spelling-words/.env audition/generate.mjs`.
+  It runs on the laptop, so no keys are stored in this repo's GitHub
+  secrets. Step 2 decides whether the full pipeline moves to Actions.
+- No AWS (Polly) key was found on the laptop or in spelling-words, so
+  Polly is not in the audition.
+- Measured by ffmpeg: every voice's slow take is longer, but the
+  Chirp 3 HD voices slow down only about 1.1 times at 0.72, against
+  about 1.4 times for the rest. Chirp 3 HD also pads up to a second
+  of silence before a short line; the clip pipeline must trim it.
 
-Then, in a normal terminal (not through Claude), store them as
-secrets. Each command asks for the value without showing it:
-
-```
-GH_TOKEN=$(gh auth token --user eubanksd55) gh secret set ELEVENLABS_API_KEY --repo eubanksd55/pony-games
-GH_TOKEN=$(gh auth token --user eubanksd55) gh secret set GOOGLE_TTS_API_KEY --repo eubanksd55/pony-games
-```
-
-The audition and clip generation run on GitHub Actions with those
-secrets, so a key never has to pass through a chat session.
+Delete `audition/` once a voice is picked and written into
+`docs/recorded-voice.md`.
 
 ## Letterforms
 

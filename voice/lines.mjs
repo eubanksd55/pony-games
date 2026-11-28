@@ -182,7 +182,7 @@ for (const l of LETTERS) {
 /* ---------- the spelling words ---------- */
 // Her own words live on the device, so the build cannot see them;
 // step 4's endpoint makes these same clips for a word when it is saved.
-// The build makes them for the default list. Each is one clip per word.
+// The build makes them for the default list. One clip per line per word.
 export const spellingClips = (w) => [
   `${w}.`,                 // alone, before it is spelled
   `Find the word ${w}.`,   // spell-find
@@ -191,6 +191,7 @@ export const spellingClips = (w) => [
   `Build the word ${w}.`,  // spell-build
   `Let's write ${w}.`,     // spell-write
   `You spelled ${w}!`,     // spell-build, spell-write
+  `Yes! ${w}.`,            // spell-find, when she picks it
 ];
 for (const w of shared.DEFAULT_WORDS) for (const t of spellingClips(w)) add("spelling: default words", t);
 // The sight words spell-find fills its lineup with can be picked

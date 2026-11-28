@@ -15702,6 +15702,17 @@
    "seconds": 1.238833,
    "heard": "You spelled the?"
   },
+  "yes! the.": {
+   "text": "Yes! the.",
+   "say": "Yes! the.",
+   "rate": 1,
+   "file": "yes-the-aa276e.mp3",
+   "sig": "872b9c44f3",
+   "take": 1,
+   "ok": true,
+   "seconds": 1.288083,
+   "heard": "Yes! The-"
+  },
   "that one says a.": {
    "text": "That one says a.",
    "say": "That one says a.",

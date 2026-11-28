@@ -293,7 +293,7 @@ four takes; Kore was the most consistent free voice. Results are in
 known:
 - They live on the device, so until step 4 every line naming one is
   said by the device voice.
-- The endpoint makes `spellingClips(word)` from `lines.mjs` (7 clips
+- The endpoint makes `spellingClips(word)` from `lines.mjs` (8 clips
   per word). The device has to keep them and the player has to look
   in that store as well as the manifest.
 - Once step 4 is in, the voice pickers can go.

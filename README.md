@@ -221,7 +221,41 @@ no AI voice says them reliably, so keywords keep standing in.
 The research, the decisions and the full line inventory are in
 `docs/recorded-voice.md`.
 
-**Step 1 is built and waiting for her ears (2026-11-27).**
+**Voice chosen (2026-11-27): Google Chirp 3 HD Kore**
+(`en-US-Chirp3-HD-Kore`, plain text input, `speakingRate` 0.72 for
+slow takes). All four finalists covered every line with the best of
+four takes; Kore was the most consistent free voice. Results are in
+`docs/recorded-voice.md`.
+
+**Next session starts at step 2 (the clip pipeline).** What is known:
+- **Start by laying out the clip list for the owner to check**, before
+  writing the generator. It has to match how step 3's player will
+  split lines, so decide the clip keys first. The plan: look a line up
+  whole, else play it as sentence or fragment clips plus word clips.
+- **Where speech comes from** (`grep -nE "\b(say|speak|PG\.speak)\(" *.html`
+  finds about 87 calls):
+  - first, vowels and read wrap `PG.speak` in `say(text, rate)` and
+    pass `SLOW` or `STRETCH`; the other games call `PG.speak` directly.
+  - `PRAISE` lists live in first, vowels and read (read has "You read
+    it!" and "Nice reading!" in place of "You got it!" and "Nice
+    listening!").
+  - letters, spell-find, spell-build and spell-write build lines in
+    their own `ask()`, `praise()`, `correct()` and `sample()`; these
+    were not read yet.
+  - Finish lines use `S.place` ("The meadow is full!").
+  - Every game has a `sample` line for the voice picker; that picker
+    may go once clips replace device speech.
+- **Make takes until one passes `audition/check.mjs`**, up to a limit,
+  and list the clips that never pass for the owner to hear. The owner
+  never picked a take the check had flagged.
+- **Run it on the laptop** with the spelling-words keys, as the
+  audition does, unless step 2 finds a reason to move to Actions.
+  Needs ffmpeg: `sudo apt install ffmpeg` (not installed yet).
+- Gemini TTS needed the Agent Platform API and the Vertex AI User
+  role; both are now set on `spelling-bee-1`. The ElevenLabs key now
+  has `speech_to_text`.
+
+**Step 1, the audition (done 2026-11-27).**
 - Open https://eubanksd55.github.io/pony-games/audition/ on her iPad.
   It is not linked from the hub. Round 1 has ten voices saying 14 lines (letter names
   A, E and R; bat, bed, pig, pot and bug; bat, bed and pig slow; a
@@ -291,8 +325,8 @@ The research, the decisions and the full line inventory are in
 - Remake: `node --env-file=../../work/spelling-words/.env audition/final.mjs`
   (writes `final.json`; `--force` remakes takes 2 and up).
 
-Delete `audition/` once a voice is picked and written into
-`docs/recorded-voice.md`.
+Keep `audition/` until step 2 is done: `generate.mjs` and `check.mjs`
+are the starting point for the pipeline. Delete the rest then.
 
 ## Letterforms
 

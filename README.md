@@ -256,6 +256,11 @@ four takes; Kore was the most consistent free voice. Results are in
   and judge the slow takes and the lone "A" lines by ear before the
   full run. The ElevenLabs key cannot read its own balance (no
   `user_read`); check credits on its dashboard first.
+- **Ear check of the test clips (2026-11-28):** slow and stretched
+  speeds and the lone "A" lines were judged "ok enough", so the ratios
+  stay. Slow "dog" sounded like "gog" though the check heard "Dog.":
+  the recogniser can miss a wrong first sound, so spot-listening stays
+  part of the job. Remake one clip with `--force --match=<its key>`.
 - Still to do in step 2: the full run, then delete `audition/` except
   what the docs point at. Step 3 must teach `app/copy-web.mjs` to copy
   `voice/` (it copies only root files). Slow takes of the SAFE-only

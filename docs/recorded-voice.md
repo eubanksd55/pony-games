@@ -178,3 +178,21 @@ What it shows:
   sentence did not help overall.
 - Delivery tags helped ElevenLabs v3 (Jessica 6 untagged, 9 tagged).
 - "bat" was the most often rejected word.
+
+## Final round results (2026-11-27)
+
+Best of up to four takes per line (`audition/final.html`). Every
+finalist reached 14 of 14 with a picked take.
+
+| Voice | Lines covered | Takes passing the machine check | Picked takes that were take 1 |
+| --- | --- | --- | --- |
+| ElevenLabs Hope (v3), tagged | 14 | 55 of 56 | 1 |
+| Google Chirp 3 HD Kore | 14 | 50 of 55 | 3 |
+| Google Chirp 3 HD Sulafat | 14 | 47 of 55 | 1 |
+| Google Chirp 3 HD Aoede | 14 | 43 of 55 | 5 |
+
+- **The owner never picked a take the machine check had flagged.**
+  That supports the pipeline plan: make takes until one passes the
+  check, and have a person spot-listen rather than hear every clip.
+- The check's misses were nearly all first or last stops in short
+  words (bat heard as "bad" or "that", bed as "bad" or "third").

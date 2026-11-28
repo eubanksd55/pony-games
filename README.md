@@ -275,8 +275,9 @@ four takes; Kore was the most consistent free voice. Results are in
   fails to load, the whole line goes to the device voice. So does
   any line before the first tap, since Web Audio needs it.
 - Clips play back to back through Web Audio, 0.14 s apart. Spelled
-  letters start every 0.76 s, an even beat: letter clips run 0.37
-  to 0.66 s.
+  letters start every 0.95 s, an even beat (letter clips run 0.37
+  to 0.66 s), with 0.6 s either side of the run, so the word and
+  its letters do not blur together. Tuned by ear on her iPad.
 - `PG.hush()` stops clips too, and a stopped line still reports that
   it is over, once.
 - **The voice pickers now set only the fallback voice.** Their "Hear

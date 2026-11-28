@@ -489,7 +489,10 @@ const isLocal = v => !!v && v.localService !== false;
 // - Spelled letters start on an even beat, so "bee. ay. tee." keeps
 //   its rhythm whatever each name's length. Letter clips run 0.37 to
 //   0.66 s (pea, 0.97 s, is the one that overruns it).
-const CLIP_GAP = 0.14, LETTER_BEAT = 0.76, LETTER_GAP = 0.1;
+// - A run of spelled letters has a longer pause either side, so
+//   "Build the word one. oh. en. E." is heard as the word, then its
+//   letters, not as one blur ("one-o-n-e").
+const CLIP_GAP = 0.14, RUN_GAP = 0.6, LETTER_BEAT = 0.95, LETTER_GAP = 0.15;
 let clipMap = null, clipLine = null;
 const clipBufs = new Map();
 const LETTER_KEYS = new Set(Object.values(NAMES).map(n => n.toLowerCase() + "."));
@@ -554,9 +557,10 @@ function playClips(parts, done, fallback){
       s.start(t);
       c.sources.push(s);
       const next = parts[i + 1];
-      t += parts[i].letter && next && next.letter
-        ? Math.max(b.duration + LETTER_GAP, LETTER_BEAT)
-        : b.duration + CLIP_GAP;
+      t += !next ? 0
+         : parts[i].letter && next.letter ? Math.max(b.duration + LETTER_GAP, LETTER_BEAT)
+         : parts[i].letter || next.letter ? b.duration + RUN_GAP
+         : b.duration + CLIP_GAP;
     });
     c.sources[c.sources.length - 1].onended = () => {
       if(clipLine !== c) return;
